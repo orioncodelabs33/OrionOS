@@ -242,8 +242,9 @@ function est(x) { if (o) o.estado({ escucha: 'escuchando', piensa: 'pensando', h
 function nivel() { if (!src || !an) { if (o) o.nivel(-1); return; } raf = requestAnimationFrame(nivel); an.getByteTimeDomainData(datos); var s = 0; for (var i = 0; i < datos.length; i += 2) { var d = (datos[i] - 128) / 128; s += d * d; } if (o) o.nivel(Math.min(1, Math.sqrt(s / (datos.length / 2)) * 4.6)); }
 function calla() { no++; if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } cancelAnimationFrame(raf); if (o) o.nivel(-1); }
 function trae(n) { if (bu[n]) return Promise.resolve(bu[n]); return fetch(BASE + 'v/o_' + n + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (s, m) { A.decodeAudioData(b, s, m); }); }).then(function (b) { bu[n] = b; return b; }); }
+var YO = { pause: calla }; // siempre el mismo: si fuera uno nuevo cada vez, el pedido anterior cortaría a este
 function pide(k, b) {
-var x = P[k]; if (!x) return; calla(); var mio = no; esfera(); if (!A) { var C = window.AudioContext || window.webkitAudioContext; if (C) { A = new C(); an = A.createAnalyser(); an.fftSize = 512; datos = new Uint8Array(512); an.connect(A.destination); } } if (A && A.state === 'suspended') A.resume(); Sonidos.solo({ pause: calla });
+var x = P[k]; if (!x) return; calla(); var mio = no; esfera(); if (!A) { var C = window.AudioContext || window.webkitAudioContext; if (C) { A = new C(); an = A.createAnalyser(); an.fftSize = 512; datos = new Uint8Array(512); an.connect(A.destination); } } if (A && A.state === 'suspended') A.resume(); Sonidos.solo(YO);
 qs('#pide button').forEach(function (q) { q.classList.toggle('on', q === b); }); TV2.limpia(); if (SA) { TV2.imagen(null); TV2.tema(SA); } SA = (document.documentElement.getAttribute('data-tema') || 'orion'); if (x[4]) x[4]();
 di.innerHTML = '<small>Usted</small>'; di.appendChild(document.createTextNode(x[0])); est('escucha'); var ap = A ? trae(x[1]) : Promise.reject();
 setTimeout(function () { if (mio === no) est('piensa'); }, 620);
