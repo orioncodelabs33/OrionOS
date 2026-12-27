@@ -112,7 +112,7 @@ forma: function (f) { v.classList.toggle('circulo', f === 'circulo'); v.classLis
 reloj: function (r, gra) { ho.className = 'ho ' + r + (gra ? ' gra' : ''); R.r = r; }, nombre: function (n) { nombre = n; hora(); },
 noche: function (si) { el.classList.toggle('noche', !!si); },
 video: function (s, x) { x = x || {}; if (!s) { vi.classList.remove('on'); setTimeout(function () { if (!vi.classList.contains('on')) vi.pause(); }, 600); return; } if (vi.getAttribute('data-s') !== s) { vi.src = BASE + 'v/' + s; vi.setAttribute('data-s', s); } vi.muted = !x.son; vi.loop = !!x.loop; vi.onended = x.fin || null; try { vi.currentTime = x.de || 0; } catch (e) {} var p = vi.play(); if (p && p.catch) p.catch(function () { if (x.fin) x.fin(); }); vi.onplaying = function () { vi.classList.add('on'); }; return vi; },
-imagen: function (u) { B.style.background = u ? '#04050d url(' + BASE + 'i/' + u + ') center/cover' : ''; B.classList.toggle('on', !!u); },
+imagen: function (u) { B.style.background = u ? '#04050d url(' + BASE + 'i/' + u + ') center/cover' : ''; B.classList.toggle('on', !!u); v.classList.toggle('cine', !!u); },
 aviso: function (i, t, s, ms) { clearTimeout(tm); if (!t) { av.classList.remove('on'); return; } av.innerHTML = ic(i) + '<div><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>'; av.classList.add('on'); tm = setTimeout(function () { av.classList.remove('on'); }, ms || 3400); },
 apaga: function (si) { el.classList.toggle('off', !!si); }, limpia: function () { R.noche(false); R.video(null); R.aviso(); R.apaga(false); }
 };
