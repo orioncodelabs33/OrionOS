@@ -396,9 +396,9 @@ reloj: function () { return '<div class="rel"><div><div class="cir"><svg viewBox
 function toca(d, t) { return [[t - .72, { d: d }], [t, { ap: 1 }]]; }
 function junta() { var l = []; [].slice.call(arguments).forEach(function (x) { if (typeof x[0] === 'number') l.push(x); else l = l.concat(x); }); return l.sort(function (a, b) { return a[0] - b[0]; }); }
 var DE = {
-descarga: { dur: 14.2, q: junta([0, { e: 'web' }], toca('baja', 1.7), [2, { e: 'pregunta' }], toca('si', 7.7), [8, { e: 'bajando' }], [10.5, { e: 'bajo' }], toca('abrir', 12.6)),
-sub: [[0, 'Toque Descargar.'], [2.1, 'El navegador le pregunta si quiere bajarla de todos modos. Se lo pregunta con cualquier aplicación que no viene de una tienda.'], [7, 'Toque «Descargar de todos modos».'], [8.2, 'Espere a que termine. Pesa bastante: mejor con Wi-Fi.'], [10.6, 'Y toque «Abrir».']],
-pasos: [[0, 'Toque Descargar'], [7, 'Descargar de todos modos'], [10.6, 'Abrir']],
+descarga: { voz: 'voz_descarga.mp3', dur: 14.4, q: junta([0, { e: 'web' }], toca('baja', .85), [1.1, { e: 'pregunta' }], toca('si', 10.5), [10.85, { e: 'bajando' }], [11.95, { e: 'bajo' }], toca('abrir', 13.5)),
+sub: [[0, 'Al bajarla, el navegador le va a preguntar si quiere descargar el archivo de todos modos.'], [5.15, 'Se lo pregunta con cualquier aplicación que no viene de una tienda.'], [8.92, 'Toque «Descargar de todos modos».'], [11.5, 'Y cuando termine, toque «Abrir».']],
+pasos: [[0, 'Toque Descargar'], [8.7, 'Descargar de todos modos'], [11.4, 'Abrir']],
 por: 'El navegador no sabe de quién es el archivo. Solo ve que es una aplicación y que no viene de una tienda, así que pregunta siempre, sea de quien sea.', des: 'El archivo queda en Descargas. Cuando termine de instalar, puede borrarlo.' },
 permiso: { voz: 'voz_permiso.mp3', dur: 16.1, q: junta([0, { e: 'nopuede' }], toca('conf', 9.5), [9.85, { e: 'fuente', a: 0 }], toca('llave', 11.7), [11.95, { e: 'fuente', a: 1, q: 1 }], toca('atras', 13.8), [14.15, { e: 'instalar' }], toca('inst', 15.65)),
 sub: [[0, 'La primera vez, su celular le va a decir que no puede instalar aplicaciones de esta fuente.'], [5.15, 'Es normal: pasa con todo lo que no viene de una tienda.'], [8.85, 'Toque Configuración.'], [10.65, 'Prenda «Permitir desde esta fuente».'], [13.15, 'Vuelva atrás, y ahora sí: Instalar.']],
