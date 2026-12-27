@@ -1,0 +1,4 @@
+<resources>
+  <string name="app_name">OrionOS</string>
+  <string name="access_desc">OrionOS: botón Home, modo cine, filtro nocturno, temporizador de apagado, bloqueo por PIN y modo invitado. Permite además manejar la TV desde tu celular (flechas, OK, volver) escribir texto en el campo seleccionado y mover un cursor con toques; y, cuando le pedís algo a Orión, leer los botones de la app abierta o mirar la pantalla para cumplir la orden.</string>
+</resources>

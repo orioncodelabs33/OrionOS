@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""armar.py : junta la web de src/ en publicada/. Las imagenes, los videos y las voces ya armados estan en la rama gh-pages: copielos ahi antes"""
+import re,json,os,subprocess,shutil,html,sys
+AQ=os.path.dirname(os.path.abspath(__file__))+'/'; RA=os.path.dirname(os.path.dirname(AQ))+'/'; S=AQ+'src/'; O=AQ+'publicada/'; PH=RA+'herramientas/iconos/'
+WEB='https://orioncodelabs33.github.io/OrionOS/'; GH='https://github.com/orioncodelabs33/OrionOS'
+V=json.load(open(AQ+'versiones.json'))
+L=lambda f:open(S+f,encoding='utf-8').read()
+APK=GH+'/releases/latest/download/OrionOS-Instalador.apk'
+def qr(t):
+    import qrcode
+    q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=0); q.add_data(t); q.make(fit=True); m=q.get_matrix(); n=len(m)
+    return '<svg viewBox="0 0 %d %d" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b0d18" d="%s"/></svg>'%(n,n,''.join('M%d %dh1v1h-1z'%(x,y) for y in range(n) for x in range(n) if m[y][x]))
+# ---- datos que salen de las propias aplicaciones
+node='''const fs=require('fs');const A='''+json.dumps(RA+'3_instalador/web/')+''';global.I=(n,c)=>'';global.FLE='';global.FOCOS={};global.P={};global.bot=()=>'';
+const v=require('vm');const x=v.createContext({I:()=>'',FLE:'',FOCOS:{},P:{},document:{},window:{},N:{},E:{},ca:l=>l.join(', '),console});
+function corre(f,fin){let s=fs.readFileSync(A+f,'utf8');if(fin)s=s.slice(0,s.indexOf(fin));v.runInContext(s,x);}
+v.runInContext("function chips(l){return '<span class=\\"chs\\">'+l.map(function(x){return '<i>'+x+'</i>';}).join('')+'</span>';}",x);
+corre('7_hace.js','/** una pantalla con el video a la vista');corre('4_manual.js','/** lugar de cada parte en la pantalla real');corre('8_llaves.js','/** modo:');
+let f=fs.readFileSync(A+'2_flujo.js','utf8');v.runInContext(f.slice(f.indexOf('var PER = '),f.indexOf('];',f.indexOf('var PER = '))+2),x);
+console.log(JSON.stringify({hace:x.HACE,cap:x.CAP,lla:x.LLA,ayl:x.AYL,per:x.PER}));'''
+D=json.loads(subprocess.run(['node','-e',node],capture_output=True,text=True,check=True).stdout)
+temas=json.load(open(RA+'1_launcher/assets/ia/temas.json')); ori=json.load(open(AQ+'orion.json')); cielo=dict(stars=[dict(x=s['x'],y=s['y'],m=s['m'],c=s['c']) for s in ori['stars']],lines=ori['lines'])
+def per(l): return ''.join('<div><dt>%s</dt><dd>%s</dd></div>'%(a,b) for a,b in l)
+PERT=per([(p[1],p[2]) for p in D['per']])
+PERI=per([('Red y Wi-Fi','Para encontrar su tele en la casa y hablar con ella.'),('Vibrar','Para avisarle cuando un paso terminó.'),('Seguir andando en segundo plano','Para no cortar la copia si usted mira otra aplicación.')])
+PERR=per([('Red y Wi-Fi','Para encontrar la tele y mandarle lo que usted toca.'),('Micrófono','Para hablarle a Orión. Se usa solo mientras usted lo mantiene prendido.'),('Mostrarse sobre otras aplicaciones','Solo si prende la esfera flotante, Orión a mano.'),('Notificaciones','Para la barra fija de Orión a mano, si la prende.'),('Vibrar','Para sentir cada tecla.')])
+ES='<svg class="es" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M17 1Q19 15 33 17 19 19 17 33 15 19 1 17 15 15 17 1Z"/></svg>'
+def usted(t): return t
+PARTES=''.join('<div class="parte" data-s="%s" style="--pc:%s"><button aria-expanded="false">%s<span><b>%s</b><small>%s</small></span><span class="ir">{{i:b-play}}</span></button><div class="barra"><i></i></div><div class="det"><div><ul>%s</ul></div></div></div>'%(h['de'],h['c'],ES,h['t'],h['s'],''.join('<li>%s</li>'%x for x in h['d'])) for h in D['hace'])
+def fondo(t):
+    e=t['e']
+    if not e: return 'url({{B}}i/espacio.webp) center/220%%'.replace('%%','%'),'#78A6FF'
+    return ('linear-gradient(%ddeg,%s,%s)'%(e.get('angulo',180),e['c1'],e.get('c2',e['c1'])) if e['fondo']!='liso' else e['c1']),e['acento']
+TEMASB=''.join('<button data-t="%s"><i style="background:%s;--m:%s"></i>%s</button>'%(t['id'],*fondo(t),t['n']) for t in temas)
+PASOS=''.join('<li%s><button><b>%s</b><span></span><p>%s</p></button></li>'%(' class="on"' if i==0 else '',a,b) for i,(a,b) in enumerate([('El mismo Wi-Fi','La tele y el celular tienen que estar en la misma red.'),('Configuración','En la pantalla principal de la tele, suba con las flechas hasta el engranaje.'),('El menú oculto','Entre en Sistema, después en Acerca de, y toque siete veces en Compilación.'),('El permiso','Vuelva a Sistema y entre en el menú nuevo: Opciones para desarrolladores.'),('El código','La tele muestra seis números. Escríbalos en el celular, y ya se conocen.'),('Le toca a Orión','Revisa que su tele sea compatible, guarda cómo estaba y copia OrionOS.'),('El botón Inicio','Apriete la casita del control. Si en 60 segundos no confirma, vuelve todo atrás solo.')])).replace('<span></span><p>','<p>').replace('<button><b>','<button><span><b>').replace('</p></button>','</p></span></button>')
+HUELLAS=''.join('<li><b>%s %s</b> <span>%s</span><code>%s</code><button data-copia="%s">Copiar</button></li>'%(a['n'],a['v'],a['p'],a['h'],a['h']) for a in V['apks'])
+FAQ=''.join('<details%s><summary>%s{{i:b-plus}}</summary><div>%s</div></details>'%('',q,''.join('<p>%s</p>'%x for x in r)) for q,r in [
+ ('¿Es gratis?',['Sí. No tiene versión paga, cuenta ni publicidad. Las llaves de Orión también son gratis: cada una tiene un tope por día, que se renueva solo.']),
+ ('¿Pierdo mis aplicaciones?',['No. Siguen todas, con sus cuentas abiertas. Su inicio original tampoco se borra: queda atrás, esperando.']),
+ ('¿Cómo lo saco?',['En el instalador toque «Mi tele ya lo tiene» y después «Volver al inicio original». En unos segundos la tele queda como estaba.','También puede hacerlo sin el celular, en la tele: Configuración, Aplicaciones, OrionOS, Desinstalar.']),
+ ('¿Me escucha todo el tiempo?',['No. La tele no escucha nunca. El micrófono es el del celular, y se prende solo cuando usted lo toca.']),
+ ('¿Necesito una computadora?',['No. Alcanza con un celular con Android 8 o más nuevo, en el mismo Wi-Fi que la tele.']),
+ ('¿Por qué pesa %s MB?'%V['mb'],['Porque lleva todo adentro y después no baja nada más: OrionOS con su viaje espacial, el juego ARCANUM y las animaciones de la guía.']),
+ ('Tengo iPhone, ¿puedo?',['El instalador es solo para Android: pida un celular prestado diez minutos. Una vez que OrionOS está en la tele, el control también se abre en el navegador, escaneando el código de App móvil. En iPhone todavía no lo probamos.']),
+ ('¿Quién lo hace?',['OrionCodeLabs33, la empresa de software que también hace ARCANUM. El código y la documentación están <a class="enl" href="%s">en GitHub</a>.'%GH])])
+VERS=''.join('<li><b>%s</b><span>%s</span><p>%s</p></li>'%tuple(x) for x in V['novedades'])
+import datetime
+# ---- el mapa del cielo: siete estrellas de Orion, cada una con su pagina
+EST=[('Betelgeuse','orion','orion/','Orión','','#FFB36B'),('Bellatrix','temas','temas/','Temas','','#C9DAFF'),('Alnilam','teles','teles/','¿Anda en su tele?','','#D2DFFF'),('Meissa','funciones','funciones/','Lo que hace','','#D4E1FF'),('Rigel','control','descargar/#control','El control','','#9CC0FF'),('Saiph','arcanum','funciones/#arcanum','ARCANUM','ab','#C8D8FF'),('pi3','manual','manual/','Manual','ab','#FFF4E0')]
+SX=lambda x:205+(x-.05)*540
+SY=lambda y:125+y*560
+pos={x['n']:x for x in ori['stars']}
+MAPA='<svg class="li" viewBox="0 0 410 470" aria-hidden="true">'+''.join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(SX(ori['stars'][a]['x']),SY(ori['stars'][a]['y']),SX(ori['stars'][b]['x']),SY(ori['stars'][b]['y'])) for a,b in ori['lines'] if min(ori['stars'][a]['y'],ori['stars'][b]['y'])>-.2)+''.join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>'%(SX(x['x']),SY(x['y']),max(1.1,3.4-x['m']*.5)) for x in ori['stars'] if x['n'] not in [e[0] for e in EST] and x['y']>-.2)+'</svg>'
+MAPA+=''.join('<button class="st %s" data-s="%s" data-h="%s" aria-pressed="false" style="left:%.2f%%;top:%.2f%%;--sc:%s"><svg viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M17 1Q19 15 33 17 19 19 17 33 15 19 1 17 15 15 17 1Z"/></svg><span>%s</span></button>'%(k,i,h,SX(pos[n]['x'])/4.1,SY(pos[n]['y'])/4.7,co,t) for n,i,h,t,k,co in EST)
+# ---- la huella del instalador, dibujada con las 64 letras de su SHA-256: cada cuatro letras deciden donde se corta una linea
+def huella(h):
+    import math
+    d=[int(x,16) for x in h] if re.fullmatch('[0-9a-f]{64}',h) else [i%16 for i in range(64)]; o=''
+    for i in range(16):
+        a,b,c_,e=d[i*4:i*4+4]; rx=5+i*5.7; ry=7.5+i*7.5; cor=sorted([(a*22.5+i*7)%360,(c_*22.5+i*19+90)%360]); an=[9+b*1.25,9+e*1.25]; tr=[(cor[0]+an[0]/2,cor[1]-an[1]/2),(cor[1]+an[1]/2,cor[0]+360-an[0]/2)]
+        for x,y in tr:
+            if y-x<8: continue
+            P=[]
+            for k in range(int((y-x)/5)+2):
+                t=math.radians(min(y,x+k*5)); u=1+.03*math.sin(3*t+i*.55)+.018*math.sin(5*t-i*.8+a); q=max(0,math.sin(t)); P.append('%.1f %.1f'%(math.cos(t)*rx*u*(1+.2*q*i/16),8-i*.5+math.sin(t)*ry*u*(1+.05*q*i/16)))
+            o+='<path pathLength="1" d="M%s"/>'%'L'.join(P)
+    return '<svg viewBox="-92 -122 184 244" stroke-width="3.1" role="img" aria-label="Dibujo de la huella del archivo"><defs><clipPath id="ov"><ellipse rx="82" ry="116"/></clipPath></defs><g clip-path="url(#ov)">'+o+'</g></svg>'
+HUELLA=huella(V['apks'][0]['h'])
+# ---- manual
+def limpia(t): return re.sub(r'<button.*?</button>','',t or '',flags=re.S).replace('En la app del celular','En OriónOS Remote').replace('la app del celular','OriónOS Remote')
+C=D['cap']; MIM=dict(orion='m_inicio',inicio='m_inicio',celular='m_app2',personal='m_tema5',modos='m_centro',jugar='m_viaje'); MAL=dict(orion='La pantalla de inicio con la esfera de Orión arriba a la derecha',inicio='La pantalla de inicio de OrionOS',celular='La sección App móvil, con los códigos para bajar el control',personal='La pantalla de inicio con el tema Bosque',modos='El Centro de control',jugar='El viaje espacial pasando cerca de la Tierra')
+def cap(k):
+    c=C[k]; h='<section id="%s"><h2>%s</h2><p>%s.</p>'%(k,c['t'],c['s'].rstrip('.'))
+    if k in MIM: h+='<figure><img src="{{B}}i/%s.webp" alt="%s" loading="lazy" width="1120" height="630"></figure>'%(MIM[k],MAL[k])
+    if c.get('texto'): h+='<p>%s</p>'%c['texto']
+    if c.get('hacer'): h+='<ol class="pa">%s</ol>'%''.join('<li>%s</li>'%limpia(x) for x in c['hacer'])
+    if c.get('mas'): h+=''.join('<h3>%s</h3>%s'%(a,(limpia(b) if '<span class="chs">' in b else '<p>%s</p>'%limpia(b))) for a,b in c['mas'])
+    if c.get('per'): h+='<p><a class="enl" href="{{B}}privacidad/#permisos">Ver cada permiso</a></p>'
+    return h+'</section>'
+def llaves():
+    h='<section id="llaves"><h2>Las llaves de Orión</h2><p>De dónde se sacan y cómo se pegan. Son dos, gratis, y se crean una sola vez.</p><div class="bts" style="margin:20px 0 6px"><button class="bt pri" data-film="llaves.mp4">{{i:f-play}}Verlo con la voz de Orión</button></div>'
+    for i,x in enumerate(D['lla']):
+        h+='<h3>%s</h3><ul class="pu">%s</ul>'%(x['t'],''.join('<li>%s</li>'%limpia(t) for t in x['d'])); 
+        if i==0: h+='<p style="margin-top:12px"><a class="enl" href="https://aistudio.google.com/apikey" rel="noopener">Abrir Google AI Studio</a></p>'
+        if i==3: h+='<p style="margin-top:12px"><a class="enl" href="https://console.groq.com/keys" rel="noopener">Abrir Groq</a></p>'
+    h+='<h3>Si algo no sale</h3>'+''.join('<details><summary>%s{{i:b-plus}}</summary><div><p>%s</p></div></details>'%(a,b) for a,b in D['ayl']); return h+'</section>'
+ORD=['orion','llaves','inicio','celular','personal','modos','jugar','volver','permisos']; NOM=dict(orion='Orión IA',llaves='Las llaves de Orión',**{k:C[k]['t'] for k in ORD if k in C and k!='orion'})
+MANUAL='<main id="contenido"><section class="int"><div class="env"><h1>El manual</h1><p class="gui">Todo lo que hace OrionOS y cómo se usa. Es el mismo que trae el instalador, donde además se lo cuenta Orión.</p></div></section><section style="padding-top:20px"><div class="env doc"><nav class="ind" aria-label="En esta página">%s</nav><article>%s</article></div></section></main>'%(''.join('<a href="#%s">%s</a>'%(k,NOM[k]) for k in ORD),''.join(llaves() if k=='llaves' else cap(k) for k in ORD))
+# ---- programas y estilo
+def js(f): return L(f)
+teles=open(RA+'3_instalador/web/6_teles.js',encoding='utf-8').read().replace('url(m/','url({{BASEI}}').replace("function horaEs()","function horaEs()"); teles=teles.replace("url({{BASEI}}h_' + n","url(' + BASE + 'i/h_' + n").replace("url({{BASEI}}","url(' + BASE + 'i/")
+base=js('tele.js').replace('{{TEMAS}}',json.dumps(temas,ensure_ascii=False)).replace('{{CIELO}}',json.dumps(cielo)); puente="var D = document, I = ic;\n"
+orbe=open(RA+'2_control/web6/orbe_web.js',encoding='utf-8').read()
+av=js('avisos.js').replace('{{MB}}',str(V['mb'])); pag=js('pagina.js')
+for f in ('css','js','f','i','v','descargas','remote','manual','privacidad','descargar','funciones','orion','temas','teles','confianza'): os.makedirs(O+f,exist_ok=True)
+# el orden importa: la pagina usa Sonidos y los avisos la buscan recien al tocar
+todo=js('cielo.js')+'\n'+base+'\n'+puente+teles+'\n'+orbe+'\n'+pag+'\n'+js('escena.js')+'\n'+av
+def mini(s): # saca comentarios de bloque que arrancan linea y espacios de mas; el codigo original esta en main/web
+    return '\n'.join(x.strip() for x in re.sub(r'(?m)^\s*/\*.*?\*/\s*$','',s,flags=re.S).split('\n') if x.strip() and not x.strip().startswith('//'))
+open(O+'js/orion.js','w',encoding='utf-8').write(mini(todo))
+tc=open(RA+'3_instalador/web/teles.css',encoding='utf-8').read().replace('url(m/','url(../i/')
+open(O+'css/orion.css','w',encoding='utf-8').write(re.sub(r'(?m)^/\*.*?\*/\s*\n','',L('estilo.css'))+tc+re.sub(r'(?m)^/\*.*?\*/\s*\n','',L('nuevo.css')))
+# ---- iconos usados
+W={'b':'bold','f':'fill','r':'regular','d':'duotone'}
+def sprite(h,js_):
+    u=sorted(set(re.findall(r"'([bfrd]-[a-z][a-z0-9-]+)'",js_))|set(re.findall(r'\{\{i:([a-z0-9-]+)\}\}',h))); o='' ; mal=[]
+    for n in u:
+        w=W[n[0]]; p=PH+w+'/'+n[2:]+('' if w=='regular' else '-'+w)+'.svg'
+        if not os.path.exists(p): mal.append(n); continue
+        o+='<symbol id="%s" viewBox="0 0 256 256">%s</symbol>'%(n,re.search(r'<svg[^>]*>(.*)</svg>',open(p).read(),re.S).group(1))
+    if mal: print('faltan iconos',mal)
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+o+'</svg>'
+KB=round(os.path.getsize(O+'descargas/OrionRemote.apk')/1e6,1) if os.path.exists(O+'descargas/OrionRemote.apk') else 5.6
+def pagina(cuerpo,ruta,titulo,desc,js_=True,extra=''):
+    B='../' if ruta and ruta!='404' else './'
+    if ruta=='404': B='/OrionOS/'
+    cb=L('cab.html').replace('<a href="{{B}}%s/">'%ruta,'<a class="aca" aria-current="page" href="{{B}}%s/">'%ruta) if ruta else L('cab.html'); h=cb+cuerpo.replace('{{DOS}}',L('dos.html'))+L('pie.html'); h=sprite(h,todo)+h
+    for a,b in dict(PARTES=PARTES,TEMASB=TEMASB,PASOS=PASOS,HUELLAS=HUELLAS,FAQ=FAQ,VERS=VERS,MAPA=MAPA,HUELLA=HUELLA,PERT=PERT,PERI=PERI,PERR=PERR,QRREM=qr(WEB+'remote/'),QRWEB=qr(WEB),SALUDO='Buenas. ¿Qué vemos hoy?').items(): h=h.replace('{{%s}}'%a,b)
+    h=re.sub(r'\{\{i:([a-z0-9-]+)\}\}',r'<svg class="ic" aria-hidden="true"><use href="#\1"/></svg>',h)
+    for a,b in dict(B=B,GH=GH,APK=APK,REM=B+'descargas/OrionRemote.apk',MB=str(V['mb']),MBR=str(KB).replace('.',','),VI=V['vi'],VR=V['vr'],BASEI='').items(): h=h.replace('{{%s}}'%a,b)
+    assert '{{' not in h,h[h.index('{{')-60:h.index('{{')+60]
+    url=WEB+(ruta+'/' if ruta and ruta!='404' else ''); ver=V['cambio']
+    cab='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title><meta name="description" content="%s">'%(titulo,desc)+('<meta name="robots" content="noindex">' if ruta=='404' else '<link rel="canonical" href="%s">'%url)
+    cab+='<meta name="theme-color" content="#04050d"><meta property="og:type" content="website"><meta property="og:site_name" content="OrionOS"><meta property="og:locale" content="es_AR"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%stapa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(titulo,desc,url,WEB)
+    cab+='<link rel="icon" href="{0}favicon.ico" sizes="32x32"><link rel="icon" href="{0}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{0}apple-touch-icon.png"><link rel="manifest" href="{0}site.webmanifest"><link rel="preload" href="{0}f/orion-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{0}css/orion.css?{1}">'.format(B,ver)+extra+'</head><body>'
+    d=O+(ruta+'/index.html' if ruta and ruta!='404' else '404.html' if ruta=='404' else 'index.html'); open(d,'w',encoding='utf-8').write(cab+h+'<script>var BASE="%s"</script><script src="%sjs/orion.js?%s"></script></body></html>'%(B,B,ver)); return os.path.getsize(d)
+ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"SoftwareApplication","name":"OrionOS","applicationCategory":"UtilitiesApplication","operatingSystem":"Android TV, Google TV, Fire TV","softwareVersion":V['vo'],"description":"Un inicio nuevo para Android TV, sin publicidad, con control desde el celular y asistente de voz.","url":WEB,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"OrionCodeLabs33","url":"https://github.com/orioncodelabs33"}},ensure_ascii=False)+'</script>'
+t=[pagina(L('inicio.html'),'','OrionOS | El inicio inteligente para su Android TV','Un inicio nuevo para la tele que ya tiene: sin publicidad, con el celular como control y con Orión, su asistente de voz. Gratis y con el código a la vista.',extra=ld),
+ pagina(L('descargar.html'),'descargar','Descargas | OrionOS Instalador y OriónOS Remote','Las dos aplicaciones de OrionOS en un solo lugar, y dónde tocar si el celular pregunta antes de instalar.'),
+ pagina(L('funciones.html'),'funciones','Lo que hace OrionOS | Siete poderes en video','Todo lo que hace OrionOS, contado por Orión en un video con sus partes, y ARCANUM, su juego de magos.'),
+ pagina(L('orion.html'),'orion','Orión | La inteligencia artificial de OrionOS','Hable con Orión y mire cómo responde la tele. Qué hace sin nada más, qué suma una llave gratis y cuándo escucha.'),
+ pagina(L('temas.html'),'temas','Temas de OrionOS | Personalice su tele','Diez temas para OrionOS: elija uno y mire cómo cambia la tele. Reloj, íconos, fondos y colores a su gusto.'),
+ pagina(L('teles.html'),'teles','¿Anda en su tele? | Compatibilidad de OrionOS','En qué teles anda OrionOS: Google TV, Android TV, Fire TV, TV Box, Samsung, LG y Roku.'),
+ pagina(L('confianza.html'),'confianza','Confianza | Qué puede comprobar de OrionOS','Por qué todavía no está en Google Play, qué toca y qué no, cómo se deshace y la huella de cada archivo.'),
+ pagina(MANUAL,'manual','Manual de OrionOS | Cómo se usa, paso a paso','El manual completo de OrionOS: el inicio, el celular como control, los temas, los modos, Orión y sus llaves, y cómo volver atrás.'),
+ pagina(L('privacidad.html'),'privacidad','Privacidad y permisos | OrionOS','Qué queda en su casa, qué sale a internet y para qué es cada permiso de OrionOS, el instalador y el control.'),
+ pagina(L('404.html'),'404','No encontramos esa página | OrionOS','La página que buscaba no existe.')]
+# el codigo de la tele y el de las aplicaciones apuntan a /remote/: lleva derecho al control, que esta junto con el instalador
+open(O+'remote/index.html','w',encoding='utf-8').write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OriónOS Remote | El control de OrionOS en su celular</title><meta name="description" content="Baje OriónOS Remote, el control de OrionOS para Android."><link rel="canonical" href="%sdescargar/"><meta http-equiv="refresh" content="0;url=../descargar/#control"><style>html{background:#04050d;color:#eaf0ff;font:18px/1.6 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}a{color:#9db8ff}</style></head><body><p><a href="../descargar/#control">Ir a la descarga de OriónOS Remote</a></p><script>location.replace("../descargar/#control")</script></body></html>'%WEB)
+open(O+'site.webmanifest','w').write(json.dumps({"name":"OrionOS","short_name":"OrionOS","lang":"es","start_url":"./","scope":"./","display":"minimal-ui","background_color":"#04050d","theme_color":"#04050d","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]},ensure_ascii=False))
+hoy=datetime.date.today().isoformat(); open(O+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>'%(WEB+p,hoy) for p in ('','descargar/','funciones/','orion/','temas/','teles/','confianza/','manual/','privacidad/'))+'</urlset>'); open(O+'robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n'%WEB); open(O+'.nojekyll','w').write('')
+print('paginas',[x>>10 for x in t],'KB; js',os.path.getsize(O+'js/orion.js')>>10,'css',os.path.getsize(O+'css/orion.css')>>10)

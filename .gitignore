@@ -1,0 +1,17 @@
+# lo que se arma y lo que nunca se publica
+*.apk
+*.idsig
+*.keystore
+*.jks
+keypass*
+llave*
+herramientas/sdk/
+herramientas/_baja/
+herramientas/firma/
+herramientas/iconos/
+**/gen/
+**/classes/
+**/jni/
+__pycache__/
+node_modules/
+*.log

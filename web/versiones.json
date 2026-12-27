@@ -1,0 +1,49 @@
+{
+ "mb": 418,
+ "vi": "1.3",
+ "vr": "8.3",
+ "vo": "8.6",
+ "cambio": "5",
+ "apks": [
+  {
+   "n": "OrionOS Instalador",
+   "v": "1.3",
+   "p": "418 MB",
+   "h": "e011291d0b3d43b134b42a39e2703e6a80f8a76f8aeaaa85d8bb88ab62a97e96"
+  },
+  {
+   "n": "OriónOS Remote",
+   "v": "8.3",
+   "p": "5,6 MB",
+   "h": "5cf27031a5ff184aa10a455ce79e318ee6ce892565e3b71dcece418705a082d6"
+  },
+  {
+   "n": "OrionOS, para copiar a mano",
+   "v": "8.6",
+   "p": "160 MB",
+   "h": "ae2667869822b5a82acc61c4a4506064a00fc07d642f4d6cd699d1ef61023cf7"
+  }
+ ],
+ "novedades": [
+  [
+   "OrionOS 8.6",
+   "27/12/2026",
+   "Dos códigos para bajar el control: por su Wi-Fi o desde esta página."
+  ],
+  [
+   "OrionOS Instalador 1.3",
+   "27/12/2026",
+   "Lleva OrionOS 8.6 y ofrece el control desde la web o desde la tele."
+  ],
+  [
+   "OriónOS Remote 8.3",
+   "27/12/2026",
+   "«Pasar el control a otro celular», con un código o un enlace."
+  ],
+  [
+   "ARCANUM 2.0.5",
+   "23/12/2026",
+   "La película del principio se puede saltar siempre."
+  ]
+ ]
+}

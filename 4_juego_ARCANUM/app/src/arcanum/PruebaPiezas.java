@@ -1,0 +1,7 @@
+package arcanum;
+import android.opengl.GLES30; import java.util.*;
+/** laminas de piezas: a[1]=parte(2 cabeza,3 ropa,4 manos,5 alrededor) o "azar"; una foto por mago en /tmp/pz_N.ppm */
+public class PruebaPiezas { public static void corre(Plata p,int fbo,String[] a) throws Exception { Vista v=new Vista(p); v.prepara(); v.arena(5); v.ar.paso(.05f,false); Fabrica f=new Fabrica(p); Luchador l=new Luchador(); Random z=new Random(5); int parte=a[1].equals("azar")?-1:Integer.parseInt(a[1]); v.fov=30; long T=0; int k=0;
+    for(int n=1;n<=33;n++){ Propio q=new Propio(); q.cuerpo=22; if(parte==0)q.cuerpo=n; else if(parte>0&&!f.tiene(n,parte))continue; if(parte==2)q.cabeza=n; if(parte==3)q.ropa=n; if(parte==4)q.arma=n; if(parte==5)q.aura=n; if(parte<0){ q.cuerpo=1+z.nextInt(33); q.cabeza=f.otro(z.nextInt(34),2,1);q.ropa=f.otro(z.nextInt(34),3,1);q.arma=f.otro(z.nextInt(34),4,1);q.aura=z.nextInt(3)>0?0:f.otro(z.nextInt(34),5,1);q.c1=z.nextInt(16);q.c2=z.nextInt(14); System.out.println(n+": cuerpo "+q.cuerpo+" cabeza "+q.cabeza+" ropa "+q.ropa+" arma "+q.arma+" aura "+q.aura+" c "+q.c1+" "+q.c2); }
+        long t=System.nanoTime(); java.nio.ByteBuffer b=f.arma(q); T+=System.nanoTime()-t; k++; Cuerpo c=new Cuerpo(b); l.pon(c,1); l.giro=.38f; for(int e=0;e<4;e++)l.arma(.03f,0,0,0); v.ex=.05f;v.ey=1.05f;v.ez=5.0f;v.ox=0;v.oy=1.0f;v.oz=0; l.kr=1.5f;l.ks=1.7f; v.retrato(l,fbo,.12f); GLES30.glFinish(); GLES30.foto("/tmp/pz_"+n+".ppm",1280,720); c.borra(); }
+    System.out.println("armar: "+T/1e6/k+" ms cada uno"); } }

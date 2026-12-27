@@ -1,0 +1,232 @@
+# cap|mago|rival|arena|nivel|nombre del rival|titulo ; lineas: quien|texto ; "=" separa lo de antes y lo de despues
+@1|1|4|0|0||La noche que el mundo cayó
+0|Primera noche del torneo. Treinta y dos magos, una Pluma, y una Hoja que todavía era plana.
+4|¿Vos sos el que hace caer cosas? Yo caigo de arriba, rápido y con ruido.
+1|Entonces ya sé dónde vas a terminar.
+=
+0|El golpe de Nadir fue tan pesado que la Hoja se partió. Por la herida entró algo que nadie conocía: la profundidad.
+4|Tengo... espalda. ¿Desde cuándo tengo espalda?
+@2|2|9|0|0||El estuche vacío
+0|Mientras todos miraban la grieta, alguien se llevó el estuche de la Pluma. Dolmen lo vio irse por los techos.
+9|¡Sos una pared con piernas! No me vas a alcanzar nunca.
+2|No necesito alcanzarte. Necesito que te quedes sin salida.
+=
+9|Está vacío. ¡Te juro que ya estaba vacío cuando lo agarré!
+0|Y por primera vez, Dolmen le creyó a un ladrón.
+@3|3|1|8|1||Huellas que no vienen de ningún lado
+0|El pueblo de Duna ya no está. Quedaron las casas, los platos puestos y nadie adentro.
+3|Desde que rompiste la Hoja, la gente desaparece. Mirame y decime que es casualidad.
+1|No puedo. Por eso vine.
+=
+3|Mirá el piso. Esas huellas empiezan en la mitad de la nada.
+1|Alguien camina por acá sin haber llegado nunca.
+@4|4|5|1|0||Aprender a respirar
+0|Zyra quemó tres techos la semana pasada. Sin querer, que es lo que más la asusta.
+5|Peleás aguantando el aire. El que aguanta el aire, explota.
+4|¿Y si lo suelto y le pego a alguien?
+5|Acá arriba estoy solo yo. Soltalo.
+=
+4|No... no se quemó nada.
+5|Eso era todo. Ahora escuchá: hay algo que frota, muy abajo. ¿Lo oís?
+@5|5|6|1|1||Lo que frota
+6|No me digas dónde está. Yo también lo oigo. Suena como una goma sobre papel.
+5|Nadie más lo escucha.
+6|Entonces peleemos en el aire, bien callados. El que lo ubique primero, gana.
+=
+6|Viene de abajo de la Hoja. Y se está acercando.
+@6|6|101|5|0|Hueco|El compás
+0|Al teatro vacío todavía viene alguien a tocar. No tiene cara, ni voz, ni sombra. Pero lleva el ritmo.
+6|Dos por cuatro, con la pausa mal puesta. Conozco a una sola persona que se equivoca así.
+6|Tomás. ¿Qué te hicieron?
+=
+6|Le borraron todo menos el compás. Es lo último que se borra.
+0|Los llamaron Huecos. Ese año aprendieron a contarlos.
+@7|7|10|10|1||El último fuego
+0|Queda un solo fuego encendido en Nexaria. Ascua lo cuida despierta desde hace once noches.
+10|Mi maestro está congelado desde que era chico. Dame esa brasa y vuelve.
+7|Si te la doy, se apaga para todos. No te puedo dar lo que no es mío.
+=
+10|Hacía años que no tenía calor.
+7|Sentate. El fuego se comparte sentado, no se roba parado.
+@8|8|11|2|1||Donde chocan
+11|Tu lava está hirviendo mi mar.
+8|Tu mar está apagando mis hijos.
+0|Ninguno de los dos vio lo que pasaba en el piso cada vez que chocaban.
+=
+8|La grieta. ¿La viste? Se cerró un poco.
+11|Agua y fuego a la vez. Habrá que pelear más seguido.
+@9|9|18|5|1||El encargo
+0|Hollín robó el estuche por encargo. Tardó en encontrar al que hizo el pedido, porque cada vez tenía otra cara.
+18|Yo solamente pasé el mensaje. Soy muchas personas, pero no soy el que paga.
+9|Entonces te voy sacando caras hasta que aparezca una que sepa algo.
+=
+18|Basta. Esa es la mía. Y la verdad es que no me acuerdo quién pagó.
+@10|10|26|8|1||Lo que hay que soltar
+0|Escar lleva a su maestro a la espalda, adentro de un bloque de hielo. Pesa lo mismo que él.
+26|No vengo a llevármelo. Vengo a pedirte que lo sueltes.
+10|Si lo suelto, se va.
+26|Ya se fue. El que no se va sos vos.
+=
+0|El hielo se derritió despacio. Escar se quedó hasta la última gota.
+10|Pesaba menos de lo que yo creía.
+@11|11|12|3|1||Debajo del mar hay madera
+0|Abisal bajó más que nadie. Encontró el fondo del mar. Y abajo del fondo, una mesa.
+12|No sigas. Yo tapo eso por algo.
+11|Hay un nudo en la madera, Bruma. Y me miró.
+=
+12|Lo tapé para que durmieran tranquilos. Ahora ya sabés por qué no duermo.
+@12|12|17|5|1||Lo que Bruma tapa
+17|Anoche soñé tu niebla. Atrás había una hoja en blanco, enorme, y venía para acá.
+12|Todos tienen miedo cuando ven. Yo les saco el miedo.
+17|Les sacás el aviso.
+=
+12|Está bien. Que lo vean.
+0|Y la niebla se levantó. Del otro lado no había nada, y la nada avanzaba.
+@13|13|28|4|1||La madera del cielo
+28|El cielo se está viniendo abajo. Necesito vigas, y vos sos la madera más vieja que queda.
+13|Ya fui bosque una vez. Me hicieron lápiz.
+28|No te pido permiso. Te aviso.
+=
+13|Llevate las ramas que ya se cayeron. Son muchas, y aguantan más que yo.
+28|...Tendría que haber preguntado primero.
+@14|14|27|4|1||Té para cinco
+0|Micelia sienta a los Huecos a tomar el té todas las tardes. Ninguno toma. Ella sirve igual.
+27|A esos les queda un poco de tinta adentro. Un sorbo, nada más. Tengo tanta sed.
+14|Son mis invitados.
+=
+14|Tomá. Es té. No es lo que querés, pero es lo que hay.
+27|...Está caliente.
+@15|15|31|0|1||El que no huele a nada
+0|La manada nunca retrocedió. Esa noche, sí.
+15|No olés a miedo, ni a magia. No olés a nada. ¿Qué sos?
+31|Lo que quedó cuando se acabó la tinta.
+0|Detrás de él, algo con cuernos sonrió por primera vez en siglos.
+=
+31|Te dije que se fueran. Cuando él se despierta, yo no elijo.
+15|Las lobas dicen que hay dos ahí adentro. Y que uno tiene frío.
+@16|16|21|6|1||Que me veas igual
+0|La luz de Faro la borra. Por eso Ombra viene siempre de noche, y él nunca supo su cara.
+21|¿Hay alguien ahí? Corro la luz y se va. La dejo, y vuelve.
+16|No corras la luz. Peleá y mirame.
+=
+21|Ah. Sos vos. Hace años que me hacés compañía.
+@17|17|22|7|2||Once noches el mismo sueño
+17|Todos sueñan la misma hoja en blanco. Los treinta y dos. La misma noche.
+22|No es un sueño. Es un recuerdo. Yo ya estuve en esa hoja treinta y dos veces.
+17|Entonces mostrame cómo termina.
+=
+22|Siempre igual. Cambian los nombres, cambia el ganador, y al final hay blanco.
+@18|18|20|5|2||Quién pagó
+0|Antifaz se probó todas las caras hasta que una se acordó.
+18|Fue el viejo. Kaelum. Él mandó robar su propia Pluma.
+20|Kaelum me enseñó los colores. No te creo.
+18|Entonces te lo cuento con tus propios colores.
+=
+20|¿Para qué va a querer robarse a sí mismo?
+18|Para que nadie dibuje más. Tiene miedo de equivocarse otra vez.
+@19|19|1|6|2||Mellizos
+0|Nacieron del mismo trazo. Una subió, el otro cayó. No se hablan desde entonces.
+19|Rompiste el mundo, Nadir. Alguien te tiene que juzgar.
+1|Hacelo. Pero apretá fuerte, que quiero probar una cosa.
+=
+19|Lo tuyo tira para abajo y lo mío para arriba. En el medio, la grieta se cierra.
+1|Mamá siempre dijo que teníamos que trabajar juntos.
+@20|20|104|10|2|Hueco con tus colores|El azul que falta
+0|Una mañana, Prisma se despertó y el cielo era gris. No el cielo. Ella.
+20|Me sacó el azul. Y se lo puso a otro.
+0|El Hueco la miró con un azul que no era suyo.
+=
+20|Quedátelo un rato más. Te queda bien. Después me lo devolvés.
+@21|21|32|11|2||Lo ve llegar
+0|Faro lo vio venir a tres días de distancia. Tuvo tiempo de irse. Encendió la luz y se quedó.
+32|Apagala.
+21|No. Si te ven, se preparan. Un minuto alcanza.
+=
+0|Le borró la luz, el nombre de la torre y la mitad de la cara. Pero esa noche lo vieron todos.
+21|¿Se vio bien? Entonces valió.
+@22|22|24|7|2||La vez treinta y tres
+0|Ayer vio terminar el mundo treinta y dos veces. Siempre supo quién iba a pegar primero.
+22|Necesito a alguien que ni yo pueda adivinar.
+24|Ese soy yo. Ni yo sé lo que voy a hacer. ¡Mirá! No tengo idea.
+=
+22|Esto nunca había pasado.
+24|¡Cobro en monedas!
+@23|23|29|9|2||Coser o remachar
+29|La Rasgadura se cierra con remaches, señora. Placas de acero cada metro.
+23|Un mundo no es una lata. Se cose.
+0|A Sutura se le acaba el hilo. Y el hilo, desde siempre, es ella.
+=
+29|Usted no me dijo que cada puntada la gastaba.
+23|No me preguntaste. Alcanzame la aguja.
+@24|24|31|10|2||Una pregunta
+24|Apuesto contra el demonio. Si gano, contesta una pregunta. Si pierdo, se queda con mi suerte.
+31|No sabés lo que hacés.
+24|Nunca. Por eso funciona.
+=
+24|Pregunta: ¿quién mandó borrar todo?
+0|Atremexus se rió bajito. "Nadie. Es el primer dibujo. Quiere que terminen de dibujarlo, o que no haya nada."
+@25|25|2|8|2||La tumba vacía
+0|Hay una tumba sin nombre en el Patio. Dolmen la cuida hace siglos y nunca dijo de quién es.
+25|Yo me acuerdo del nombre de todos. De ese no. ¿A quién enterraron?
+2|Al primero. Kaelum lo tachó y me pidió que lo tapara.
+=
+25|Está vacía.
+2|Hace mucho que está vacía. Me daba vergüenza decirlo.
+@26|26|105|8|1|Siete Huecos|Doce campanadas
+0|La campana de Réquiem suena para los que se van. Para los Huecos no suena.
+26|Si no suena, es porque todavía están en algún lado.
+26|No les voy a pegar. Los voy a hacer dormir.
+=
+26|Descansen acá. Cuando vuelvan sus almas, van a necesitar un cuerpo que no esté cansado.
+@27|27|103|8|2|Su sed|Rojo regalado
+0|Una noche, la sed de Carmín se paró delante de ella y le puso su propia cara.
+103|Sin mí no sos nadie. Sin mí te secás.
+27|Entonces nos secamos las dos.
+=
+27|Sutura necesita hilo. Tomá mi rojo. Todo.
+0|Y fue la primera vez que Carmín no tuvo sed.
+@28|28|8|2|2||La otra Pluma
+0|Yunque quiso forjar otra Pluma adentro del volcán. Era la única fragua lo bastante caliente.
+8|Mi hija no es tu horno.
+28|Un golpe más. Con uno más sale. Siempre sale con uno más.
+=
+0|No salió. El metal quedó con forma de lápiz mordido.
+28|Hay cosas que no se forjan. Se encuentran.
+@29|29|33|9|2||El mensajero
+0|Orión no recuerda de dónde vino. Llegó con un mensaje, y el mensaje se le borró.
+29|A las máquinas, cuando se olvidan, se les da un golpecito.
+33|¿Y funciona?
+29|A veces explotan.
+=
+33|Me acuerdo de una parte. El mensaje no era para ninguno de ustedes. Era para alguien de afuera.
+@30|30|31|0|2||La confesión
+30|Al primero le salió un brazo más largo que el otro, y lo taché. A vos te dibujé cuando ya no quedaba tinta.
+31|No quiero que me pidas perdón.
+30|¿Qué querés?
+31|Una pelea justa. Sin magia. A ver cuánto valés sin la Pluma.
+=
+30|Perdí la cuenta de los que borré. A vos no te voy a borrar nunca más.
+31|Con eso alcanza.
+@31|31|102|10|2|Atremexus|De igual a igual
+0|Atremexus vino a cobrar. Le había prestado el cuerpo vacío, y quería devolución.
+102|Te di fuerza cuando no eras nada. Ahora sos mío.
+31|Era un trato entre alguien con hambre y alguien con frío. Hagamos otro.
+=
+102|...Hace mil años que nadie me discute.
+31|Mitad y mitad. Y el nombre lo pongo yo.
+@32|32|30|11|2||La voz que cuenta
+0|Ya sabés quién soy. Soy el que te contó todo esto. Tengo un brazo más largo que el otro.
+32|No odio lo que hiciste, Kaelum. Quiero una hoja limpia. En una hoja limpia nadie salió mal.
+30|Vení, entonces. Terminá lo que yo no pude mirar.
+=
+0|Llegué hasta él con la goma en la mano. Y dudé.
+30|Yo también dudé. Por eso saliste así.
+@33|33|32|11|2||Treinta y tres
+0|Todos están detrás de Orión. Los treinta y uno. Nadie habla.
+32|Te voy a borrar hasta los botones de la mano.
+33|Ya me acordé del mensaje. La Pluma nunca se perdió. La tiene el que está mirando.
+=
+0|No había que vencerme. Había que terminarme.
+0|Gracias. Quedó un poco torcido. Es la primera línea mía que me gusta.
+30|Contemos otra vez. Treinta y uno, treinta y dos, treinta y tres...
+30|Treinta y cuatro.

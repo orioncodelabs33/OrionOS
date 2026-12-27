@@ -1,0 +1,166 @@
+{
+  "_ayuda": "OrionOS 8. Casi todo se cambia hablandole a Orion. Tambien se puede editar este archivo.",
+  "operador": "",
+  "acento": "#5B8CFF",
+  "acento2": "#9DB8FF",
+  "fondo": "orion",
+  "entrada_pc": "",
+  "clima": {},
+  "voz_volumen": 0.9,
+  "voz_intro": "hora",
+  "noche": {
+    "desde": "23:30",
+    "hasta": "07:00"
+  },
+  "favoritos": [
+    {
+      "tipo": "accion",
+      "accion": "pc",
+      "titulo": "Arrancar sistema"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.netflix.ninja"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.google.android.youtube.tv"
+    },
+    {
+      "tipo": "app",
+      "paquete": "ar.com.flow.androidtv"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.disney.disneyplus"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.wbd.stream"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.amazon.amazonvideo.livingroom"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.cine.reel"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.spotify.tv.android"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.apple.atve.androidtv.appletv"
+    },
+    {
+      "tipo": "app",
+      "paquete": "tv.pluto.android"
+    },
+    {
+      "tipo": "app",
+      "paquete": "com.plexapp.android"
+    },
+    {
+      "tipo": "app",
+      "paquete": "tv.twitch.android.app"
+    },
+    {
+      "tipo": "entrada",
+      "titulo": "HDMI 1",
+      "hdmi": 1
+    },
+    {
+      "tipo": "accion",
+      "accion": "ajustes",
+      "titulo": "Ajustes"
+    }
+  ],
+  "apps_cine": [
+    "com.netflix.ninja",
+    "com.google.android.youtube.tv",
+    "ar.com.flow.androidtv",
+    "com.disney.disneyplus",
+    "com.wbd.stream",
+    "com.spotify.tv.android",
+    "com.google.android.tv.inputplayer",
+    "com.mediatek.wwtv.tvcenter",
+    "com.google.android.youtube.tvkids",
+    "com.amazon.amazonvideo.livingroom",
+    "com.apple.atve.androidtv.appletv",
+    "tv.pluto.android",
+    "com.plexapp.android",
+    "com.cine.reel"
+  ],
+  "apps_invitado": [
+    "com.google.android.youtube.tv",
+    "com.netflix.ninja",
+    "com.disney.disneyplus",
+    "ar.com.flow.androidtv"
+  ],
+  "macros": [
+    {
+      "id": "trabajar",
+      "titulo": "Trabajar",
+      "descripcion": "Pasa a la PC",
+      "icono": "laptop",
+      "pasos": [
+        {
+          "accion": "pc"
+        }
+      ]
+    },
+    {
+      "id": "peli",
+      "titulo": "Noche de película",
+      "descripcion": "Modo noche, volumen 30 % y Netflix",
+      "icono": "clapperboard",
+      "pasos": [
+        {
+          "accion": "noche",
+          "on": true
+        },
+        {
+          "accion": "volumen",
+          "nivel": 30
+        },
+        {
+          "accion": "esperar",
+          "ms": 1600
+        },
+        {
+          "accion": "abrir",
+          "paquete": "com.netflix.ninja"
+        }
+      ]
+    },
+    {
+      "id": "musica",
+      "titulo": "Música",
+      "descripcion": "Abre Spotify",
+      "icono": "music",
+      "pasos": [
+        {
+          "accion": "abrir",
+          "paquete": "com.spotify.tv.android"
+        }
+      ]
+    },
+    {
+      "id": "dormir",
+      "titulo": "Dormir en 30",
+      "descripcion": "Temporizador de 30 minutos",
+      "icono": "moon",
+      "pasos": [
+        {
+          "accion": "temporizador",
+          "min": 30
+        }
+      ]
+    }
+  ],
+  "ocultar": [
+    "com.tcl.messagebox"
+  ]
+}

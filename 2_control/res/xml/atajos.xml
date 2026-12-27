@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="hablar" android:enabled="true" android:icon="@drawable/at_mic" android:shortcutShortLabel="@string/hablar" android:shortcutLongLabel="@string/hablar_l">
+    <intent android:action="com.orioncodelabs.remote.HABLAR" android:targetPackage="com.orioncodelabs.remote" android:targetClass="com.orioncodelabs.remote.Toque"/>
+    <categories android:name="android.shortcut.conversation"/>
+  </shortcut>
+</shortcuts>

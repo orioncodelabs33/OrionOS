@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orioncodelabs.instalador">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <!-- que la copia no se corte si la persona cambia de aplicacion -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+  <!-- el control es otra aplicacion y se baja aparte: aca solo se mira si esta, para abrirlo -->
+  <queries><package android:name="com.orioncodelabs.remote"/></queries>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="true"/>
+  <uses-feature android:name="android.hardware.wifi" android:required="true"/>
+  <application android:label="OrionOS Instalador" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:dataExtractionRules="@xml/copias" android:allowBackup="false"
+      android:appCategory="productivity" android:enableOnBackInvokedCallback="true" android:theme="@style/Orion" android:supportsRtl="true" android:extractNativeLibs="false" android:hasCode="true">
+    <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|touchscreen|density|uiMode|layoutDirection|locale|fontScale|fontWeightAdjustment|colorMode|mcc|mnc">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <service android:name=".Obra" android:exported="false" android:foregroundServiceType="connectedDevice"/>
+  </application>
+</manifest>

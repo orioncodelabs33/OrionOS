@@ -1,0 +1,7 @@
+package arcanum;
+import android.opengl.GLES30;
+/** lamina de los 33 magos en su pose y en dos poses de prueba */
+public class PruebaLamina { public static void corre(Plata p,int fbo,String[] a) throws Exception { if(System.getenv("PRU")!=null)Vista.PRU=Integer.parseInt(System.getenv("PRU")); Vista v=new Vista(p); v.prepara(); v.arena(Integer.parseInt(a[1])); v.ar.paso(.05f,false); int modo=Integer.parseInt(a[2]); Luchador l=new Luchador(); v.lu.add(l); v.ex=.4f;v.ey=1.35f;v.ez=System.getenv("LEJ")!=null?Float.parseFloat(System.getenv("LEJ")):4.2f;v.ox=0;v.oy=1.05f;v.oz=0;v.fov=38;
+    int de=a.length>3?Integer.parseInt(a[3]):1,ha=a.length>4?Integer.parseInt(a[4]):33;
+    for(int n=de;n<=ha;n++){ l.pon(new Cuerpo(p.lee(String.format("m%02d.bin",n))),n); l.giro=.35f; float[] P=l.P; if(modo==1){ P[Cuerpo.MD]=.05f;P[Cuerpo.MD+1]=1.42f;P[Cuerpo.MD+2]=.62f; P[Cuerpo.MI]=.25f;P[Cuerpo.MI+1]=1.25f;P[Cuerpo.MI+2]=.22f; P[Cuerpo.GI]=.55f; P[Cuerpo.PI]=.2f;P[Cuerpo.PI+1]=.05f;P[Cuerpo.PI+2]=.38f; P[Cuerpo.PD]=-.2f;P[Cuerpo.PD+1]=.05f;P[Cuerpo.PD+2]=-.36f; P[Cuerpo.INC]=0;P[Cuerpo.INC+1]=.12f; P[1]=.86f; } if(modo==2){ P[Cuerpo.MD]=-.55f;P[Cuerpo.MD+1]=1.75f;P[Cuerpo.MD+2]=.05f; P[Cuerpo.MI]=.55f;P[Cuerpo.MI+1]=1.75f;P[Cuerpo.MI+2]=.05f; P[Cuerpo.PI]=.14f;P[Cuerpo.PI+1]=.60f;P[Cuerpo.PI+2]=.50f; P[Cuerpo.CAB+1]=-.3f; }
+      for(int k=0;k<4;k++)l.arma(.03f,0,0,0); v.dibuja(fbo); GLES30.glFinish(); GLES30.foto("/tmp/l"+n+".ppm",1280,720); l.c.borra(); } System.out.println("error "+GLES30.glGetError()); } }

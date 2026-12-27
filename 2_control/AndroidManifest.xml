@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orioncodelabs.remote">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <!-- Orion a mano: la esfera sobre otras apps, la barra fija y escuchar sin abrir la app -->
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <uses-feature android:glEsVersion="0x00020000" android:required="false"/>
+  <queries>
+    <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent>
+  </queries>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="true"/>
+  <application android:label="OriónOS Remote" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+      android:networkSecurityConfig="@xml/red" android:dataExtractionRules="@xml/copias" android:allowBackup="false" android:appCategory="productivity" android:enableOnBackInvokedCallback="true" android:theme="@style/Orion" android:supportsRtl="true">
+    <activity android:name=".MainActivity" android:exported="true"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|touchscreen|density|uiMode|layoutDirection|locale|fontScale|fontWeightAdjustment|colorMode|mcc|mnc"
+        android:windowSoftInputMode="adjustResize" android:launchMode="singleTask">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/atajos"/>
+    </activity>
+    <activity android:name=".Mando" android:exported="false" android:screenOrientation="sensorLandscape" android:launchMode="singleTop"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|touchscreen|density|uiMode|layoutDirection|locale|fontScale|fontWeightAdjustment|colorMode|mcc|mnc"/>
+    <activity android:name=".Toque" android:exported="true" android:theme="@style/Nada" android:excludeFromRecents="true" android:taskAffinity="" android:launchMode="singleInstance" android:noHistory="true"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|touchscreen|density|uiMode|layoutDirection|locale|fontScale|fontWeightAdjustment|colorMode|mcc|mnc">
+      <intent-filter><action android:name="android.intent.action.ASSIST"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+    </activity>
+    <service android:name=".Mano" android:exported="false" android:foregroundServiceType="microphone|shortService"/>
+    <service android:name=".Azulejo" android:exported="true" android:icon="@drawable/n_orion" android:label="Orión" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+    </service>
+    <receiver android:name=".Arranque" android:exported="false">
+      <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+    </receiver>
+  </application>
+</manifest>

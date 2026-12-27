@@ -1,0 +1,8 @@
+
+let G,gl; const PR={},U={};
+function m4(a,b){const r=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s}return r}
+const n3=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},x3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],s3=(a,b)=>a.map((v,i)=>v-b[i]);
+function mira(e,t){const f=n3(s3(t,e)),r=n3(x3(f,[0,1,0])),u=x3(r,f);return[new Float32Array([r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-d3(r,e),-d3(u,e),d3(f,e),1]),r,u,f]}
+function pers(fv,a,n,f){const t=1/Math.tan(fv*Math.PI/360);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0])}
+function prog(S,v,f,def=''){const H='#version 300 es\n'+def,q=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,H+'precision highp float;\n'+S[v]],[gl.FRAGMENT_SHADER,H+'precision mediump float;\n'+S[f]]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw v+f+gl.getShaderInfoLog(h);gl.attachShader(q,h)}gl.linkProgram(q);if(!gl.getProgramParameter(q,gl.LINK_STATUS))throw gl.getProgramInfoLog(q);const u={};q.u=n=>n in u?u[n]:(u[n]=gl.getUniformLocation(q,n));return q}
+function malla(v,i,st,at){const a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);if(i){const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,i,gl.STATIC_DRAW)}at.forEach(([n,t,z,o],k)=>{gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,n,t,z,st,o)});return a}

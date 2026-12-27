@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050813">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<title>OriónOS Remote</title>
+<style>
+{{ESTILO}}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<div id="cielo"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div id="tit"></div></div>
+
+<div id="splash">
+  <video id="spV" playsinline preload="auto"></video>
+  <div class="splogo"><img src="img/mark.png" alt=""><b>Orion<span>OS</span></b></div>
+</div>
+
+<div id="app">
+  <header class="cab">
+    <button class="tele" id="status"><span class="lg wait" id="stDot"><img src="img/mark.png" alt=""></span><span class="tx"><b id="stName">Conectando</b><small id="stSub">Buscando la TV</small></span></button>
+    <button class="rd" id="btnPower" aria-label="Encender o apagar la TV"><svg class="ic"><use href="#b-power"/></svg></button>
+    <button class="rd" id="btnSettings" aria-label="Ajustes"><svg class="ic"><use href="#b-sliders-horizontal"/></svg></button>
+  </header>
+
+  <main>
+    <section class="vista v-control" data-v="control"><div class="mando">
+      <div class="seg" id="modeSeg" style="--k:3"><i></i>
+        <button data-mode="dpad">Cruceta</button><button data-mode="touch">Táctil</button><button data-mode="cursor">Cursor</button></div>
+      <div class="zona">
+        <div class="orbita" id="dpad">
+          <svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle class="t1" cx="100" cy="100" r="97" pathLength="360"/><circle class="t2" cx="100" cy="100" r="96" pathLength="360"/></svg>
+          <svg class="arcl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" pathLength="360" transform="rotate(-121 100 100)"/><circle cx="100" cy="100" r="97" pathLength="360" transform="rotate(-121 100 100)"/></svg>
+          <div class="disco"><div class="foco"></div>
+            <div class="gajo g-up" data-k="up"><svg class="ic"><use href="#b-caret-up"/></svg></div>
+            <div class="gajo g-right" data-k="right"><svg class="ic"><use href="#b-caret-right"/></svg></div>
+            <div class="gajo g-down" data-k="down"><svg class="ic"><use href="#b-caret-down"/></svg></div>
+            <div class="gajo g-left" data-k="left"><svg class="ic"><use href="#b-caret-left"/></svg></div>
+          </div>
+          <button class="nucleo" data-k="ok">OK</button>
+        </div>
+        <div class="touch oculto" id="touch"><p id="touchHint"></p></div>
+      </div>
+      <div class="teclas">
+        <button class="tk luzt" data-k="back" aria-label="Atrás"><svg class="ic"><use href="#b-arrow-u-up-left"/></svg></button>
+        <button class="tk luzt" data-k="home" aria-label="Inicio"><svg class="ic"><use href="#b-house-simple"/></svg></button>
+        <button class="tk luzt" id="btnKeyboard" aria-label="Escribir en la TV"><svg class="ic"><use href="#b-keyboard"/></svg></button>
+        <button class="tk luzt" data-k="settings" aria-label="Ajustes de la TV"><svg class="ic"><use href="#b-gear-six"/></svg></button>
+      </div>
+      <div class="vol" id="vol">
+        <button data-vol="0" aria-label="Silenciar"><svg class="ic" id="muteIc"><use href="#b-speaker-high"/></svg></button>
+        <div class="riel" id="riel"><i></i><span class="cl"><em></em><b class="num"></b></span><span class="os"><em></em><b class="num"></b></span></div>
+        <button data-vol="-1" aria-label="Bajar el volumen"><svg class="ic"><use href="#b-minus"/></svg></button>
+        <button data-vol="1" aria-label="Subir el volumen" style="margin-left:-6px"><svg class="ic"><use href="#b-plus"/></svg></button>
+      </div>
+      <div class="sona" id="sona">
+        <button class="ab" id="sonaAb"><span class="cara" id="npC"><svg class="ic"><use href="#d-television-simple"/></svg></span><span><b id="npT">Nada sonando</b><small id="npS">YouTube, Netflix, Spotify</small></span></button>
+        <button class="bb" data-k="rew" aria-label="Retroceder"><svg class="ic"><use href="#f-rewind"/></svg></button>
+        <button class="bb g" data-media="toggle" aria-label="Reproducir o pausar"><svg class="ic" id="npP"><use href="#f-play"/></svg></button>
+        <button class="bb" data-k="ff" aria-label="Adelantar"><svg class="ic"><use href="#f-fast-forward"/></svg></button>
+        <i class="hilo" id="npH"></i>
+      </div>
+      <div class="fila-x atj" id="atajos"></div>
+    </div></section>
+
+    <section class="vista" data-v="apps"><div class="wr">
+      <h1>Apps</h1>
+      <div class="busca"><svg class="ic"><use href="#b-magnifying-glass"/></svg><input id="appQ" placeholder="Buscar en la TV" autocomplete="off" enterkeyhint="search"><button class="rd" id="appsRefresh" aria-label="Actualizar la lista"><svg class="ic"><use href="#b-arrows-clockwise"/></svg></button></div>
+      <div id="favCaja" class="oculto"><h2>Favoritas</h2><div class="fila-x fav" id="favs"></div></div>
+      <h2 id="appsT">Todas</h2><div class="bans" id="apps"></div>
+    </div></section>
+
+    <section class="vista v-orion" data-v="orion"><div class="ia" id="vIa">
+      <div class="arr">
+        <div class="seg" id="iaSeg" style="--k:2"><i></i><button data-ia="orden">Tele</button><button data-ia="charla">Charla</button></div>
+        <button class="temp oculto" id="iaTemp" aria-label="Temperatura de Orión IA"></button>
+        <button class="rd oculto" id="iaMano" aria-label="Orión flotante"><svg class="ic"><use href="#b-picture-in-picture"/></svg></button>
+        <button class="rd" id="iaMas" aria-label="Más opciones"><svg class="ic"><use href="#b-dots-three"/></svg></button>
+      </div>
+      <div class="orb"><canvas id="orbe"></canvas><div class="orbt" id="orbEst"></div></div>
+      <div class="hola"><h1 id="hoT"></h1><p class="sub" id="hoS"></p><div class="frases" id="frases"></div></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="compo" id="compo"><button class="no" id="iaNo" aria-label="Cancelar"><svg class="ic"><use href="#b-x"/></svg></button><textarea id="iaTxt" rows="1" autocomplete="off" enterkeyhint="send"></textarea><canvas id="onda"></canvas><button class="go" id="iaMic" aria-label="Hablar"><svg class="ic"><use href="#f-microphone"/></svg></button></div>
+    </div></section>
+
+    <section class="vista v-tele" data-v="tele">
+      <div class="enc"><div class="seg libre" id="teSeg" style="--k:3"><i></i><button data-pg="0">Acciones</button><button data-pg="1">Estado</button><button data-pg="2">Notas</button></div></div>
+      <div class="pags" id="pags">
+        <div class="pag"><div class="wr">
+          <button class="hero" id="esHe"><span class="le"><b>Personalizá tu tele</b><small id="heN">Fondos, íconos, menú y temas</small><span class="ir">Abrir el estudio</span></span><span class="tv" id="heTv"></span></button>
+          <div class="dos">
+            <button class="gran" data-act="pc"><span class="im" style="background-image:url(img/a_arrancar.webp)"></span><span class="so"></span><span class="le"><b>Arrancar sistema</b><small>Animación, voz y paso a tu PC</small></span><span class="pl"><svg class="ic"><use href="#f-play"/></svg></span></button>
+            <button class="gran" data-act="viaje"><span class="im" style="background-image:url(img/a_viaje.webp)"></span><span class="so"></span><span class="le"><b>Viaje espacial</b><small>Del universo al átomo. También es el protector de pantalla</small></span><span class="pl"><svg class="ic"><use href="#f-rocket-launch"/></svg></span></button>
+          </div>
+          <h2>Modos</h2><div class="llaves" id="modeTiles"></div>
+          <h2>Apagado automático</h2><div class="sup dial" id="dial"></div>
+          <h2>Ir a</h2><div class="lista" id="irA"></div>
+          <div id="macroCaja"><h2>Rutinas de la TV</h2><div class="lista" id="macroTiles"></div></div>
+          <h2>Animaciones</h2><div class="fila-x pelis">
+            <button class="peli" data-act="anim-intro"><span class="fo" style="background-image:url(img/a_intro.webp)"></span><b>Bienvenida</b><small>Constelación y saludo</small></button>
+            <button class="peli" data-act="anim-boot"><span class="fo" style="background-image:url(img/a_boot.webp)"></span><b>Encendido</b><small>La entrada completa</small></button>
+            <button class="peli" data-act="anim-arrancar"><span class="fo" style="background-image:url(img/a_previa.webp)"></span><b>Arrancar</b><small>Sin cambiar a la PC</small></button></div>
+          <h2>Energía</h2><div class="lista">
+            <button class="ren" data-act="power-menu"><svg class="ic"><use href="#d-arrow-clockwise"/></svg><div><b>Reiniciar o apagar</b><small>Abre el menú de energía en la TV</small></div><svg class="ic fl"><use href="#b-caret-right"/></svg></button>
+            <button class="ren" data-act="power-sleep"><svg class="ic"><use href="#d-moon"/></svg><div><b>Poner en reposo</b><small>Apaga la pantalla</small></div><svg class="ic fl"><use href="#b-caret-right"/></svg></button></div>
+        </div></div>
+        <div class="pag"><div class="wr">
+          <div class="sup reloj"><div class="ho num" id="sHora">--:--</div><p><b id="sSaludo"></b><br><span id="sOper"></span><br><span id="sClima"></span></p></div>
+          <div class="anis" style="margin-top:10px">
+            <div class="sup ani"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" pathLength="100"/><circle id="aRam" cx="37" cy="37" r="31" pathLength="100"/></svg><div><small>Memoria</small><b id="sRam">—</b><small id="sRam2"></small></div></div>
+            <div class="sup ani"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" pathLength="100"/><circle id="aDis" cx="37" cy="37" r="31" pathLength="100"/></svg><div><small>Espacio</small><b id="sDisk">—</b><small id="sDisk2"></small></div></div></div>
+          <div class="lista" style="margin-top:10px">
+            <div class="ren"><svg class="ic"><use href="#d-television-simple"/></svg><div><b>En pantalla</b></div><span class="va" id="sFg">—</span></div>
+            <div class="ren"><svg class="ic"><use href="#d-wifi-high"/></svg><div><b id="sSsid">Wi-Fi</b><small id="sSig"></small></div><span class="va" id="sPing">—</span></div>
+            <div class="ren"><svg class="ic"><use href="#d-thermometer-simple"/></svg><div><b>Temperatura</b></div><span class="va" id="sTerm">—</span></div>
+            <div class="ren"><svg class="ic"><use href="#d-clock"/></svg><div><b>Encendida hace</b></div><span class="va" id="sUp">—</span></div></div>
+          <h2>Abrir en la TV</h2><div class="llaves" id="desks"></div>
+        </div></div>
+        <div class="pag"><div class="wr">
+          <h2>Mandar algo a la TV</h2>
+          <textarea id="noteTxt" placeholder="Escribí una nota o una misión"></textarea>
+          <div class="par" style="margin-top:10px"><button class="bt pri" data-note="nota"><svg class="ic"><use href="#b-paper-plane-tilt"/></svg>Nota</button><button class="bt" data-note="mision"><svg class="ic"><use href="#b-flag-pennant"/></svg>Misión</button></div>
+          <h2>En la TV</h2><div id="notes"></div>
+          <h2>Portapapeles compartido</h2><textarea id="clipTxt" placeholder="Texto para pegar en la TV"></textarea><button class="bt lleno" id="clipSend" style="margin-top:10px"><svg class="ic"><use href="#b-clipboard-text"/></svg>Copiar en la TV</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="vista" data-v="juegos"><div class="wr">
+      <div class="arca"><div class="im"></div><div class="le"><b>ARCANUM</b><p>Peleas de magia en 3D, con 33 magos y una historia de 33 capítulos. Se juega en la TV y el celular es el mando.</p><div class="par"><button class="bt oro" id="arcJ"><svg class="ic"><use href="#f-play"/></svg><span>Jugar</span></button><button class="bt" id="arcM"><svg class="ic"><use href="#f-game-controller"/></svg><span>Mando</span></button></div></div></div>
+      <div class="sup dato"><svg class="ic"><use href="#d-users"/></svg><p id="arcN">Para jugar de a dos, en la TV entrá a “Uno contra uno” y que la otra persona escanee el QR con la cámara. No tiene que instalar nada.</p></div>
+    </div></section>
+  </main>
+
+  <nav class="menu" id="menu"><div class="caja"></div><svg class="hz" id="hz" aria-hidden="true"></svg><i id="lucero"></i>
+    <div class="lugs" id="lugs">
+      <button class="lug" data-tab="control"><span class="ii"><svg class="ic"><use href="#r-mando"/></svg><svg class="ic"><use href="#f-mando"/></svg></span><span>Control</span></button>
+      <button class="lug" data-tab="apps"><span class="ii"><svg class="ic"><use href="#r-squares-four"/></svg><svg class="ic"><use href="#f-squares-four"/></svg></span><span>Apps</span></button>
+      <button class="lug sol" data-tab="orion" aria-label="Orión"><canvas id="mini"></canvas><span>Orión</span></button>
+      <button class="lug" data-tab="tele"><span class="ii"><svg class="ic"><use href="#r-television-simple"/></svg><svg class="ic"><use href="#f-television-simple"/></svg></span><span>Tele</span></button>
+      <button class="lug" data-tab="juegos"><span class="ii"><svg class="ic"><use href="#r-game-controller"/></svg><svg class="ic"><use href="#f-game-controller"/></svg></span><span>Juegos</span></button>
+    </div></nav>
+</div>
+
+<div id="puerta" class="oculto"><div class="cj" id="puertaC"></div></div>
+<div id="est"><div class="esa">
+  <div class="esh"><button class="rd" id="esX" aria-label="Volver"><svg class="ic"><use href="#b-caret-left"/></svg></button><span class="tx"><b>Personalizar</b><small id="esN"></small></span><button class="rd" id="esU" aria-label="Deshacer"><svg class="ic"><use href="#b-arrow-u-up-left"/></svg></button><button class="rd" id="esM" aria-label="Guardar, compartir y más"><svg class="ic"><use href="#b-dots-three"/></svg></button></div>
+  <div class="esv" id="esV"><div class="tv" id="esTv"></div><i class="esl" id="esL"></i><button class="esf oculto" id="esF"><svg class="ic"><use href="#b-television-simple"/></svg>Mostrar en la tele</button></div>
+  <div class="fila-x esc" id="esC"></div></div>
+  <div class="esp" id="esP"></div><input type="file" id="esA" accept="image/*" class="oculto">
+</div>
+<div id="hoja"><div class="velo" id="velo"></div><div class="panel" id="panel"><div class="asa" id="asa"></div><div class="cont" id="hojaC"></div></div></div>
+<div id="isla" role="status"></div>
+
+<script>
+{{ORBE}}
+{{SCRIPT}}
+</script>
+</body>
+</html>

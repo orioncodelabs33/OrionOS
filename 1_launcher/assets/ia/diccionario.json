@@ -1,0 +1,1715 @@
+{
+ "version": 7,
+ "acciones": [
+  {
+   "id": "pantalla.negro",
+   "grupo": "pantalla",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "pantalla_off",
+   "que_hace": "Pone la pantalla en negro sin apagar la TV: el sonido y Orión siguen",
+   "parametros": {},
+   "ejemplos": [
+    "apagá la pantalla",
+    "poné la pantalla en negro"
+   ],
+   "patrones": [
+    "^apaga (?:la )?pantalla$",
+    "pantalla (?:en )?negr[oa]"
+   ],
+   "corto": "pantalla en negro, el sonido sigue"
+  },
+  {
+   "id": "pantalla.prender",
+   "grupo": "pantalla",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "pantalla_on",
+   "que_hace": "Vuelve a mostrar la pantalla",
+   "parametros": {},
+   "ejemplos": [
+    "prendé la pantalla",
+    "encendé la pantalla"
+   ],
+   "patrones": [
+    "^(?:prende|encende|enciende|mostra) (?:la )?pantalla$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "pantalla.brillo",
+   "grupo": "pantalla",
+   "estado": "prueba",
+   "confirma": false,
+   "voz": "brillo_baja",
+   "que_hace": "Brillo: nivel de 15 a 100 (mitad = 50), o dir",
+   "parametros": {
+    "dir": {
+     "tipo": "opcion",
+     "valores": [
+      "sube",
+      "baja"
+     ]
+    },
+    "nivel": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [
+    "bajá el brillo",
+    "subí el brillo",
+    "brillo al 40"
+   ],
+   "patrones": [
+    "^(?P<dir>subi|sube|baja) (?:el )?brillo$",
+    "^(?:pone )?(?:el )?brillo (?:al|en) (?P<nivel>\\d+)"
+   ],
+   "corto": "15 a 100"
+  },
+  {
+   "id": "tv.apagar",
+   "grupo": "pantalla",
+   "estado": "existe",
+   "confirma": true,
+   "voz": "apagar_tv",
+   "que_hace": "Apaga la TV (reposo). Para volver hace falta el control o Encender",
+   "parametros": {},
+   "ejemplos": [
+    "apagá la tele",
+    "apagá el televisor"
+   ],
+   "patrones": [
+    "^apaga (?:la |el )?(?:tele|tv|televisor|televisión|television)$",
+    "^apagate$"
+   ],
+   "corto": "reposo"
+  },
+  {
+   "id": "tv.apagar_en",
+   "grupo": "pantalla",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "dormir",
+   "que_hace": "Programa el apagado",
+   "parametros": {
+    "minutos": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [
+    "apagate en una hora",
+    "apagá la tele en 30 minutos"
+   ],
+   "patrones": [
+    "^apaga(?:te| la tele| la tv| el televisor) en (?P<minutos>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "tv.cancelar_apagado",
+   "grupo": "pantalla",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "dormir_cancel",
+   "que_hace": "Cancela el apagado programado",
+   "parametros": {},
+   "ejemplos": [
+    "cancelá el apagado"
+   ],
+   "patrones": [
+    "cancela(?: el)? apagado"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "volumen.subir",
+   "grupo": "volumen",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "vol_sube",
+   "que_hace": "Sube el volumen",
+   "parametros": {},
+   "ejemplos": [
+    "subí el volumen",
+    "más fuerte",
+    "subile"
+   ],
+   "patrones": [
+    "^subi(?:le)?(?: (?:un poco )?(?:el |al )?volumen)?(?: un poco)?$",
+    "^mas fuerte$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "volumen.bajar",
+   "grupo": "volumen",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "vol_baja",
+   "que_hace": "Baja el volumen",
+   "parametros": {},
+   "ejemplos": [
+    "bajá el volumen",
+    "más bajo",
+    "bajale"
+   ],
+   "patrones": [
+    "^baja(?:le)?(?: (?:un poco )?(?:el |al )?volumen)?(?: un poco)?$",
+    "^mas bajo$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "volumen.poner",
+   "grupo": "volumen",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "sonido",
+   "que_hace": "Pone el volumen en un valor de 0 a 100",
+   "parametros": {
+    "nivel": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [
+    "volumen al 30",
+    "poné el volumen en 15"
+   ],
+   "patrones": [
+    "^(?:pone )?(?:el )?volumen (?:al|en|a) (?P<nivel>\\d+)"
+   ],
+   "corto": "0 a 100"
+  },
+  {
+   "id": "volumen.silenciar",
+   "grupo": "volumen",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "silencio",
+   "que_hace": "Silencia o devuelve el sonido",
+   "parametros": {},
+   "ejemplos": [
+    "silencio",
+    "silenciá la tele",
+    "mute"
+   ],
+   "patrones": [
+    "^(?:silencio|mute|silencia(?: la tele| la tv)?|callate)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "medios.pausa",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "pausado",
+   "que_hace": "Pausa",
+   "parametros": {},
+   "ejemplos": [
+    "pausa",
+    "pausá la película",
+    "pará el video"
+   ],
+   "patrones": [
+    "^(?:pausa|para|frena)(?:lo|la)?(?: (?:la |el )?(?:pelicula|video|musica|cancion|serie))?$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "medios.play",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "reproduciendo",
+   "que_hace": "Sigue reproduciendo",
+   "parametros": {},
+   "ejemplos": [
+    "play",
+    "dale play",
+    "seguí",
+    "reanudá"
+   ],
+   "patrones": [
+    "^(?:dale )?play$",
+    "^(?:segui|continua|reanuda)(?: (?:la |el )?(?:pelicula|video|musica|cancion|serie))?$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "medios.siguiente",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "siguiente",
+   "que_hace": "Pasa al siguiente",
+   "parametros": {},
+   "ejemplos": [
+    "siguiente",
+    "pasá la canción"
+   ],
+   "patrones": [
+    "^(?:siguiente|proxim[oa])(?: (?:cancion|video|tema|capitulo))?$",
+    "^pasa (?:la |el )?(?:cancion|video|tema|capitulo)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "medios.anterior",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "anterior",
+   "que_hace": "Vuelve al anterior",
+   "parametros": {},
+   "ejemplos": [
+    "anterior",
+    "el tema anterior"
+   ],
+   "patrones": [
+    "^(?:el |la )?(?:cancion |video |tema )?anterior$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "medios.adelantar",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "adelantar",
+   "que_hace": "Adelanta",
+   "parametros": {},
+   "ejemplos": [
+    "adelantá",
+    "adelantá un poco"
+   ],
+   "patrones": [
+    "^adelanta(?: un poco)?$"
+   ],
+   "corto": "un poco"
+  },
+  {
+   "id": "medios.retroceder",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "retroceder",
+   "que_hace": "Retrocede",
+   "parametros": {},
+   "ejemplos": [
+    "retrocedé",
+    "volvé un poco"
+   ],
+   "patrones": [
+    "^(?:retrocede|volve un poco)(?: un poco)?$"
+   ],
+   "corto": "un poco"
+  },
+  {
+   "id": "medios.omitir_anuncio",
+   "grupo": "medios",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "anuncio",
+   "que_hace": "Omite el anuncio de YouTube o de la app: espera el botón y lo toca",
+   "parametros": {},
+   "ejemplos": [
+    "omití el anuncio",
+    "saltá la publicidad"
+   ],
+   "patrones": [
+    "^(?:omiti|salta|saca|skipea) (?:el |la |los )?(?:anuncios?|publicidad|propaganda)$"
+   ],
+   "corto": "espera el botón y salta el anuncio"
+  },
+  {
+   "id": "medios.repetir",
+   "grupo": "medios",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "repetir",
+   "que_hace": "Vuelve a poner desde el principio lo que está sonando (de nuevo, otra vez, repetilo)",
+   "parametros": {},
+   "ejemplos": [
+    "poné de nuevo el tema",
+    "otra vez",
+    "repetilo"
+   ],
+   "patrones": [],
+   "corto": "de nuevo desde el principio"
+  },
+  {
+   "id": "medios.ir",
+   "grupo": "medios",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "ir_minuto",
+   "que_hace": "Va a un momento exacto de lo que suena. tiempo: \"1:40\", \"0:30\", \"mitad\" o \"final\"",
+   "parametros": {
+    "tiempo": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "andá al minuto 1:40",
+    "andá a la mitad"
+   ],
+   "patrones": [],
+   "corto": "momento exacto: \"1:40\", \"mitad\", \"final\""
+  },
+  {
+   "id": "youtube.poner",
+   "grupo": "apps",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "cancion",
+   "que_hace": "Busca en YouTube y reproduce el primer resultado (canción, video o tráiler NUEVO)",
+   "parametros": {
+    "busqueda": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "poné música de Soda Stereo",
+    "abrí YouTube y poné De Música Ligera",
+    "buscá en YouTube trailers de terror"
+   ],
+   "patrones": [
+    "^(?:abri|abre|abrime|entra a) (?:el )?youtube y (?:pone|poneme|busca|reproduci) (?P<busqueda>.+)$",
+    "^busca en youtube (?P<busqueda>.+)$",
+    "^(?:pone|poneme|reproduci) (?:la cancion |el tema (?!en )|el video de |musica de )(?P<busqueda>.+)$"
+   ],
+   "corto": "busca y reproduce algo NUEVO"
+  },
+  {
+   "id": "app.buscar",
+   "grupo": "apps",
+   "estado": "prueba",
+   "confirma": false,
+   "voz": "pelicula",
+   "que_hace": "Abre una app y busca adentro (Netflix, CineReel, Spotify…)",
+   "parametros": {
+    "app": {
+     "tipo": "texto"
+    },
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "buscá Matrix en CineReel",
+    "buscá Dark en Netflix"
+   ],
+   "patrones": [
+    "^busca (?P<texto>.+) en (?P<app>cinereel|cine reel|cinerel|cinerell|netflix|disney(?: plus)?|prime(?: video)?|hbo(?: max)?|max|spotify|flow)$"
+   ],
+   "corto": "busca dentro de una app (Netflix, CineReel, Spotify…)"
+  },
+  {
+   "id": "app.abrir",
+   "grupo": "apps",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "app",
+   "que_hace": "Abre una app instalada",
+   "parametros": {
+    "app": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "abrí CineReel",
+    "abrime Netflix",
+    "entrá a Spotify"
+   ],
+   "patrones": [
+    "^(?:abri|abre|abrime|entra a|pone) (?:la app (?:de )?)?(?P<app>cinereel|cine reel|cinerel|cinerell|youtube|netflix|disney(?: plus)?|prime(?: video)?|hbo(?: max)?|max|spotify|flow|play store|ajustes|configuracion)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "app.inicio",
+   "grupo": "apps",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "inicio",
+   "que_hace": "Vuelve al inicio de OrionOS",
+   "parametros": {},
+   "ejemplos": [
+    "volvé al inicio",
+    "inicio",
+    "cerrá la app"
+   ],
+   "patrones": [
+    "^(?:volve al |anda al |ir al )?(?:inicio|home)$",
+    "^(?:cerra|sali de) (?:la |esta )?app(?:licacion)?$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "app.atras",
+   "grupo": "apps",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Botón atrás",
+   "parametros": {},
+   "ejemplos": [
+    "atrás",
+    "volvé"
+   ],
+   "patrones": [
+    "^(?:atras|volve|volve atras)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "entrada.pc",
+   "grupo": "apps",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "v_pc",
+   "que_hace": "Arranca el sistema: pasa a la computadora",
+   "parametros": {},
+   "ejemplos": [
+    "poné la compu",
+    "arrancá sistema",
+    "abrí mi PC"
+   ],
+   "patrones": [
+    "^(?:pone|abri|anda a|pasa a) (?:la |mi )?(?:compu|computadora|pc)$",
+    "^arranca(?:r)? (?:el )?sistema$"
+   ],
+   "corto": "pasa a la computadora"
+  },
+  {
+   "id": "entrada.hdmi",
+   "grupo": "apps",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "v_hdmi1",
+   "que_hace": "Cambia de entrada HDMI",
+   "parametros": {
+    "numero": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [
+    "poné HDMI 1",
+    "cambiá a hdmi 2"
+   ],
+   "patrones": [
+    "^(?:pone|cambia a|pasa a) (?:el )?hdmi (?P<numero>\\d)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "tecla",
+   "grupo": "control",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Mueve el foco o acepta",
+   "parametros": {
+    "dir": {
+     "tipo": "opcion",
+     "valores": [
+      "arriba",
+      "abajo",
+      "izquierda",
+      "derecha",
+      "ok"
+     ]
+    },
+    "veces": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [
+    "arriba",
+    "derecha",
+    "aceptar"
+   ],
+   "patrones": [
+    "^(?P<dir>arriba|abajo|izquierda|derecha|ok|aceptar)$"
+   ],
+   "corto": "mueve el foco"
+  },
+  {
+   "id": "texto.escribir",
+   "grupo": "control",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "escribiendo",
+   "que_hace": "Escribe en el campo abierto",
+   "parametros": {
+    "texto": {
+     "tipo": "texto"
+    },
+    "enviar": {
+     "tipo": "si_no"
+    }
+   },
+   "ejemplos": [
+    "escribí Volver al Futuro"
+   ],
+   "patrones": [
+    "^escribi (?P<texto>.+)$"
+   ],
+   "corto": "en el campo abierto"
+  },
+  {
+   "id": "modo.cine",
+   "grupo": "modos",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "cine_on",
+   "que_hace": "Modo cine",
+   "parametros": {
+    "activo": {
+     "tipo": "si_no"
+    }
+   },
+   "ejemplos": [
+    "activá modo cine",
+    "sacá el modo cine"
+   ],
+   "patrones": [
+    "^(?:prende|encende|enciende|activa|pone|abri|abre) (?:el )?modo cine$",
+    "^(?P<no>apaga|desactiva|saca|quita|cerra) (?:el )?modo cine$",
+    "^modo cine$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "modo.noche",
+   "grupo": "modos",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "v_noche",
+   "que_hace": "Filtro nocturno",
+   "parametros": {
+    "activo": {
+     "tipo": "si_no"
+    }
+   },
+   "ejemplos": [
+    "modo noche",
+    "sacá el filtro nocturno"
+   ],
+   "patrones": [
+    "^(?:(?:prende|encende|enciende|activa|pone|abri|abre) )?(?:el )?(?:modo noche|filtro nocturno)$",
+    "^(?P<no>apaga|desactiva|saca|quita|cerra) (?:el )?(?:modo noche|filtro nocturno)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "modo.invitado",
+   "grupo": "modos",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "v_invitado_on",
+   "que_hace": "Modo invitado",
+   "parametros": {
+    "activo": {
+     "tipo": "si_no"
+    }
+   },
+   "ejemplos": [
+    "modo invitado",
+    "desactivá el modo invitado"
+   ],
+   "patrones": [
+    "^(?:(?:prende|encende|enciende|activa|pone|abri|abre) )?(?:el )?modo invitado$",
+    "^(?P<no>apaga|desactiva|saca|quita|cerra) (?:el )?modo invitado$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "timer.crear",
+   "grupo": "tiempo",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "timer_inicio",
+   "que_hace": "Temporizador grande en pantalla. duracion en palabras: \"90 segundos\", \"20 minutos\"",
+   "parametros": {
+    "duracion": {
+     "tipo": "texto"
+    },
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "temporizador de 10 minutos",
+    "poné un timer de 30 segundos",
+    "avisame en 5 minutos"
+   ],
+   "patrones": [
+    "^(?:pone |poneme |crea )?(?:un )?(?:temporizador|timer) (?:de|en|por) (?P<duracion>.+)$",
+    "^avisame en (?P<duracion>.+)$"
+   ],
+   "corto": "\"20 minutos\""
+  },
+  {
+   "id": "timer.cancelar",
+   "grupo": "tiempo",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "timer_cancel",
+   "que_hace": "Cancela el temporizador",
+   "parametros": {},
+   "ejemplos": [
+    "cancelá el temporizador"
+   ],
+   "patrones": [
+    "^(?:cancela|para|saca) (?:el )?(?:temporizador|timer)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "recordatorio.crear",
+   "grupo": "tiempo",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "recordatorio",
+   "que_hace": "Recordatorio a una hora",
+   "parametros": {
+    "hora": {
+     "tipo": "texto"
+    },
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "recordame a las 9 sacar la basura"
+   ],
+   "patrones": [
+    "^recordame (?:a las (?P<hora>[\\d:]+)(?: (?:que |de )?)?)(?P<texto>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "hora.decir",
+   "grupo": "tiempo",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Dice la hora o la fecha",
+   "parametros": {
+    "que": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "qué hora es",
+    "qué día es hoy"
+   ],
+   "patrones": [
+    "^que (?P<que>hora|dia|fecha) es(?: hoy)?$"
+   ],
+   "corto": "hora o fecha"
+  },
+  {
+   "id": "nota.agregar",
+   "grupo": "notas",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "nota",
+   "que_hace": "Guarda una nota",
+   "parametros": {
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "anotá comprar pan",
+    "nota: llamar a Juan"
+   ],
+   "patrones": [
+    "^(?:anota|nota)(?::| que)? (?P<texto>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "nota.leer",
+   "grupo": "notas",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "notas_abre",
+   "que_hace": "Lee las notas",
+   "parametros": {},
+   "ejemplos": [
+    "leé mis notas"
+   ],
+   "patrones": [
+    "^(?:lee|mostra|abri) (?:mis |las )?notas$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "nota.borrar",
+   "grupo": "notas",
+   "estado": "existe",
+   "confirma": true,
+   "voz": "nota_borra",
+   "que_hace": "Borra una nota",
+   "parametros": {
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "borrá la nota del pan"
+   ],
+   "patrones": [
+    "^borra la nota (?:de |del )?(?P<texto>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "fondo.cambiar",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "fondo",
+   "que_hace": "Cambia a un fondo guardado",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "cambiá el fondo",
+    "poné el fondo de Orión"
+   ],
+   "patrones": [
+    "^cambia (?:el )?fondo$",
+    "^pone (?:el )?fondo (?:de |del )(?P<nombre>.+)$"
+   ],
+   "corto": "uno guardado"
+  },
+  {
+   "id": "fondo.crear",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "creando",
+   "que_hace": "La IA diseña un fondo animado nuevo",
+   "parametros": {
+    "descripcion": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "creá un fondo de aurora boreal",
+    "hacé un fondo con lluvia de estrellas"
+   ],
+   "patrones": [
+    "^(?:crea|crear|hace|haceme|dibuja) un fondo (?:de |con |que )?(?P<descripcion>.+)$"
+   ],
+   "corto": "fondo nuevo del inicio"
+  },
+  {
+   "id": "fondo.anterior",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "fondo_volver",
+   "que_hace": "Vuelve al fondo anterior",
+   "parametros": {},
+   "ejemplos": [
+    "volvé al fondo anterior"
+   ],
+   "patrones": [
+    "^volve al fondo anterior$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "tema.color",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "tema",
+   "que_hace": "Cambia el color del launcher",
+   "parametros": {
+    "color": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "poné el tema en violeta",
+    "cambiá el color a verde"
+   ],
+   "patrones": [
+    "^(?:pone|cambia) (?:el )?(?:tema|color)(?: del launcher)? (?:en|a) (?P<color>\\w+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "estilo.crear",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "creando",
+   "que_hace": "Rediseña toda la pantalla de inicio según un estilo: colores, fondo, efecto, reloj e íconos. También pone un tema por su nombre (Orión, Aurora, Neón, Carbón, Atardecer, Océano, Invierno, Bosque, Dorado, Cereza)",
+   "parametros": {
+    "pedido": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "diseñá la tele estilo cyberpunk rojo",
+    "poné el tema Neón",
+    "hacé el inicio elegante en negro y dorado"
+   ],
+   "patrones": [
+    "^(?:disena|disename|redisena|redecora|decora|decorame|personaliza|personalizame|ambienta) (?:la tele|la tv|el launcher|el inicio|mi tele|mi launcher|orion ?os|la pantalla(?: de inicio)?|todo)(?: (?:con|como|de|en|estilo|al|un|tema|onda|modo))* (?P<pedido>.+)$",
+    "^(?:pone|poneme|cambia|cambia a|activa|usa) (?:el |al )?tema (?P<pedido>orion|aurora|neon|carbon|atardecer|oceano|invierno|bosque|dorado|cereza)$"
+   ],
+   "corto": "rediseña toda la pantalla según un estilo, o pone un tema por nombre"
+  },
+  {
+   "id": "estilo.fabrica",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": true,
+   "voz": "listo",
+   "que_hace": "Vuelve toda la personalización de la pantalla a como vino",
+   "parametros": {},
+   "ejemplos": [
+    "volvé el diseño a como estaba de fábrica"
+   ],
+   "patrones": [
+    "^(?:volve|restaura|restablece) (?:el |todo el )?(?:diseno|aspecto|estilo)(?: (?:original|de fabrica|a como estaba|a como vino))*$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "inicio.reloj",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "reloj",
+   "que_hace": "Muestra u oculta el reloj grande",
+   "parametros": {
+    "activo": {
+     "tipo": "si_no"
+    }
+   },
+   "ejemplos": [
+    "mostrá el reloj",
+    "sacá el reloj"
+   ],
+   "patrones": [
+    "^(?:mostra|pone) (?:el |un )?reloj(?: grande)?$",
+    "^(?P<no>apaga|desactiva|saca|quita|cerra|oculta) (?:el )?reloj$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "inicio.fijar_app",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Agrega o quita UNA app de la barra del inicio, sin tocar las demás",
+   "parametros": {
+    "app": {
+     "tipo": "texto"
+    },
+    "activo": {
+     "tipo": "si_no"
+    }
+   },
+   "ejemplos": [
+    "agregá CineReel al inicio",
+    "poné Play Store en la barra",
+    "sacá Flow del inicio"
+   ],
+   "patrones": [
+    "^(?:agrega|pone|suma) (?P<app>.+) (?:al inicio|a la barra|en la barra|a la barra de abajo|en el inicio)$",
+    "^(?P<no>saca|quita) (?P<app>.+) (?:del inicio|de la barra|de la barra de abajo)$"
+   ],
+   "corto": "UNA app de la barra del inicio"
+  },
+  {
+   "id": "vistos.abrir",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "enseguida",
+   "que_hace": "Abre Continuar viendo: el historial de lo que se vio en esta TV",
+   "parametros": {},
+   "ejemplos": [
+    "continuar viendo",
+    "mostrame el historial",
+    "qué estaba viendo"
+   ],
+   "patrones": [
+    "^(?:(?:abri|abrime|mostra|mostrame|ver|quiero ver|anda a|pone) )?(?:(?:el|mi|la lista de) )?(?:historial|continuar viendo|seguir viendo)(?: de (?:la tele|videos|lo que vi))?$",
+    "^que (?:estaba|estuve|estabamos|estuvimos) viendo$"
+   ],
+   "corto": "historial de lo visto"
+  },
+  {
+   "id": "vistos.seguir",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "reproduciendo_3",
+   "que_hace": "Sigue un video, una serie o una app donde quedó. Sin que = lo último",
+   "parametros": {
+    "que": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "seguí con lo que estaba viendo",
+    "seguí viendo La casa de papel"
+   ],
+   "patrones": [
+    "^(?:segui|seguime|seguimos|continua|continuemos|pone|poneme|volve a poner)(?: con)? (?:lo (?:ultimo )?que (?:estaba|estuve|estabamos|estuvimos) viendo|lo ultimo que vi|donde (?:quede|quedamos|habiamos quedado|estaba))$",
+    "^(?:segui|continua)r? viendo$",
+    "^(?:segui|continua)r? viendo (?P<que>.+)$"
+   ],
+   "corto": "sigue donde quedó; sin que = lo último"
+  },
+  {
+   "id": "vistos.quitar",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Saca una sola cosa de Continuar viendo, por su nombre",
+   "parametros": {
+    "que": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "borrá Persiana Americana del historial"
+   ],
+   "patrones": [
+    "^(?:borra|borrame|saca|sacame|quita|elimina) (?!tod[oa]s?\\b|el\\b$)(?P<que>.+?) (?:del|de mi|de el) (?:historial|continuar viendo|seguir viendo)$"
+   ],
+   "corto": "saca un titulo del historial"
+  },
+  {
+   "id": "vistos.borrar",
+   "grupo": "launcher",
+   "estado": "nuevo",
+   "confirma": true,
+   "voz": "listo",
+   "que_hace": "Borra el historial de lo que se vio en esta TV",
+   "parametros": {},
+   "ejemplos": [
+    "borrá el historial"
+   ],
+   "patrones": [
+    "^(?:borra|limpia|elimina|vacia)(?:r|me)? (?:todo )?(?:(?:el|mi) )?historial(?: de (?:la tele|videos|lo que vi))?$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "crear.dibujo",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "creando",
+   "que_hace": "La IA dibuja lo que sea a pantalla completa: escenas, objetos, varios a la vez, animado",
+   "parametros": {
+    "descripcion": {
+     "tipo": "texto"
+    },
+    "lugar": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "quiero un pulpito en la pantalla",
+    "dibujá un gato astronauta"
+   ],
+   "patrones": [
+    "^(?:crea|creame|dibuja|dibujame) (?P<descripcion>(?:un|una|unos|unas) (?!fondo|widget|temporizador|timer|rutina).+?)(?: en (?:la )?pantalla)?$",
+    "^(?:quiero|hace|haceme|pone|poneme) (?P<descripcion>(?:un|una|unos|unas) (?!fondo|widget|temporizador|timer|rutina).+?) en (?:la )?pantalla$"
+   ],
+   "corto": "dibuja lo que sea a pantalla completa, animado"
+  },
+  {
+   "id": "crear.texto",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "creado",
+   "que_hace": "Escribe un nombre, frase o cartel gigante con efectos. estilo: neon, cromo, oro, fuego, hielo, holo, glitch, tres_d, graffiti, deportivo, galaxia, elegante, pixel",
+   "parametros": {
+    "texto": {
+     "tipo": "texto"
+    },
+    "estilo": {
+     "tipo": "texto"
+    },
+    "color": {
+     "tipo": "texto"
+    },
+    "lugar": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "dibujá LAUTARO 33",
+    "escribí feliz cumple en fuego"
+   ],
+   "patrones": [],
+   "corto": "nombre, frase o cartel gigante. estilo: neon, cromo, oro, fuego, hielo, holo, glitch, tres_d, graffiti, deportivo, galaxia, pixel"
+  },
+  {
+   "id": "crear.widget",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "creando",
+   "que_hace": "La IA arma un panel con datos de la TV",
+   "parametros": {
+    "descripcion": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "creá un widget con la hora y la memoria"
+   ],
+   "patrones": [
+    "^(?:quiero|crea|creame|hace|haceme) un widget (?:con |de |que )?(?P<descripcion>.+)$"
+   ],
+   "corto": "panel con datos en vivo"
+  },
+  {
+   "id": "crear.cambiar",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Modifica lo último creado",
+   "parametros": {
+    "cambio": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "hacelo más grande",
+    "cambiale el color a rojo",
+    "movelo a la derecha"
+   ],
+   "patrones": [
+    "^(?P<cambio>(?:hacelo|hacela|cambiale|cambialo|movelo|movela|ponele) .+)$"
+   ],
+   "corto": "modifica lo último dibujado"
+  },
+  {
+   "id": "crear.guardar",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "guardado",
+   "que_hace": "Deja fijo lo dibujado: sin esto se borra solo a los 5 minutos",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "guardá el pulpito",
+    "dejá fijo el dibujo"
+   ],
+   "patrones": [
+    "^guarda(?:lo|la)$",
+    "^guarda (?:el|la|este|esta) (?P<nombre>dibujo|cartel|texto|mascota|widget|pulpito)$",
+    "^deja(?:lo|la|me)? (?:fijo|fija|puesto|puesta)(?: (?:el|la|este|esta) (?P<nombre>.+))?$",
+    "^no (?:lo|la) (?:borres|saques|quites)$"
+   ],
+   "corto": "deja fijo el dibujo (si no, se borra solo a los 5 min)"
+  },
+  {
+   "id": "crear.quitar",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "borrado",
+   "que_hace": "Saca un dibujo o panel creado por Orión (nombre vacío = todos)",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "sacá el pulpito",
+    "limpiá la pantalla"
+   ],
+   "patrones": [
+    "^limpia (?:la )?pantalla$",
+    "^(?:saca|quita|borra) (?:el |la )(?P<nombre>dibujo|widget|pulpito|mascota)$"
+   ],
+   "corto": "vacío = todo"
+  },
+  {
+   "id": "crear.volver",
+   "grupo": "crear",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Vuelve a poner un dibujo que se borró solo. Sin nombre = el último",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "volvé a poner el dibujo"
+   ],
+   "patrones": [
+    "^(?:volve a poner|trae de nuevo|trae de vuelta|recupera|devolveme) (?:el |mi )?(?:ultimo )?(?P<nombre>dibujo|cartel)$"
+   ],
+   "corto": "trae de vuelta un dibujo borrado"
+  },
+  {
+   "id": "rutina.crear",
+   "grupo": "rutinas",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "rutina_ok",
+   "que_hace": "Guarda varios pasos con un nombre",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    },
+    "pasos": {
+     "tipo": "lista"
+    }
+   },
+   "ejemplos": [
+    "cuando diga noche de peli, poné modo cine, volumen al 30 y abrí CineReel"
+   ],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "rutina.ejecutar",
+   "grupo": "rutinas",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "rutina_on",
+   "que_hace": "Ejecuta una rutina",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "ejecutá noche de peli"
+   ],
+   "patrones": [
+    "^(?:ejecuta|activa la rutina|corre) (?P<nombre>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "rutina.borrar",
+   "grupo": "rutinas",
+   "estado": "nuevo",
+   "confirma": true,
+   "voz": "rutina_borra",
+   "que_hace": "Borra una rutina",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "borrá la rutina noche de peli"
+   ],
+   "patrones": [
+    "^borra la rutina (?P<nombre>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "charla",
+   "grupo": "charla",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Conversa o responde una pregunta",
+   "parametros": {
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "¿cuántas lunas tiene Júpiter?",
+    "contame un chiste"
+   ],
+   "patrones": [],
+   "corto": "solo conversar"
+  },
+  {
+   "id": "memoria.guardar",
+   "grupo": "charla",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "recuerdo",
+   "que_hace": "Recuerda un dato en la TV",
+   "parametros": {
+    "dato": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "acordate que mi equipo es Boca"
+   ],
+   "patrones": [
+    "^acordate (?:de )?que (?P<dato>.+)$"
+   ],
+   "corto": ""
+  },
+  {
+   "id": "sistema.estado",
+   "grupo": "sistema",
+   "estado": "existe",
+   "confirma": false,
+   "voz": "todo_bien",
+   "que_hace": "Dice memoria, red y temperatura",
+   "parametros": {},
+   "ejemplos": [
+    "cómo está el sistema",
+    "revisá el sistema"
+   ],
+   "patrones": [
+    "^(?:como esta|revisa) (?:el )?sistema$"
+   ],
+   "corto": "memoria, red"
+  },
+  {
+   "id": "pedido.anotar",
+   "grupo": "sistema",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "no_puedo",
+   "que_hace": "Cuando no existe la acción: lo dice y lo anota para la próxima versión",
+   "parametros": {
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "conectate al microondas"
+   ],
+   "patrones": [],
+   "corto": "si no existe la acción"
+  },
+  {
+   "id": "pantalla.ver",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Lee los botones y textos de la app abierta y te los devuelve numerados",
+   "parametros": {},
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "lee los botones de la app, numerados"
+  },
+  {
+   "id": "pantalla.tocar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Elige un elemento de pantalla.ver por número o por su texto",
+   "parametros": {
+    "numero": {
+     "tipo": "numero"
+    },
+    "texto": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "elige uno de pantalla.ver"
+  },
+  {
+   "id": "pantalla.mirar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Saca una captura y la mira: sirve para saber qué se ve o en apps que no dejan leer",
+   "parametros": {
+    "pregunta": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "mira una captura"
+  },
+  {
+   "id": "pantalla.desplazar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Baja o sube la lista",
+   "parametros": {
+    "dir": {
+     "tipo": "opcion",
+     "valores": [
+      "abajo",
+      "arriba"
+     ]
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "esperar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Espera a que cargue algo",
+   "parametros": {
+    "segundos": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "seccion.abrir",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Abre una sección de OrionOS",
+   "parametros": {
+    "nombre": {
+     "tipo": "opcion",
+     "valores": [
+      "inicio",
+      "red",
+      "sistema",
+      "apps",
+      "celular",
+      "orion",
+      "control",
+      "notas",
+      "continuar viendo"
+     ]
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "ajustes.abrir",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "v_ajustes",
+   "que_hace": "Abre un ajuste de la TV",
+   "parametros": {
+    "cual": {
+     "tipo": "opcion",
+     "valores": [
+      "general",
+      "wifi",
+      "bluetooth",
+      "pantalla",
+      "sonido",
+      "apps",
+      "almacenamiento",
+      "fecha",
+      "idioma",
+      "accesibilidad",
+      "actualizar"
+     ]
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "tv.ajuste",
+   "grupo": "sistema",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "accion_ok",
+   "que_hace": "Cambia un ajuste de la TV. clave: protector (si/no), protector_minutos, subtitulos (si/no), animaciones_tv (rapidas/normales/no), tamano_texto (chico/normal/grande), omitir_anuncios (si/no: los salta solo), sonidos (si/no), deshacer",
+   "parametros": {
+    "clave": {
+     "tipo": "texto"
+    },
+    "valor": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [
+    "omití siempre los anuncios",
+    "poné las letras más grandes"
+   ],
+   "patrones": [],
+   "corto": "clave: protector, protector_minutos, subtitulos, animaciones_tv (rapidas/normales/no), tamano_texto (chico/normal/grande), omitir_anuncios (siempre solo), sonidos, deshacer"
+  },
+  {
+   "id": "tv.info",
+   "grupo": "sistema",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Datos de la TV: modelo, Android, imagen, memoria, espacio, Wi-Fi",
+   "parametros": {},
+   "ejemplos": [
+    "qué TV es esta",
+    "cuánto espacio queda"
+   ],
+   "patrones": [],
+   "corto": "modelo, espacio, memoria"
+  },
+  {
+   "id": "tv.limpiar",
+   "grupo": "sistema",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "liberar",
+   "que_hace": "Limpia la caché de las apps y libera memoria para que la TV ande más rápido. No borra datos ni cuentas",
+   "parametros": {},
+   "ejemplos": [
+    "limpiá la caché",
+    "liberá memoria",
+    "la tele anda lenta"
+   ],
+   "patrones": [
+    "^(?:limpia|limpiar|limpiame|borra|borrar|borrame|vacia|vaciar|libera|liberar|liberame) (?:la |el |los |las )?(?:cache|memoria(?: ram)?|ram|temporales|archivos temporales|basura)(?: (?:de|en|a) (?:la |el )?(?:tele|tv|televisor))?$",
+    "^(?:optimiza|optimizame|optimizar|acelera|acelerame) (?:la |el )?(?:tele|tv|televisor)$"
+   ],
+   "corto": "limpiar caché y memoria"
+  },
+  {
+   "id": "ia.temperatura",
+   "grupo": "sistema",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Temperatura y consultas que le quedan a cada nodo de Orión IA",
+   "parametros": {},
+   "ejemplos": [
+    "qué temperatura tenés",
+    "cuántas consultas quedan"
+   ],
+   "patrones": [
+    "^(?:decime |dime |mostrame )?(?:que |cual es |a que |como (?:esta|anda) )?(?:la |tu |de )?temperatura(?: (?:tenes|tiene|estas))?(?: (?:la ia|orion|de la ia|de orion|tu ia))?$",
+    "^cuantas (?:consultas|peticiones|preguntas) (?:te |me |le )?quedan$"
+   ],
+   "corto": "tu temperatura y consultas que te quedan"
+  },
+  {
+   "id": "app.cerrar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Cierra una app y libera memoria",
+   "parametros": {
+    "app": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "app.instalar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "instalar",
+   "que_hace": "Busca una app en la tienda para instalarla",
+   "parametros": {
+    "nombre": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "medios.saltar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Adelanta o atrasa esa cantidad de segundos (negativo = atrás)",
+   "parametros": {
+    "segundos": {
+     "tipo": "numero"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "negativo = atrás"
+  },
+  {
+   "id": "medios.info",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Dice qué está sonando",
+   "parametros": {},
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "qué suena"
+  },
+  {
+   "id": "clima.decir",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Clima actual y pronóstico de 4 días",
+   "parametros": {
+    "ciudad": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "noticias.leer",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Titulares de hoy",
+   "parametros": {
+    "tema": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "info.buscar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Busca en Wikipedia",
+   "parametros": {
+    "tema": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "Wikipedia"
+  },
+  {
+   "id": "recordatorio.listar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Dice los recordatorios",
+   "parametros": {},
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "launcher.cambiar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Muestra, saca o cambia algo del inicio. clave: nombre, saludo, reloj, fecha, chips, widget_sistema, widget_musica, widget_notas, widget_red, esfera, marca, dock (chico/normal/grande), dock_apps (qué apps van primero en la barra; las demás quedan. Para dejar únicamente algunas: \"solo: a, b\"), ciudad, noche_desde, noche_hasta, voz (si/no), voz_volumen, tono_voz (Algieba, Charon, Orus, Alnilam, Iapetus), animaciones, intro, sonidos, autolimpieza (borra dibujos y charla a los 5 min), viaje_sonido, cine_auto, omitir_anuncios. valor: si/no, texto o número",
+   "parametros": {
+    "clave": {
+     "tipo": "texto"
+    },
+    "valor": {
+     "tipo": "texto"
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": "clave: nombre, saludo, reloj, fecha, chips, widget_sistema, widget_musica, widget_notas, widget_red, esfera, marca, dock (chico/normal/grande), dock_apps (van primero, las demás quedan), ciudad, noche_desde, noche_hasta, voz, voz_volumen, animaciones, intro, sonidos, autolimpieza (borra dibujos y charla a los 5 min), cine_auto. valor: si/no, texto o número"
+  },
+  {
+   "id": "launcher.restaurar",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "listo",
+   "que_hace": "Deja el inicio como de fábrica",
+   "parametros": {},
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "animacion.ver",
+   "grupo": "ia",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "",
+   "que_hace": "Muestra una animación",
+   "parametros": {
+    "cual": {
+     "tipo": "opcion",
+     "valores": [
+      "encendido",
+      "bienvenida",
+      "arrancar"
+     ]
+    }
+   },
+   "ejemplos": [],
+   "patrones": [],
+   "corto": ""
+  },
+  {
+   "id": "viaje.ver",
+   "grupo": "sistema",
+   "estado": "nuevo",
+   "confirma": false,
+   "voz": "viaje",
+   "que_hace": "Inicia el viaje espacial (animación del universo al átomo; también es el protector de pantalla)",
+   "parametros": {},
+   "ejemplos": [
+    "viaje espacial",
+    "poné el protector de pantalla"
+   ],
+   "patrones": [
+    "^(?:pone|poneme|inicia|arranca|abri|mostra|mostrame|activa|empeza|comenza|reproduci|hace)?\\s*(?:el |la |un )?(?:viaje(?: espacial| por el espacio| al espacio)?|protector(?: de pantalla)?|salvapantallas?|animacion (?:del espacio|espacial|del viaje))$"
+   ],
+   "corto": "viaje espacial / protector de pantalla"
+  }
+ ]
+}

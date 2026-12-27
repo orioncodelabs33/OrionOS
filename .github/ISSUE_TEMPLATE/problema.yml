@@ -1,0 +1,19 @@
+name: Algo no anda
+description: Cuéntenos qué pasó y lo miramos
+title: "[Problema] "
+body:
+  - type: input
+    id: tele
+    attributes: { label: "¿Qué tele tiene?", placeholder: "Marca y modelo. Por ejemplo: TCL 32S5400A" }
+    validations: { required: true }
+  - type: input
+    id: android
+    attributes: { label: "¿Qué versión de Android?", description: "En la tele: Configuración, Sistema, Acerca de.", placeholder: "Android 11" }
+  - type: dropdown
+    id: donde
+    attributes: { label: "¿Dónde pasó?", options: ["Al instalar", "En la tele (OrionOS)", "En el control (OriónOS Remote)", "Con Orión", "En ARCANUM", "En la web"] }
+    validations: { required: true }
+  - type: textarea
+    id: que
+    attributes: { label: "¿Qué pasó?", description: "Qué estaba haciendo, qué esperaba y qué vio. Si puede, sume una foto. No pegue llaves, contraseñas ni la dirección de su red." }
+    validations: { required: true }

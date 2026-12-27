@@ -1,0 +1,12 @@
+[
+{"id":"orion","n":"Orión","e":{}},
+{"id":"aurora","n":"Aurora","e":{"fondo":"degrade","c1":"#062B33","c2":"#3B1A5E","angulo":135,"efecto":"polvo","estrellas":true,"acento":"#3DDBB0","acento2":"#8FB7FF","reloj":"fino","reloj_color":"degrade"}},
+{"id":"neon","n":"Neón","e":{"fondo":"degrade","c1":"#14002E","c2":"#2D0A4E","angulo":120,"efecto":"lluvia","acento":"#FF3DD1","acento2":"#2FE6FF","reloj":"digital","reloj_color":"degrade","forma":"hexagono","radio":8}},
+{"id":"carbon","n":"Carbón","e":{"fondo":"liso","c1":"#0A0B0E","acento":"#E8EAF0","acento2":"#9AA3B5","tinte":"mono","reloj":"grueso","radio":14,"forma":"circulo"}},
+{"id":"atardecer","n":"Atardecer","e":{"fondo":"degrade","c1":"#2A0E45","c2":"#A23A2A","angulo":160,"acento":"#FFB36B","acento2":"#FF7A8A","reloj_color":"degrade","forma":"suave"}},
+{"id":"oceano","n":"Océano","e":{"fondo":"degrade","c1":"#041A2F","c2":"#0B5A6B","angulo":180,"efecto":"burbujas","acento":"#45C8FF","acento2":"#7CF2E0","forma":"circulo","radio":24}},
+{"id":"invierno","n":"Invierno","e":{"fondo":"degrade","c1":"#0A1B36","c2":"#3B5C85","angulo":180,"efecto":"nieve","acento":"#BFE0FF","acento2":"#FFFFFF","reloj":"fino"}},
+{"id":"bosque","n":"Bosque","e":{"fondo":"degrade","c1":"#04110B","c2":"#14492E","angulo":200,"efecto":"luciernagas","acento":"#9BE870","acento2":"#FFE59A","forma":"suave"}},
+{"id":"dorado","n":"Dorado","e":{"fondo":"degrade","c1":"#0C0904","c2":"#3D2B0A","angulo":140,"efecto":"polvo","acento":"#EBC05A","acento2":"#FFF0C2","reloj":"fino","reloj_color":"degrade"}},
+{"id":"cereza","n":"Cereza","e":{"fondo":"degrade","c1":"#1B0511","c2":"#6A1234","angulo":150,"acento":"#FF6F91","acento2":"#FFC2D1","forma":"circulo"}}
+]

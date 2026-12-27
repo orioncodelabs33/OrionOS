@@ -1,0 +1,14 @@
+name: Funcionó en mi tele
+description: Nos ayuda a saber en qué teles anda
+title: "[Anda] "
+body:
+  - type: input
+    id: tele
+    attributes: { label: "Marca y modelo de la tele" }
+    validations: { required: true }
+  - type: input
+    id: android
+    attributes: { label: "Versión de Android" }
+  - type: textarea
+    id: nota
+    attributes: { label: "¿Algo para contar?", description: "Qué anduvo bien y qué no." }

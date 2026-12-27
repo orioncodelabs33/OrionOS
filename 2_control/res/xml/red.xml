@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La TV habla sin cifrar dentro de tu Wi-Fi. Todo lo que sale a internet va siempre cifrado. -->
+<network-security-config>
+  <base-config cleartextTrafficPermitted="true"/>
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="true">googleapis.com</domain>
+    <domain includeSubdomains="true">google.com</domain>
+    <domain includeSubdomains="true">googleusercontent.com</domain>
+    <domain includeSubdomains="true">groq.com</domain>
+  </domain-config>
+</network-security-config>

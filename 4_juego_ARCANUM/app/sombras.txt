@@ -1,0 +1,472 @@
+=== comun
+vec3 ton(vec3 x){ vec3 y=x*1.12; return y*inversesqrt(y*(x+.62)+.00001); }
+vec3 tonl(vec3 x){ float m=max(max(x.r,x.g),max(x.b,.0001)); return sqrt(m*1.12/(m+.62))*.96*mix(sqrt(x/m),vec3(1.),smoothstep(1.2,9.,m)*.6); }
+=== comung
+vec3 tong(vec3 g){ g=min(g,vec3(2.2)); return g*(1.4686+g*(.1444*g-.7778)); }
+=== piel
+layout(location=0) in highp vec4 aP; layout(location=1) in vec4 aN; layout(location=2) in vec4 aC; layout(location=3) in vec4 aM; layout(location=4) in vec4 aE; layout(location=5) in highp vec4 aB; layout(location=6) in highp vec4 aW;
+uniform highp vec4 H[51]; uniform highp vec4 VI;
+#ifdef VESTIDO
+layout(location=7) in highp vec2 aU; layout(location=8) in vec4 aT; vec3 TG;
+#endif
+highp vec3 piel(out vec3 n){ highp vec4 q=vec4(aP.xyz*4.,1.); ivec4 b=ivec4(aB+.5)*3;
+#ifndef LIVIANO
+ highp vec4 r0=H[b.x]*aW.x+H[b.y]*aW.y+H[b.z]*aW.z+H[b.w]*aW.w, r1=H[b.x+1]*aW.x+H[b.y+1]*aW.y+H[b.z+1]*aW.z+H[b.w+1]*aW.w, r2=H[b.x+2]*aW.x+H[b.y+2]*aW.y+H[b.z+2]*aW.z+H[b.w+2]*aW.w;
+#else
+ highp float k=aW.y/max(aW.x+aW.y,.01); highp vec4 r0=mix(H[b.x],H[b.y],k), r1=mix(H[b.x+1],H[b.y+1],k), r2=mix(H[b.x+2],H[b.y+2],k);
+#endif
+ vec3 N=aN.xyz; n=vec3(dot(r0.xyz,N),dot(r1.xyz,N),dot(r2.xyz,N)); highp vec3 p=vec3(dot(r0,q),dot(r1,q),dot(r2,q)); 
+#ifdef VESTIDO
+ TG=vec3(dot(r0.xyz,aT.xyz),dot(r1.xyz,aT.xyz),dot(r2.xyz,aT.xyz));
+#endif
+ // telas: onda barata (parabola en vez de seno)
+ highp float t=VI.w; highp vec3 o=fract(vec3(.366,.493,.302)*t+q.y*vec3(.637,0.,.557)+q.xxz*vec3(.796,1.114,.796))*2.-1.; o*=4.-4.*abs(o); p+=max(aP.w,0.)*(VI.xyz+o*vec3(.11,.0275,.11)); return p; }
+=== prof.vs
+#usa piel
+uniform highp mat4 S; void main(){ vec3 n; highp vec3 p=piel(n); gl_Position=S*vec4(p,1.); }
+=== prof.fs
+void main(){}
+=== llano.vs
+layout(location=0) in highp vec2 aQ; uniform highp mat4 V; void main(){ highp vec2 p=aQ*26.-13.; gl_Position=V*vec4(p.x,0.,p.y,1.); }
+=== mago.vs
+#usa piel
+precision mediump float;
+uniform highp mat4 V, S; uniform highp vec3 C, NI; uniform vec3 X, Y, D, DC, R1, R1C, R2, R2C, NC, A6[6]; uniform vec4 TI, SR; uniform highp vec4 LX, LY, LZ; uniform vec4 LW, LR, LG, LB;
+#ifdef AURA
+out vec4 em; out highp vec2 un;
+#else
+out vec2 mu; out vec3 c0, c1, es; out highp vec3 s;
+#ifdef VESTIDO
+out highp vec2 ud; flat out highp float la; out vec2 lt; out vec3 bo; uniform vec3 K2;
+#endif
+#ifdef CUART
+out highp vec2 un; out vec4 em;
+#endif
+#endif
+void main(){ vec3 n; highp vec3 p=piel(n); n=normalize(n); highp vec3 vv=C-p; float d=length(vv); vec3 v=vv/d; 
+#ifdef AURA
+ if(dot(n,v)<0.) n=-n;
+#endif
+ if(aN.w>.5&&dot(n,v)<0.) n=-n; float nv=max(dot(n,v),0.), f=1.-nv, fo=1.-exp(-NI.x*d*exp(-max(p.y,0.)*NI.y)); gl_Position=V*vec4(p,1.);
+#ifdef AURA
+ f=f*f*f; vec3 e=TI.rgb*(TI.a*(.05+f*1.1)); float m=max(max(e.r,e.g),max(e.b,.001))*1.2, k=min(m/(1.+.62*m),1.); em=vec4(e*(1.2*k/m*(1.-fo*.7)),.72*k); un=aP.xy*1.35+aP.zx*vec2(.8,1.)+NI.z*vec2(.21,-.34);
+#else
+ f=f*f*f; vec3 co=aC.rgb*aC.rgb; highp float tp=floor(aM.w*7.97+.03); float cu=float(tp==1.), te=float(tp==2.), lu=float(tp==3.), me=aM.y, ru=aM.x;
+ vec3 n2=n*n, am=n2.x*(n.x>0.?A6[0]:A6[1])+n2.y*(n.y>0.?A6[2]:A6[3])+n2.z*(n.z>0.?A6[4]:A6[5]); highp vec4 hx=LX-p.x, hy=LY-p.y, hz=LZ-p.z; vec4 ax=hx, ay=hy, az=hz, d2=ax*ax+ay*ay+az*az+.001, k=max(1.-d2*LW,0.); k*=k*max((ax*n.x+ay*n.y+az*n.z)*inversesqrt(d2)*.8+.2,0.);
+#ifdef VESTIDO
+ float ao=aC.a; am*=ao; k*=.45+.55*ao;
+#else
+ const float ao=1.;
+#endif
+ vec3 dl=am*(SR.x*(1.+.55*nv)+2.*te*f)+vec3(.035*SR.x*nv)+(R1C*(max(dot(n,R1),0.)*(.6+f))+R2C*(max(dot(n,R2),0.)*(.6+f)))*(SR.y*(.35+.65*ao))+vec3(dot(k,LR),dot(k,LG),dot(k,LB)), b=co*((1.-me*.85)*(1.-cu*.6)*(1.-lu)*max(0.,1.-TI.a*.45)*SR.w);
+ es=mix(vec3(1.),co*1.6,me)*((1.-lu)*(1.-te*.55)*SR.z*4.*(1.-fo)*ao); vec3 e=(co*(aM.z*12.*lu*(1.-.35*nv))+aE.rgb*aE.rgb*(cu*(1.15-nv*.7)))*SR.w+TI.rgb*(TI.a*(.18+f*1.6)), dm=DC*(max(dot(n,D),0.)*.62);
+#ifdef CUART
+ em=vec4(e*(1.-fo),cu); un=aP.xy*1.68+aP.zx*.92; e=vec3(0.);
+#endif
+#ifdef SIMPLE
+ dl+=dm; e*=1.-cu*.8;
+#endif
+#ifdef VESTIDO
+ vec3 tg=normalize(TG), bt=cross(n,tg), Ld=D*(dot(DC,vec3(.27)))+R1*(dot(R1C,vec3(.12)))+vec3(0.,.42,0.)+v*.25; Ld*=1.5/max(length(Ld),.3); lt=vec2(dot(Ld,tg),dot(Ld,bt)); ud=aU*.001953125; la=floor(aT.w*127.+.5); float gl=aE.a; bo=K2*(gl*gl*(1.35-.45*nv)*SR.w*(1.-fo))*(1.-lu); e+=0.;
+#endif
+ c0=mix(b*dl+e,NC,fo); c1=b*dm*(1.-fo)*(.55+.45*ao); float a=step(.28,ru), g=step(.6,ru); vec2 of=mix(vec2(a-g,g),vec2(1.),step(.501,me))*.5; mu=(vec2(dot(n,X),dot(n,Y))*.47+.5)*.5+of; highp vec4 h=S*vec4(p+n*.02,1.); s=h.xyz*.5+.5; s.z-=.0016;
+#endif
+ }
+=== mago.fs
+in vec2 mu; in vec3 c0, c1, es; in highp vec3 s; out vec4 F; uniform sampler2D M; uniform mediump sampler2DShadow Z;
+#ifdef CUART
+in highp vec2 un; in vec4 em; uniform sampler2D R; uniform vec4 DI;
+#endif
+#ifdef VESTIDO
+in highp vec2 ud; flat in highp float la; in vec2 lt; in vec3 bo; uniform mediump sampler2DArray DT;
+#endif
+void main(){
+#ifdef VESTIDO
+ vec4 q_=texture(DT,vec3(ud,la)); vec2 nn=q_.xy-.5; vec3 m=texture(M,mu+nn*.14).rgb;
+#else
+ vec3 m=texture(M,mu).rgb;
+#endif
+#ifdef SIMPLE
+ vec3 x=c0+m*m*es;
+#else
+#ifdef VESTIDO
+ vec3 x=(c0+c1*texture(Z,s))*(q_.z*2.*(1.+dot(nn,lt)))+m*m*es*(.35+1.4*q_.w)+bo*q_.w;
+#else
+ vec3 x=c0+c1*texture(Z,s)+m*m*es;
+#endif
+#ifdef CUART
+ vec2 r=texture(R,un).rg; x+=em.rgb*mix(1.,.07+.95*clamp(r.g*3.-2.,0.,1.)*clamp(r.r*2.5-.9,0.,1.),em.a);
+#endif
+#ifdef DISUELVE
+ float q=texture(R,un*.9+vec2(.3,.1)).g*.55+texture(R,un*2.7).r*.45-DI.w; if(q<0.) discard; x+=DI.rgb*(smoothstep(.10,.0,q)*3.);
+#endif
+#endif
+ F=vec4(ton(x),1.); }
+=== traje.vs
+#usa piel
+precision mediump float;
+uniform highp mat4 V, S; uniform highp vec3 C; uniform vec3 X, Y, D, DC, R1, R1C, R2, R2C, NG, A6[6]; uniform vec4 TI, SR; uniform highp vec4 LX, LY, LZ; uniform vec4 LW, LR, LG, LB; uniform float FO; uniform mediump sampler2DShadow Z;
+out vec4 ml, c0; out vec3 es; out highp vec3 ud;
+#ifdef CUART
+out highp vec2 un; out vec4 em;
+#endif
+void main(){ vec3 n; highp vec3 p=piel(n); n=normalize(n); vec3 v=normalize(C-p); gl_Position=V*vec4(p,1.);
+ if(aN.w>.5&&dot(n,v)<0.) n=-n; float nv=max(dot(n,v),0.), f=1.-nv; f*=f*f; vec3 co=aC.rgb*aC.rgb; highp float tp=floor(aM.w*7.97+.03); float cu=float(tp==1.), te=float(tp==2.), lu=float(tp==3.), me=aM.y, ru=aM.x, ao=aC.a, nf=1.-FO;
+ vec3 n2=n*n, am=n2.x*(n.x>0.?A6[0]:A6[1])+n2.y*(n.y>0.?A6[2]:A6[3])+n2.z*(n.z>0.?A6[4]:A6[5]); highp vec4 hx=LX-p.x, hy=LY-p.y, hz=LZ-p.z; vec4 ax=hx, ay=hy, az=hz, d2=ax*ax+ay*ay+az*az+.001, k=max(1.-d2*LW,0.); k*=k*max((ax*n.x+ay*n.y+az*n.z)*inversesqrt(d2)*.8+.2,0.)*(.45+.55*ao);
+ highp vec3 h=(S*vec4(p+n*.02,1.)).xyz*.5+vec3(.5,.5,.4984); float sh=textureLod(Z,h,0.);
+ vec3 dl=am*(ao*(SR.x*(1.+.55*nv)+2.*te*f))+DC*(max(dot(n,D),0.)*(.341+.279*ao)*sh)+(R1C*(max(dot(n,R1),0.)*(.6+f))+R2C*(max(dot(n,R2),0.)*(.6+f)))*(SR.y*(.35+.65*ao))+vec3(dot(k,LR),dot(k,LG),dot(k,LB))+.035*SR.x*nv;
+ vec3 x=co*dl*((1.-me*.85)*(1.-cu*.6)*(1.-lu)*max(0.,1.-TI.a*.45)*SR.w), e=(co*(aM.z*12.*lu*(1.-.35*nv))+aE.rgb*aE.rgb*(cu*(1.15-nv*.7)))*SR.w+TI.rgb*(TI.a*(.18+f*1.6));
+#ifdef CUART
+ e*=nf; em=vec4(sqrt(e/(.62+e*.8)),cu); un=aP.xy*1.68+aP.zx*.92;
+#else
+ x+=e;
+#endif
+ vec3 tg=normalize(TG), Ld=D*dot(DC,vec3(.27))+R1*dot(R1C,vec3(.12))+vec3(0.,.42,0.)+v*.25; Ld*=1.5*inversesqrt(max(dot(Ld,Ld),.09)); float gl=aE.a;
+ c0=vec4(mix(tong(sqrt(x)),NG,FO),gl*(1.16-.21*nv)*sqrt(SR.w*nf)*(1.-lu)); es=sqrt(mix(vec3(1.),co*1.6,me)*((1.-lu)*(1.-te*.55)*SR.z*5.8*nf*ao));
+ float a=step(.28,ru), g=step(.6,ru); vec2 of=mix(vec2(a-g,g),vec2(1.),step(.501,me))*.5; ml=vec4((vec2(dot(n,X),dot(n,Y))*.47+.5)*.5+of,dot(Ld,tg)*.5,dot(Ld,cross(n,tg))*.5); ud=vec3(aU*.001953125,floor(aT.w*127.+.5)); }
+=== traje.fs
+in vec4 ml, c0; in vec3 es; in highp vec3 ud; out vec4 F; uniform sampler2D M; uniform mediump sampler2DArray DT; uniform vec3 K2;
+#ifdef CUART
+in highp vec2 un; in vec4 em; uniform sampler2D R; uniform vec4 DI;
+#endif
+void main(){ vec4 q=texture(DT,ud); vec2 n=q.xy-.5; vec3 a=c0.rgb*((.5+q.z)*(1.+dot(n,ml.zw))), s=texture(M,ml.xy+n*.14).rgb*es*(.59+.73*q.w); s+=K2*(c0.a*q.w*(2.-q.w));
+#ifdef CUART
+ vec2 r=texture(R,un).rg; float z=.26+.76*clamp(r.g*3.-2.,0.,1.)*clamp(r.r*2.5-.9,0.,1.); vec3 x=em.rgb*(1.+em.a*(z-1.));
+#ifdef DISUELVE
+ float u=texture(R,un*.9+vec2(.3,.1)).g*.55+texture(R,un*2.7).r*.45-DI.w; if(u<0.) discard; x+=DI.rgb*(clamp(1.-u*10.,0.,1.)*1.5);
+#endif
+ s+=x;
+#endif
+ F=vec4(max(a,s)+.41*min(a,s),1.); }
+=== aura.fs
+in vec4 em; in highp vec2 un; out vec4 F; uniform sampler2D R; void main(){ vec2 r=texture(R,un).rg; F=em*clamp(r.r*2.6-.35+r.g*.4,.25,1.9); }
+=== brasa.vs
+#usa piel
+uniform highp mat4 V; uniform vec4 TI; uniform float BA; out vec3 c; void main(){ vec3 n; highp vec3 p=piel(n); float tp=floor(aM.w*7.97+.03); c=aC.rgb*aC.rgb*(aM.z*12.*step(2.5,tp)*step(tp,3.5))*(.8*BA)+TI.rgb*(TI.a*.12); gl_Position=V*vec4(p,1.); }
+=== color.fs
+in vec3 c; out vec4 F; void main(){ F=vec4(c,1.); }
+=== piso.vs
+layout(location=0) in highp vec3 aP; uniform highp mat4 V; uniform highp vec4 PM; uniform highp vec3 C; uniform vec3 NI, KL; uniform highp vec4 L[2]; uniform vec3 LC[2]; uniform vec4 EX; out highp vec2 uv, u2; out vec2 rp; out vec4 ll, gv;
+#ifdef AGUA
+out highp vec4 cu; uniform highp vec4 AG;
+#endif
+#ifdef FOCO
+out highp vec2 fz; uniform highp vec4 AG;
+#endif
+void main(){ uv=aP.xz*PM.x; u2=aP.xz/24.+.5; vec3 v=C-aP; float d=length(v), f=1.-v.y/d, fr=f*f*f; rp=.5-v.xz*(.5/(d+v.y)); highp vec3 a=L[0].xyz-aP, b=L[1].xyz-aP; float x=max(1.-dot(a,a)*L[0].w,0.), y=max(1.-dot(b,b)*L[1].w,0.); ll=vec4(tong(sqrt(LC[0]*(x*x)+LC[1]*(y*y))*KL),pow(1.-exp(-NI.x*d),.6)); float po=EX.y*(.30+.70*fr); gv=vec4(sqrt(fr+.05),sqrt(po*fr),.24+.60*fr,po*.62);
+#ifdef LISO
+ gv.y=1.-ll.a; gv.x*=gv.y; rp-=.05;
+#endif
+#ifdef PULIDO
+ gv.z=1.-ll.a; gv.y*=gv.z; rp-=.05;
+#endif
+#ifdef AGUA
+ cu=vec4(aP.xz*.11+AG.xy,aP.xz*.15-AG.yx);
+#endif
+#ifdef FOCO
+ fz=(aP.xz-AG.xy)/AG.w;
+#endif
+ gl_Position=V*vec4(aP,1.); }
+=== piso.fs
+in highp vec2 uv, u2; in vec2 rp; in vec4 ll, gv; out vec4 F; uniform sampler2D Q, T, I; uniform vec4 W; uniform vec3 NG; uniform vec2 KT;
+#ifdef ROTA
+uniform sampler2D T2;
+#endif
+#ifdef AGUA
+in highp vec4 cu; uniform vec3 FL;
+#endif
+#ifdef FOCO
+in highp vec2 fz; uniform vec3 FL;
+#endif
+void main(){ vec4 q=texture(Q,uv), t=texture(T,u2); vec3 b=ll.rgb;
+#ifdef ROTA
+ vec3 a=t.rgb*KT.x+texture(T2,u2).rgb*KT.y;
+#else
+ vec3 a=t.rgb*KT.x;
+#endif
+#ifdef FOCO
+ vec2 z=fz; b=max(b,FL*clamp(3.05-3.05*dot(z,z),0.,1.));
+#endif
+#ifdef AGUA
+ vec2 ca=abs(texture(Q,cu.xy).xy+texture(Q,cu.zw).yx-1.); float cz=clamp(1.-2.*(ca.x+ca.y),0.,1.); b=max(b,FL*(cz*cz));
+#endif
+ float r=dot(q.xyz,W.xyz)+W.w;
+#ifdef SECO
+ float n=ll.a; F=vec4((max(a,b)+.41*min(a,b))*(r-r*n)+NG*n,1.); }
+#else
+#ifdef LISO
+ float ch=clamp(t.a*10.-q.z*4.2-2.396,0.,1.); r+=(.66-r)*ch; float al=1.-ch*gv.z; vec3 c=((max(a,b)+.41*min(a,b))*(r*gv.y)+NG*ll.a+texture(I,rp+q.xy*.10).rgb*(ch*gv.x))*al; F=vec4(c,al); }
+#else
+ float al=1.-q.a*gv.w; vec3 c=((max(a,b)+.41*min(a,b))*(r*gv.z)+NG*ll.a+texture(I,rp+q.xy*.10).rgb*(q.a*gv.y))*al; F=vec4(c,al); }
+#endif
+#endif
+=== somb.vs
+layout(location=0) in highp vec2 aQ; uniform highp mat4 V, S, S2; uniform highp vec4 O, A, CP; uniform mediump sampler2D B; uniform mediump vec4 SU; uniform mediump vec3 KL, SK; out highp vec3 s, z; out highp vec2 u2; out vec2 e; flat out vec3 f1; void main(){ highp vec2 p=O.xy+A.xy*aQ.x+A.zw*aQ.y; highp vec4 h=S*vec4(p.x,.02,p.y,1.); s=h.xyz*.5+.5; s.z-=.002; h=S2*vec4(p.x,.02,p.y,1.); z=h.xyz*.5+.5; z.z-=.002; u2=p/24.+.5; e=(p-O.zw)*1.483; mediump vec4 l=textureLod(B,O.zw/24.+.5,0.); vec3 v=CP.xyz-vec3(O.z,0.,O.w); float f=1.-v.y/length(v); f=f*f*f; float r=CP.w*(.30+.70*f)*(f+.62); mediump vec3 a=l.rgb*l.rgb*SU.w+SK*r+.004, t=a+SU.rgb; f1=1.-sqrt(a*(KL*t+.62)/(t*(KL*a+.62))); gl_Position=V*vec4(p.x,.003,p.y,1.); }
+=== somb.fs
+in highp vec3 s, z; in highp vec2 u2; in vec2 e; flat in vec3 f1; out vec4 F; uniform mediump sampler2D B; uniform mediump sampler2DShadow Z; void main(){
+#ifdef DOS
+ float so=(1.-texture(Z,vec3(max(z.x,.5015),z.yz)))*texture(Z,vec3(min(s.x,.4985),s.yz));
+#else
+ float so=1.-texture(Z,s);
+#endif
+ float o=max(1.-dot(e,e),0.); F=vec4((1.-f1*(so*texture(B,u2).a))*(1.-.36*o*o),1.); }
+=== fijo.vs
+layout(location=0) in highp vec3 aP; layout(location=1) in highp vec2 aUV; layout(location=2) in vec4 aN; layout(location=3) in vec4 aC; layout(location=4) in highp vec2 aU; layout(location=5) in vec4 aG;
+uniform highp mat4 V, G; uniform highp vec3 C; uniform highp vec3 NI; uniform highp vec4 EX; out highp vec3 uv; out highp vec2 u2; out vec4 lu, w;
+#ifndef SINLUZ
+uniform highp vec4 L[2]; uniform mediump vec3 LC[2];
+#endif
+#ifndef ROTA
+uniform mediump vec2 KT;
+#endif
+#ifdef METAL
+uniform vec3 X, Y; out vec3 es_; out vec2 mu_;
+#endif
+void main(){ highp vec3 p=(G*vec4(aP,1.)).xyz, v=C-p; float d=length(v); float ca=floor(aN.w*127.+.5), si=step(ca,20.), fl=step(abs(ca-EX.y),.5); uv=vec3(aUV*.0009765625,ca*si); uv.y-=EX.z*.05*fl; u2=aU; vec3 c=aC.rgb*aC.rgb, lz=vec3(0.); float em=step(aC.r+aC.g+aC.b,.004);
+#if !defined(SINLUZ) || defined(METAL)
+ vec3 n=normalize(mat3(G)*aN.xyz);
+#endif
+#ifndef SINLUZ
+ vec3 dl=vec3(0.); for(int i=0;i<2;i++){ highp vec3 a=L[i].xyz-p; float d2=dot(a,a), x=max(1.-d2*L[i].w*.45,0.); dl+=LC[i]*(x*x*.6*max(dot(n,a*inversesqrt(d2))*.85+.15,0.)); }
+ lz=tong(min(sqrt(c*dl),vec3(2.2)));
+#endif
+ float fo=1.-exp(-NI.x*d*exp(-max(p.y,0.)*NI.y)); fo*=1.-.45*max(em,fl); fo=pow(max(fo,0.),.6); vec2 g=mix(aG.xy,aG.zw,EX.w)*1.984375; w=mix(vec4(0.,0.,0.,1.),vec4(2.*g,2.,-g.x-g.y),si);
+#ifdef METAL
+ float me=aC.a; v/=d; float f=1.-max(dot(n,v),0.); f*=f; es_=c*(1.1*step(.45,me)*(.30+f)*(1.-fo)); es_=sqrt(es_); mu_=(vec2(dot(n,X),dot(n,Y))*.47+.5)*.5+.5;
+#endif
+#ifndef ROTA
+ float k=KT.x*(1.-fo); w*=k; lz/=max(KT.x,.03);
+#ifdef METAL
+ es_*=k;
+#endif
+#endif
+ lu=vec4(lz,fo); gl_Position=V*vec4(p,1.); }
+
+=== fijo.fs
+in highp vec3 uv; in highp vec2 u2; in vec4 lu, w; out vec4 F; uniform mediump sampler2DArray DT; uniform sampler2D T; uniform vec3 NG;
+#ifdef ROTA
+uniform vec2 KT; uniform sampler2D T2;
+#endif
+#ifdef METAL
+in vec3 es_; in vec2 mu_; uniform mediump sampler2D M;
+#endif
+void main(){ vec3 a=texture(T,u2).rgb; float e=dot(texture(DT,uv).rgb,w.xyz)+w.w;
+#ifdef ROTA
+ a=a*KT.x+texture(T2,u2).rgb*KT.y;
+#endif
+#ifdef SINLUZ
+ vec3 g=a*e;
+#else
+ vec3 b=lu.rgb, g=(max(a,b)+.41*min(a,b))*e;
+#endif
+#ifdef METAL
+ if(es_.r>.004){ vec3 m=textureLod(M,mu_,0.).rgb*es_; m*=1.4686-.5*m;
+#ifdef ROTA
+ m*=KT.x;
+#endif
+ g=max(g,m)+.41*min(g,m); }
+#endif
+#ifdef ROTA
+ F=vec4(mix(g,NG,lu.a),1.); }
+#else
+ F=vec4(g+NG*lu.a,1.); }
+#endif
+=== cielo.vs
+layout(location=0) in highp vec3 aP; layout(location=1) in highp vec2 aUV; uniform highp mat4 V; uniform highp vec3 C; out highp vec2 uv, ui;
+#ifdef MUNDO
+uniform highp vec4 WK; out highp vec2 uw;
+#endif
+void main(){ uv=aUV; ui=vec2(aUV.x,aUV.y*1.7142857-.2857143); 
+#ifdef MUNDO
+ uw=vec2(aUV.x+WK.y,aUV.y*1.7142857-.2857143);
+#endif
+ gl_Position=V*vec4(aP+C,1.); gl_Position.z=gl_Position.w*.99999; }
+=== cielo.fs
+in highp vec2 uv, ui; out vec4 F; uniform vec4 EX; uniform vec4 FL;
+#ifdef MUNDO
+in highp vec2 uw; uniform sampler2D W; uniform highp vec4 WK;
+#ifdef MEZCLA
+uniform sampler2D I, R; uniform vec3 WB;
+#endif
+void main(){ vec3 c=texture(W,uw).rgb;
+#ifdef MEZCLA
+ float s=texture(R,uv*vec2(4.,1.7)).r*.75+texture(R,uv*vec2(13.,5.)).g*.25, m=clamp(WK.x*7.8-s*6.-abs(uv.y-.30)*2.1,0.,1.); F=vec4(mix(texture(I,ui).rgb,c,m)+WB*((m-m*m)*2.),1.); }
+#else
+ F=vec4(c+FL.rgb*FL.a*c,1.); }
+#endif
+#else
+uniform sampler2D I;
+#ifdef ROTA
+uniform sampler2D I2;
+#endif
+void main(){ vec3 c=texture(I,ui).rgb;
+#ifdef ROTA
+ c=mix(c,texture(I2,ui).rgb,EX.w);
+#endif
+ F=vec4(c+FL.rgb*FL.a*c,1.); }
+#endif
+=== mpiso.vs
+layout(location=0) in highp vec4 aP; uniform highp mat4 V; uniform highp vec4 CA, PM; out highp vec2 uv, pa; out vec2 k;
+#ifdef ONDA
+out highp vec4 on;
+#endif
+void main(){ highp vec3 p=vec3(CA.x+aP.x*aP.y,0.,CA.z+aP.x*aP.z); uv=p.xz*PM.x; pa=vec2(aP.w+CA.w,atan(CA.y,aP.x)*.8185111+.1428571); float d=length(vec2(aP.x,CA.y)), f=1.-CA.y/d; f=f*f; k=vec2(PM.z*(.42+.58*f*f),smoothstep(9.,62.,aP.x)); 
+#ifdef ONDA
+ on=vec4(p.xz*.13+PM.y*vec2(.021,.034),p.xz*.21-PM.y*vec2(.027,.019));
+#endif
+ gl_Position=V*vec4(p,1.); }
+=== mpiso.fs
+in highp vec2 uv, pa; in vec2 k; out vec4 F; uniform sampler2D Q, W; uniform highp vec4 PM; uniform vec4 SL; uniform vec3 KB, KE;
+#ifdef ONDA
+in highp vec4 on; uniform sampler2D R;
+#endif
+void main(){ vec4 q=texture(Q,uv); vec2 n=q.xy-.5;
+#ifdef ONDA
+ vec2 o=texture(R,on.xy).rg+texture(R,on.zw).gr-1.; n=n*.15+o;
+#endif
+ float h=1.-k.y; vec3 w=texture(W,pa+n*vec2(.10,1.)*(PM.w*h)).rgb; float r=dot(q.xyz,SL.xyz)+SL.w; vec3 b=KB*r+KE*clamp(1.9-q.z*6.,0.,1.);
+ float g=max(k.x*(.55+.45*q.a),k.y); F=vec4(mix(b,w,g),1.-k.x*h*.62); }
+=== vidrio.vs
+layout(location=0) in highp vec4 aP; layout(location=1) in highp vec4 aR; uniform highp vec4 TV; out highp vec2 uv; out highp vec3 ba; out vec2 br;
+void main(){ highp vec2 A=vec2(1.7777778,1.), g=TV.yz*2.-1.; g*=A; highp float dd=length(aP.zw), t=max(TV.x*1.25-dd*.16,0.); highp vec3 p=vec3(aP.xy-aP.zw,0.); highp float a=t*t*(3.+7.*aR.x)*(aR.z>.5?1.:-1.), b=t*t*(2.+6.*aR.y)*(aR.w>.5?1.:-1.), ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b); p=vec3(p.x,p.y*ca,p.y*sa); p=vec3(p.x*cb+p.z*sb,p.y,p.z*cb-p.x*sb);
+ highp vec2 o=aP.zw+normalize(aP.zw+.0001)*(t*t*(1.1+1.7*aR.w)+t*.05); o.y-=t*t*(1.2+aR.x); highp float z=max(1.+p.z*.55-t*t*(aR.y*1.1-.15),.06); uv=(((aP.xy+g)/A)*.5+.5)*TV.w; int i=gl_VertexID%3; ba=vec3(i==0,i==1,i==2); br=vec2(abs(ca*cb),clamp((1.-TV.x)*2.2,0.,1.)); gl_Position=vec4((o+p.xy+g)/A,0.,z); }
+=== vidrio.fs
+in highp vec2 uv; in highp vec3 ba; in vec2 br; out vec4 F; uniform sampler2D I; void main(){ float e=min(ba.x,min(ba.y,ba.z)), l=clamp(1.-e*46.,0.,1.); vec3 c=texture(I,uv).rgb*(.35+.65*br.x)+vec3(.75,.88,1.)*(l*l*.55+(1.-br.x)*.18); F=vec4(c*br.y,br.y*(1.-.0*l)); }
+=== velos.vs
+uniform highp mat4 V; uniform highp vec3 C; uniform highp vec4 J, K; out vec4 c; out vec2 q;
+void main(){ int i=gl_VertexID/6, k=gl_VertexID%6; highp float n=float(i); highp vec4 h=fract(vec4(.7548777,.5698403,.3819660,.2360680)*(n+1.)+vec4(.13,.57,.29,.71)); highp vec3 a=J.xyz, u=normalize(cross(vec3(0.,1.,0.),a)), w=cross(a,u); highp float r=1.6+26.*h.x*h.x, an=h.y*6.2831853, z=fract(h.z+J.w*(.35+.65*h.w))*90.-60.; z=-z; highp vec3 o=C+u*(cos(an)*r)+w*(sin(an)*r); float L=K.y*(.5+h.w); int s=(k==1||k==2||k==4)?1:0, e=(k==2||k==4||k==5)?1:0; highp vec3 p=o+a*(z+float(e)*L); highp vec3 d=cross(a,p-C); d*=inversesqrt(max(dot(d,d),1e-6)); float gr=.014+.034*h.z+.0022*abs(z); p+=d*(gr*(float(s)*2.-1.)); q=vec2(float(s)*2.-1.,float(e)); vec3 co=mix(vec3(.45,.65,1.),vec3(1.,.93,.85),step(.72,h.x)); float al=K.x*(.5+1.5*h.w)*smoothstep(-62.,-38.,z)*smoothstep(31.,20.,z); c=vec4(co*al,1.); gl_Position=V*vec4(p,1.); }
+=== velos.fs
+in vec4 c; in vec2 q; out vec4 F; void main(){ float a=1.-q.x*q.x; F=vec4(c.rgb*(a*q.y),1.); }
+=== cinta.vs
+layout(location=0) in highp vec3 aP; layout(location=1) in vec4 aC; layout(location=2) in vec4 aU; uniform highp mat4 V; uniform float U; out vec4 c; out highp vec4 y; void main(){ float k=aC.a*2.; vec3 x=aC.rgb*aC.rgb; float m=max(max(x.r,x.g),max(x.b,.001)); c=vec4(x/m,m*(4.*k*k)*U); y=vec4(aU.y*2.-1.,aU.x*1.3-aU.w,aU.y*.20+aU.w*.61,aU.z*4.); gl_Position=V*vec4(aP,1.); }
+=== cinta.fs
+in vec4 c; in highp vec4 y; out vec4 F; uniform sampler2D R; void main(){ float x=y.x, a=1.-x*x, n=texture(R,y.yz).r-.5, m=max(c.a*a*a*(1.+y.w*n),0.), e=min(m/(1.+.62*m),1.); F=vec4(mix(c.rgb,vec3(1.),clamp(m*.16-.16,0.,.62))*e,.5*e); }
+=== poli.vs
+layout(location=0) in highp vec3 aP; layout(location=1) in vec4 aC; layout(location=2) in vec2 aU; uniform highp mat4 V; uniform mediump vec4 MO; out vec4 c; out vec2 u; void main(){ c=vec4(tonl(aC.rgb*aC.rgb*MO.z)*aC.a,aC.a*MO.w); u=aU; gl_Position=V*vec4(aP,1.); }
+=== poli.fs
+in vec4 c; in vec2 u; out vec4 F; uniform sampler2D I; void main(){
+#ifdef TRAZO
+ F=c*clamp(texture(I,u).r*10.-4.5,0.,1.); }
+#else
+ F=c*texture(I,u); }
+#endif
+=== astro.vs
+layout(location=0) in highp vec3 aP; layout(location=1) in vec4 aC; layout(location=2) in vec2 aU; uniform highp mat4 V; out vec4 c; out vec2 u; void main(){ c=aC; u=aU; gl_Position=V*vec4(aP,1.); }
+=== astro.fs
+in vec4 c; in vec2 u; out vec4 F; uniform sampler2D I; uniform vec4 MO; void main(){ vec4 t=texture(I,u); float a=t.a*c.a;
+#ifdef PURO
+ vec3 x=t.rgb;
+#else
+ vec3 x=(1.75-sqrt(max(3.0625-3.*min(t.rgb/max(t.a,.004),vec3(1.)),0.)))*.6667;
+#endif
+ F=vec4(ton(x*x*MO.rgb)*a,a*MO.w); }
+=== chispa.vs
+layout(location=0) in vec2 aQ; layout(location=1) in highp vec4 aP; layout(location=2) in vec4 aC; layout(location=3) in highp vec4 aG; uniform highp mat4 V; uniform highp vec3 X, Y; uniform mediump vec4 AT; out vec4 c; 
+#ifdef MEZCLA
+out highp vec4 u; out float m;
+#else
+out highp vec2 u;
+#endif
+void main(){ float a=aG.x, r=aP.w; float ca=cos(a), sa=sin(a); vec2 q=aQ*2.-1.; highp vec3 e; if(aG.w>1.5&&aG.w<3.5){ e=vec3(q.x*ca-q.y*sa,0.,q.x*sa+q.y*ca)*r; } else { vec2 k=vec2(q.x,q.y*aG.z); k=vec2(k.x*ca-k.y*sa,k.x*sa+k.y*ca); e=(X*k.x+Y*k.y)*r; } highp float fr=aG.y, f0=floor(fr); highp vec2 o0=vec2(mod(f0,AT.x),floor(f0/AT.x)), k=vec2(aQ.x,1.-aQ.y)*.96+.02; 
+#ifdef MEZCLA
+ highp float f1=min(f0+1.,AT.x*AT.x-1.); m=fr-f0; u=vec4((o0+k)/AT.x,(vec2(mod(f1,AT.x),floor(f1/AT.x))+k)/AT.x);
+#else
+ u=(o0+k)/AT.x;
+#endif
+ c=vec4(tonl(aC.rgb*aC.rgb*AT.y)*aC.a,aC.a*max(mod(aG.w,2.),.35)); gl_Position=V*vec4(aP.xyz+e,1.); }
+=== chispa.fs
+in vec4 c; out vec4 F; uniform sampler2D I;
+#ifdef MEZCLA
+in highp vec4 u; in float m; void main(){ F=c*mix(texture(I,u.xy),texture(I,u.zw),m); }
+#else
+in highp vec2 u; void main(){ F=c*texture(I,u); }
+#endif
+=== punto.vs
+layout(location=1) in highp vec4 aP; layout(location=2) in vec4 aC; layout(location=3) in highp vec4 aG; uniform highp mat4 V; uniform highp float U; uniform vec4 AT; uniform vec3 CO; out vec3 c; void main(){ gl_Position=V*vec4(aP.xyz,1.); float r=aP.w*U/gl_Position.w; c=aC.rgb*aC.rgb*CO*(aC.a*AT.y*(1.-mod(aG.w,2.))*step(aG.w,3.5)*min(1.,r*r*.6)); gl_PointSize=clamp(r*2.,1.5,120.); }
+=== punto.fs
+in vec3 c; out vec4 F; void main(){ vec2 q=gl_PointCoord*2.-1.; float a=max(0.,1.-dot(q,q)); a*=a; F=vec4(c*a,1.); }
+=== lleno.vs
+out highp vec2 u;
+#ifdef HONDO
+uniform highp float ZZ;
+#else
+const highp float ZZ=0.;
+#endif
+void main(){ highp vec2 a=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); u=a; gl_Position=vec4(a*2.-1.,ZZ,1.); }
+=== baja.fs
+in highp vec2 u; out vec4 F; uniform mediump sampler2D I; uniform highp vec2 P; uniform float U; void main(){ F=vec4((texture(I,u+P*vec2(-1.,-1.)).rgb+texture(I,u+P*vec2(1.,-1.)).rgb+texture(I,u+P*vec2(-1.,1.)).rgb+texture(I,u+P).rgb)*.25*U,1.); }
+=== halo.fs
+in highp vec2 u; out vec4 F; uniform mediump sampler2D I; uniform vec4 FL; void main(){ mediump vec2 q=u-.5; vec3 x=texture(I,u).rgb+FL.rgb; float m=max(max(x.r,x.g),max(x.b,.001)); x*=(1.-exp(-m*1.05))/(m*1.05); F=vec4(x,(1.-dot(q,q)*.55)*FL.a*(1.-.42*min(m,1.))); }
+=== copia.fs
+in highp vec2 u; out vec4 F; uniform mediump sampler2D I; void main(){ F=texture(I,u); }
+=== letra.vs
+layout(location=0) in highp vec2 aP; layout(location=1) in highp vec2 aU; layout(location=2) in vec4 aC; uniform highp vec4 E; out highp vec2 u; out vec4 c;
+#ifdef FILO
+uniform vec4 MO; flat out vec2 k;
+#endif
+void main(){ u=aU; c=vec4(aC.rgb*aC.a,aC.a); gl_Position=vec4(aP*E.xy+E.zw,0.,1.);
+#ifdef FILO
+ k=vec2(.62/MO.y,.5-.62*MO.x/MO.y);
+#endif
+ }
+=== letra.fs
+in highp vec2 u; in vec4 c; flat in vec2 k; out vec4 F; uniform sampler2D I; void main(){ F=c*clamp(texture(I,u).r*k.x+k.y,0.,1.); }
+=== imagen.fs
+in highp vec2 u; in vec4 c; out vec4 F; uniform sampler2D I; void main(){ vec4 t=texture(I,u);
+#ifndef PRE
+ t.rgb*=t.a;
+#endif
+ F=t*c; }
+=== plano.fs
+in highp vec2 u; in vec4 c; out vec4 F; void main(){ F=c; }
+
+=== fin.vs
+uniform highp vec4 RC, UE; out highp vec2 u, w;
+#ifdef BN
+uniform highp vec2 PX; out highp vec2 w1, w2, h;
+#endif
+void main(){
+#ifdef IRIS
+ highp float a=float(gl_VertexID>>1)*.1309, r=(gl_VertexID&1)==0?RC.z:RC.w; highp vec2 p=RC.xy+vec2(cos(a)*.5625,sin(a))*r;
+#else
+ highp vec2 p=mix(RC.xy,RC.zw,vec2(gl_VertexID&1,gl_VertexID>>1));
+#endif
+ u=p; w=p*UE.xy;
+#ifdef BN
+ w1=w+vec2(PX.x,0.); w2=w+vec2(0.,PX.y); h=vec2(p.x*1.7778+p.y,p.x*1.7778-p.y)*76.;
+#endif
+ gl_Position=vec4(p*2.-1.,0.,1.); }
+=== fin.fs
+in highp vec2 u, w; out vec4 F; uniform sampler2D E; uniform mediump sampler2D O;
+#ifdef DIST
+uniform mediump sampler2D D; uniform highp vec4 UE;
+#endif
+void main(){ vec4 v=texture(O,u);
+#ifdef DIST
+ vec4 d=texture(D,u); highp vec2 o=(d.rg-d.ba)*.16, b=min(w+o,UE.zw); vec3 c=texture(E,b).rgb; if(dot(d,vec4(1.))>.012) c.r=textureLod(E,min(b+o*.28,UE.zw),0.).r;
+#else
+ vec3 c=texture(E,w).rgb;
+#endif
+ c=c*v.a+v.rgb; F=vec4(c*1.176-(.126*c.g+.018),1.); }
+=== tinta.fs
+in highp vec2 u, w, w1, w2, h; out vec4 F; uniform sampler2D E; uniform mediump sampler2D O, T; uniform vec4 AN;
+void main(){ vec3 c=texture(E,w).rgb; vec4 v=texture(O,u); vec3 d=c*v.a+v.rgb; float l=d.r*.36+d.g*.64, g=abs(texture(E,w1).g-c.g)+abs(texture(E,w2).g-c.g), t=texture(T,h).r;
+ float k=clamp((l*1.4+(t-.5)*AN.w-AN.x)*9.+.5,0.,1.); k=min(k,clamp(1.4-g*8.,0.,1.)); k=abs(k-AN.y); vec2 s=d.rb-d.g; float q=clamp(dot(s,s)*AN.z-.6,0.,1.); F=vec4(mix(vec3(k*.95+.02),d*1.4,q),1.); }
+=== rayas.vs
+uniform highp vec4 CE; uniform highp float SE; highp float az(highp float n){ return fract(sin(n*12.9898+SE)*43758.5453); }
+void main(){ int k=gl_VertexID/3, j=gl_VertexID%3; highp float n=float(k), a=(n+az(n)*1.4)*6.2832/64., g=(j==0?0.:j==1?1.:-1.)*(.006+.030*az(n+90.)*az(n+31.)), r=j==0?CE.z+CE.w*az(n+57.):2.6; highp vec2 p=CE.xy+vec2(cos(a+g)*.5625,sin(a+g))*r; gl_Position=vec4(p*2.-1.,0.,1.); }
+=== rayas.fs
+uniform vec4 K; out vec4 F; void main(){ F=K; }
+=== dis.vs
+layout(location=0) in highp vec2 aQ; uniform highp mat4 V; uniform highp vec4 P; uniform highp vec3 X, Y; out highp vec2 q; out highp vec2 d; void main(){ q=aQ*2.-1.; highp vec4 c=V*vec4(P.xyz,1.), p=V*vec4(P.xyz+(X*q.x+Y*q.y)*P.w,1.); d=(p.xy/max(p.w,.05)-c.xy/max(c.w,.05))*vec2(1.778,1.); gl_Position=p; }
+=== dis.fs
+in highp vec2 q; in highp vec2 d; out vec4 F; uniform vec4 K; 
+#ifdef CALOR
+uniform mediump sampler2D R; void main(){ vec2 n=texture(R,q*.35+vec2(0.,-K.w)).rg+texture(R,q*.8+vec2(.3,-K.w*1.9)).gr-1.; float m=max(0.,1.-dot(q,q)); vec2 o=n*(m*m*K.x); F=vec4(max(o,0.),max(-o,0.)); }
+#else
+void main(){ float r=length(q), a=(r-K.y)*K.z, m=max(0.,1.-a*a); vec2 o=normalize(d+vec2(1e-5,0.))*vec2(.5625,1.)*(m*m*K.x*step(r,1.)); F=vec4(max(o,0.),max(-o,0.)); }
+#endif
+=== prueba1.fs
+out vec4 F; void main(){ F=vec4(.4,.4,.5,1.); }
+=== prueba1.vs
+layout(location=0) in highp vec4 aP; uniform highp mat4 V; uniform highp vec4 H[51]; void main(){ highp vec4 q=vec4(aP.xyz*4.,1.); gl_Position=V*vec4(dot(H[0],q),dot(H[1],q),dot(H[2],q),1.); }

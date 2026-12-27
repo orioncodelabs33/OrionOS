@@ -1,0 +1,4 @@
+package arcanum;
+import android.opengl.GLES30;
+/** retratos: cada mago sobre negro y sobre blanco, para sacar la transparencia */
+public class PruebaRetratos { public static void corre(Plata p,int fbo) throws Exception { Vista v=new Vista(p); v.prepara(); v.arena(5); v.ar.paso(.05f,false); Luchador l=new Luchador(); v.fov=30; for(int n=1;n<=34;n++){ l.pon(new Cuerpo(p.lee(n==34?"hueco.bin":String.format("m%02d.bin",n))),n==34?1:n); l.giro=n%2==0?.38f:-.38f; for(int k=0;k<4;k++)l.arma(.03f,0,0,0); float[] h=l.hueso(3); float hx=h[0],hy=h[1],hz=h[2]; float d=2.35f*(n==2||n==8?1.35f:n==13||n==14||n==11||n==17||n==18?1.18f:1); v.ex=hx+.05f;v.ey=hy+.02f;v.ez=hz+d;v.ox=hx;v.oy=hy-.10f+(n==13?.18f:n==14?.03f:0);v.oz=hz; l.kr=1.5f; l.ks=1.7f; for(int b=0;b<2;b++){ v.retrato(l,fbo,b); GLES30.glFinish(); GLES30.foto("/tmp/r"+n+"_"+b+".ppm",1280,720); } l.c.borra(); } } }

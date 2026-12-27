@@ -1,0 +1,4 @@
+package arcanum;
+import java.nio.file.*; import java.util.*;
+/** guarda en /tmp/sh el texto final de cada par de sombras, para contar instrucciones del chip con el compilador libre */
+public class PruebaVolcar { public static void corre(Plata p,int fbo,String[] a) throws Exception { G.espia=new ArrayList<>(); Vista v=new Vista(p); v.prepara(); for(int i=0;i<12;i++)v.arena(i); Ui u=new Ui(v); u.prepara(); Files.createDirectories(Paths.get("/tmp/sh")); int k=0; Set<String> ya=new HashSet<>(); for(int i=0;i+1<G.espia.size();i+=2){ String[] x=G.espia.get(i),y=G.espia.get(i+1); if(!ya.add(x[1]+y[1]))continue; String d=""; for(String l:y[1].split("\n"))if(l.startsWith("#define "))d+="_"+l.substring(8).trim(); String n=String.format("%02d_%s%s",k++,y[0].replace(".fs",""),d); Files.write(Paths.get("/tmp/sh/"+n+".vert"),x[1].getBytes()); Files.write(Paths.get("/tmp/sh/"+n+".frag"),y[1].getBytes()); } System.out.println(k+" pares"); } }
