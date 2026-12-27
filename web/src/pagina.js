@@ -5,6 +5,8 @@ var CALMA = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').
 /** un solo sonido a la vez en toda la página */
 var Sonidos = { ult: null, solo: function (m) { if (Sonidos.ult && Sonidos.ult !== m) { try { Sonidos.ult.pause(); } catch (e) {} } Sonidos.ult = m; } };
 function visto(e, f, o) { if (!e) return; if (!window.IntersectionObserver) { f(true); return; } new IntersectionObserver(function (l) { f(l[l.length - 1].isIntersecting); }, o || {}).observe(e); }
+/** en el celular, el video queda arriba de la lista: al tocar una parte se vuelve a el */
+var LIBRE = 0; function alVideo(v) { if (innerWidth > 820) return; LIBRE = Date.now() + 1600; var r = v.getBoundingClientRect(); scrollTo({ top: pageYOffset + r.top - 92, behavior: CALMA ? 'auto' : 'smooth' }); }
 function tos(t, ms) { var e = $('tos'); e.textContent = t; e.classList.add('si'); clearTimeout(tos.t); tos.t = setTimeout(function () { e.classList.remove('si'); }, ms || 4200); }
 function abreD(d) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } function cierraD(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
 qs('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-cierra]')) cierraD(d); }); });
@@ -37,10 +39,10 @@ function viste(id, sin) {
   var v = $('vtodo'); if (!v) return; var p = $('ptodo'), l = qs('.parte'), S = l.map(function (x) { return +x.getAttribute('data-s'); }), DU = 166.9, k = -2;
   function carga() { if (!v.src) v.src = BASE + 'v/todo.mp4'; } function va(s) { carga(); Sonidos.solo(v); if (s != null) { if (v.readyState) v.currentTime = s; else v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); v.currentTime = s; }); } var q = v.play(); if (q && q.catch) q.catch(function () {}); }
   function pon(i) { if (i === k) return; k = i; l.forEach(function (x, j) { x.classList.toggle('on', j === i); x.firstElementChild.setAttribute('aria-expanded', j === i); }); }
-  l.forEach(function (x, i) { x.firstElementChild.onclick = function () { if (k === i && v.paused && !v.currentTime) { pon(-1); return; } pon(i); va(S[i] + .05); }; }); pon(0);
+  l.forEach(function (x, i) { x.firstElementChild.onclick = function () { if (k === i && v.paused && !v.currentTime) { pon(-1); return; } pon(i); va(S[i] + .05); alVideo(v); }; }); pon(0);
   p.onclick = function () { if (v.paused) va(v.ended ? 0 : null); else v.pause(); }; ['play', 'pause', 'ended'].forEach(function (n) { v.addEventListener(n, function () { p.classList.toggle('va', !v.paused); p.setAttribute('aria-label', v.paused ? 'Ver el video' : 'Pausar el video'); }); });
   v.addEventListener('timeupdate', function () { var t = v.currentTime, i = -1; S.forEach(function (s, j) { if (t >= s - .06) i = j; }); if (i >= 0) pon(i); if (i >= 0) { var h = S[i + 1] || DU; qs('.barra i', l[i])[0].style.width = Math.min(100, (t - S[i]) / (h - S[i]) * 100) + '%'; } });
-  visto(v, function (si) { if (!si && !v.paused) v.pause(); });
+  visto(v, function (si) { if (!si && !v.paused && Date.now() > LIBRE) v.pause(); });
 })();
 
 /* ---- Orión: sus respuestas grabadas, y la tele que hace caso ---- */
@@ -88,8 +90,8 @@ function viste(id, sin) {
 (function () {
   var v = $('vpaso'); if (!v) return; var l = qs('#pasos7 li'), p = $('ppaso'), k = 0, sigue = true;
   function pone(i, y) { k = i; l.forEach(function (x, j) { x.classList.toggle('on', j === i); }); v.poster = BASE + 'i/g_' + 'abcdefg'[i] + '.webp'; v.src = BASE + 'v/guia_' + 'abcdefg'[i] + '.mp4'; if (y) { Sonidos.solo(v); var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
-  l.forEach(function (x, i) { x.firstElementChild.onclick = function () { pone(i, true); }; }); p.onclick = function () { if (!v.getAttribute('src')) { pone(k, true); return; } if (v.paused) { Sonidos.solo(v); v.play(); } else v.pause(); };
-  ['play', 'pause', 'ended'].forEach(function (n) { v.addEventListener(n, function () { p.classList.toggle('va', !v.paused); p.setAttribute('aria-label', v.paused ? 'Ver el paso' : 'Pausar'); }); }); v.addEventListener('ended', function () { if (k < 6 && sigue) pone(k + 1, true); }); visto(v, function (si) { sigue = si; if (!si && !v.paused) v.pause(); });
+  l.forEach(function (x, i) { x.firstElementChild.onclick = function () { pone(i, true); alVideo(v); }; }); p.onclick = function () { if (!v.getAttribute('src')) { pone(k, true); return; } if (v.paused) { Sonidos.solo(v); v.play(); } else v.pause(); };
+  ['play', 'pause', 'ended'].forEach(function (n) { v.addEventListener(n, function () { p.classList.toggle('va', !v.paused); p.setAttribute('aria-label', v.paused ? 'Ver el paso' : 'Pausar'); }); }); v.addEventListener('ended', function () { if (k < 6 && sigue) pone(k + 1, true); }); visto(v, function (si) { sigue = si; if (!si && !v.paused && Date.now() > LIBRE) v.pause(); });
 })();
 
 /* ---- videos en ventana ---- */

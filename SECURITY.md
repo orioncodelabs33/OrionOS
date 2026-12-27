@@ -1,6 +1,6 @@
 # Seguridad
 
-Si encuentra una falla de seguridad en OrionOS, en el control, en el instalador o en la web, avísenos en privado: en este repositorio, pestaña **Security**, botón **Report a vulnerability**. No la publique hasta que esté arreglada.
+Si encuentra una falla de seguridad en OrionOS, en el control, en el instalador o en la web, avísenos sin publicar los detalles: abra un [aviso](https://github.com/orioncodelabs33/OrionOS/issues) que diga solo «seguridad» y qué parte es, y coordinamos por privado.
 
 Cuente qué versión usa, cómo se repite y qué podría pasar. No mande llaves, contraseñas ni datos de otras personas.
 
