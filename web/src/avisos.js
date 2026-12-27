@@ -1,7 +1,7 @@
 /* Los avisos del celular: un celular dibujado que muestra dónde tocar, con la voz de Orión marcando el tiempo. */
 var Avisos = (function () {
   var raiz = document.getElementById('avis'); if (!raiz) return null;
-  function esWeb(x) { return '<div class="web"><div class="ur">' + ic('b-lock-simple') + 'orioncodelabs33.github.io/OrionOS</div><h4>Un inicio nuevo para la tele que ya tiene</h4><p>Gratis y sin publicidad.</p><span class="cta" data-t="baja">Descargar para Android</span></div>' + (x || ''); }
+  function esWeb(x) { return '<div class="web"><div class="ur">' + ic('b-lock-simple') + 'orioncodelabs33.github.io/OrionOS</div><h4>Un inicio nuevo para la tele que ya tiene</h4><p>Gratis y sin publicidad.</p><span class="cta" data-t="baja">Descargar gratis</span></div>' + (x || ''); }
   function dia(ti, i, tx, bo, col) { return '<div class="oscu"></div><div class="dia"><div class="ti">' + (i === 'o' ? '<i class="o"></i>' : ic(i)) + '<span>' + ti + '</span></div><p>' + tx + '</p>' + (bo ? '<div class="bo' + (col ? ' col' : '') + '">' + bo + '</div>' : '') + '</div>'; }
   function fi(i, t, s, x) { x = x || {}; return '<div class="fi ' + (x.c || '') + '"' + (x.t ? ' data-t="' + x.t + '"' : '') + '>' + (i ? ic(i) : '') + '<div><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>' + (x.sw != null ? '<span class="sw' + (x.sw ? ' si' : '') + '" data-t="llave"></span>' : '') + '</div>'; }
   function aju(t, h) { return '<div class="aju"><div class="cz"><span data-t="atras">' + ic('b-arrow-left') + '</span>' + t + '</div>' + h + '</div>'; }

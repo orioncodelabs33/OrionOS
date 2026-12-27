@@ -1,15 +1,19 @@
-<main id="contenido">
-<section class="dia1 larga" id="confianza"><div class="env">
-  <h1>A la luz del día</h1><p class="gui">Le pedimos que instale algo que no está en una tienda. Es justo que quiera saber qué es.</p>
-  <div class="play0"><h3>Todavía no estamos en Google Play</h3><div><p>Por eso su celular pregunta antes de instalar: no nos conoce. Mientras tanto, todo está a la vista.</p><div class="bts"><a class="bt pri" href="{{GH}}">{{i:b-code}}Ver el código en GitHub</a><a class="bt" href="{{GH}}/tree/main/docs">Leer la documentación</a></div></div></div>
-  <ul class="prue">
-    <li><details><summary><span>{{i:d-house-simple}}Su inicio original no se borra</span>{{i:b-plus}}</summary><div><p>OrionOS entra como una aplicación más y se pone adelante. El de fábrica queda guardado atrás. Si OrionOS fallara tres veces seguidas, se hace a un lado y aparece el original.</p></div></details></li>
-    <li><details><summary><span>{{i:d-arrow-counter-clockwise}}Se deshace con un botón</span>{{i:b-plus}}</summary><div><p>Antes de tocar nada, el instalador anota cómo estaba cada ajuste, y deja una copia en su celular y otra en la tele. Al terminar hay una prueba de 60 segundos: si usted no confirma, vuelve todo atrás solo.</p></div></details></li>
-    <li><details><summary><span>{{i:d-shield-check}}No toca el sistema</span>{{i:b-plus}}</summary><div><p>Sin root, sin cambiar el arranque y sin tocar el software de fábrica. Sus aplicaciones y sus cuentas quedan como están.</p></div></details></li>
-    <li><details><summary><span>{{i:d-user-circle}}No junta datos</span>{{i:b-plus}}</summary><div><p>No hay cuenta, publicidad ni estadísticas. Sus notas, sus fotos y sus ajustes viven en su tele y en su celular. A internet sale solo lo que hace falta para que Orión le conteste.</p><a class="enl" href="{{B}}privacidad/">Qué sale, qué no y a dónde va</a></div></details></li>
-    <li><details><summary><span>{{i:d-key}}Cada permiso tiene un motivo</span>{{i:b-plus}}</summary><div><p>El instalador pide lo mínimo: la red de su casa, vibrar y mantener la pantalla prendida. No pide sus contactos, sus mensajes, sus fotos ni su ubicación.</p><a class="enl" href="{{B}}privacidad/#permisos">Ver los permisos de cada aplicación</a></div></details></li>
-    <li><details><summary><span>{{i:d-television-simple}}Dónde se probó</span>{{i:b-plus}}</summary><div><p>En una TCL de 32 pulgadas con Android 14 y un Moto G42, en teles virtuales con Android 7.1, 9 y 14, y en celulares virtuales con Android 9 y 14. En Fire TV, Xiaomi y Hisense todavía no lo probamos en una de verdad: si tiene una, <a class="enl" href="{{GH}}/issues">cuéntenos cómo le fue</a>.</p></div></details></li>
-    <li id="huellas"><details open><summary><span>{{i:d-fingerprint}}Compruebe que el archivo es el original</span>{{i:b-plus}}</summary><div><p>Cada archivo tiene una huella SHA-256, única. Si la del suyo es igual a esta, nadie lo cambió en el camino.</p><ul class="hue">{{HUELLAS}}</ul></div></details></li>
-  </ul>
+<main id="contenido" class="dia">
+<section class="tit"><div class="sky nubs" aria-hidden="true"><img src="{{B}}i/v_nubes.webp" alt="" width="1600" height="900" fetchpriority="high"></div><div class="env"><h1>A la luz del día</h1><p class="gui">Le pedimos que instale algo que no está en una tienda. Es justo que quiera saber qué es.</p></div></section>
+{{PES:claro=Lo importante|permisos=Permisos|huellas=Huellas}}
+<section class="panel on" id="claro"><div class="env">
+  <div class="goo"><div><h2>Todavía no estamos en Google Play</h2><p>Por eso su celular pregunta antes de instalar: no nos conoce. Mientras tanto, el código, la documentación y cada versión están a la vista de cualquiera.</p></div><div class="bts"><a class="bt pri" href="{{GH}}">{{i:b-code}}Ver el código</a><a class="bt" href="{{GH}}/tree/main/docs">Documentación</a></div></div>
+  <div class="cla">
+    <article>{{i:d-house-simple}}<h3>Su inicio original no se borra</h3><p>OrionOS entra como una aplicación más y se pone adelante. Si fallara tres veces seguidas, se hace a un lado y aparece el de fábrica.</p></article>
+    <article>{{i:d-arrow-counter-clockwise}}<h3>Se deshace con un botón</h3><p>Antes de tocar nada, el instalador anota cómo estaba cada ajuste. Hay una prueba de 60 segundos: si no confirma, vuelve todo atrás solo.</p></article>
+    <article>{{i:d-shield-check}}<h3>No toca el sistema</h3><p>Sin root, sin cambiar el arranque y sin tocar el software de fábrica. Sus aplicaciones y sus cuentas quedan como están.</p></article>
+    <article>{{i:d-user-circle}}<h3>No junta datos</h3><p>No hay cuenta, publicidad ni estadísticas. A internet sale solo lo que hace falta para que Orión le conteste.</p><a class="enl" href="{{B}}privacidad/">Qué sale y a dónde va</a></article>
+  </div>
+</div></section>
+<section class="panel" id="permisos"><div class="env"><h2>Cada permiso tiene un motivo</h2><p class="gui">Las dos del celular no piden sus contactos, sus mensajes ni su ubicación.</p>
+  <div class="prm"><article><h3>OrionOS Instalador</h3><p>En el celular</p><dl class="per">{{PERI}}</dl></article><article><h3>OriónOS Remote</h3><p>En el celular</p><dl class="per">{{PERR}}</dl></article><article><h3>OrionOS</h3><p>En la tele</p><dl class="per">{{PERT}}</dl></article></div>
+</div></section>
+<section class="panel" id="huellas"><div class="env"><h2>Compruebe que el archivo es el original</h2><p class="gui">Cada archivo tiene una huella SHA-256, única. Si la del suyo es igual a esta, nadie lo cambió en el camino.</p>
+  <div class="hu2"><figure class="cuad">{{HUELLA}}<figcaption>La del instalador {{VI}}, dibujada con sus 64 letras.</figcaption></figure><ul class="hue">{{HUELLAS}}</ul></div>
 </div></section>
 </main>

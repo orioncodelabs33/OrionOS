@@ -1,0 +1,63 @@
+[
+ [
+  "La tele no aparece en el instalador",
+  [
+   "Los dos tienen que estar en el mismo Wi-Fi. Si el celular tiene una VPN, apáguela.",
+   "Revise también que en la tele siga prendida la depuración."
+  ]
+ ],
+ [
+  "No encuentro Configuración",
+  [
+   "Es el engranaje de la pantalla principal. En casi todas está arriba, a la derecha: suba con la flecha hasta pasar la primera fila.",
+   "Algunos controles tienen un botón con un engranaje. En otros, mantenga apretada la casita."
+  ]
+ ],
+ [
+  "No encuentro Compilación",
+  [
+   "Es el número de versión del sistema, y cada marca lo guarda en un lugar un poco distinto. Suele ser lo último de la lista, en Acerca de.",
+   "Toque siete veces seguidas, sin pausa. Si pasa por «Restablecer», no la toque: borra toda la tele."
+  ]
+ ],
+ [
+  "La depuración se apaga sola",
+  [
+   "En el cartel quedó marcado Cancelar: la flecha abajo suele caer ahí.",
+   "Préndala de nuevo, vaya con la flecha izquierda hasta Permitir y apriete OK."
+  ]
+ ],
+ [
+  "El código no me sirve",
+  [
+   "Dura unos minutos. Vuelva a elegir «Vincular dispositivo» en la tele, y aparece uno nuevo."
+  ]
+ ],
+ [
+  "La casita abre el inicio de antes",
+  [
+   "Al terminar hay una prueba de 60 segundos. Si no confirmó en el celular, la tele volvió sola a como estaba.",
+   "Repita la instalación y, cuando se lo pregunte, confirme."
+  ]
+ ],
+ [
+  "El control no encuentra la tele",
+  [
+   "Igual que antes: el mismo Wi-Fi para los dos, y sin VPN. Con la tele prendida y OrionOS en la pantalla, la encuentra solo."
+  ]
+ ],
+ [
+  "Orión dice que la llave no anda",
+  [
+   "Una llave recién creada puede tardar un minuto. Espere y toque Probar.",
+   "Si sigue igual, cópiela otra vez: tiene que ir entera."
+  ]
+ ],
+ [
+  "Quiero dejar la tele como estaba",
+  [
+   "En el instalador toque «Mi tele ya lo tiene» y después «Volver al inicio original». El instalador comprueba cada ajuste y le dice si quedó igual.",
+   "Sin el celular: Configuración, Aplicaciones, OrionOS, Desinstalar."
+  ]
+ ]
+]

@@ -61,3 +61,4 @@ El número entre paréntesis es el de versión de Android. Las APK viejas están
 | Fecha | Qué trajo |
 |---|---|
 | 27/12 | La primera versión: portada, Orión que contesta, los diez temas, la guía de los avisos del celular con voz, la parte de confianza, el manual y la privacidad |
+| 27/12 | La tercera: menú de abajo como el del control, constelación con las siete secciones, inicio ordenado, páginas con pestañas, fotos 3D de la tele y el celular, los 33 magos y la página de Ayuda. Sin animación al deslizar |
