@@ -2,6 +2,7 @@
 """armar.py : junta la web de src/ en publicada/. Las imagenes, los videos y las voces ya armados estan en la rama gh-pages: copielos ahi antes"""
 import re,json,os,subprocess,shutil,html,sys
 AQ=os.path.dirname(os.path.abspath(__file__))+'/'; RA=os.path.dirname(os.path.dirname(AQ))+'/'; S=AQ+'src/'; O=AQ+'publicada/'; PH=RA+'herramientas/iconos/'
+ESTRICTO='borrador' not in sys.argv
 WEB='https://orioncodelabs33.github.io/OrionOS/'; GH='https://github.com/orioncodelabs33/OrionOS'
 V=json.load(open(AQ+'versiones.json'))
 L=lambda f:open(S+f,encoding='utf-8').read()
@@ -58,10 +59,10 @@ def corta(a,b): # la linea que baja a Descargas se interrumpe donde van los nomb
     (x,y),(u,v)=PX[a],PX[b]
     if (a,b)==('funciones','descargar'): x,y=x+(u-x)*.6,y+(v-y)*.6
     return x,y,u,v
-MAPA='<svg class="li" viewBox="0 0 740 1000" preserveAspectRatio="none" aria-hidden="true">'+''.join('<path pathLength="1" style="--k:%d" d="M%.1f %.1fL%.1f %.1f"/>'%(k,*corta(a,b)) for k,(a,b) in enumerate(LIN))+'<circle cx="318" cy="-25" r="4.5"/><circle cx="374" cy="622" r="3.4"/><circle cx="381" cy="655" r="4.4"/><circle cx="388" cy="690" r="3"/></svg>'
+MAPA='<svg class="li" viewBox="0 0 740 1000" preserveAspectRatio="none" aria-hidden="true">'+''.join('<path pathLength="1" data-a="%s" data-b="%s" data-c="%s" style="--k:%d" d="M%.1f %.1fL%.1f %.1f"/>'%(a,b,'.6' if (a,b)==('funciones','descargar') else '0',k,*corta(a,b)) for k,(a,b) in enumerate(LIN))+'<circle class="cbz" cx="318" cy="-25" r="4.5"/><g class="esp"><circle cx="374" cy="622" r="3.4"/><circle cx="381" cy="655" r="4.4"/><circle cx="388" cy="690" r="3"/></g></svg>'
 MAPA+=''.join('<a class="ast %s" data-s="%s" href="{{B}}%s" style="--x:%s%%;--y:%s%%;--c:%s;--t:%dpx;--k:%d"><span class="gl"><svg viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M17 1Q19 15 33 17 19 19 17 33 15 19 1 17 15 15 17 1Z"/></svg></span><span class="tx"><b>%s</b><small>%s</small></span></a>'%(cl,k_,h,x,y,c,t,n,ti,su) for n,(k_,h,ti,su,x,y,cl,c,t) in enumerate(EST))
 MAG=json.load(open(S+'magos.json',encoding='utf-8')); MAGOS=''.join('<button data-n="%s" data-t="%s" data-m="%s" style="--mc:%s" class="%s"><img src="{{B}}i/mg/%02d.webp" alt="" loading="lazy" width="440" height="528">%s</button>'%(m['n'],m['t'],m['m'],m['c'],'on' if i==3 else '',i,m['n']) for i,m in enumerate(MAG))
-CP=json.load(open(S+'e_cel.json')); CELPOS='--l:%s%%;--t:%s%%;--w:%s%%;--h:%s%%'%(CP['l'],CP['t'],CP['w'],CP['h'])
+CP=json.load(open(S+'e_cel.json')); CELPOS='--l:%s%%;--t:%s%%;--w:%s%%;--h:%s%%;--ox:%.2f%%;--oy:%.2f%%'%(CP['l'],CP['t'],CP['w'],CP['h'],(50-CP['l'])/CP['w']*100,(50-CP['t'])/CP['h']*100); CELW,CELH,CELM=str(CP.get('px',327)),str(CP.get('py',644)),str(CP.get('pm',210))
 def sky(m): return '<div class="sky" aria-hidden="true"><picture><source media="(min-width:1024px)" srcset="{{B}}i/c_%s.webp"><img src="{{B}}i/c_%s_m.webp" alt="" fetchpriority="high"></picture></div>'%(m.group(1),m.group(1))
 def pes(m): l=[x.split('=') for x in m.group(1).split('|')]; return '<div class="pes"><div class="env"><div class="fila" role="tablist" aria-label="Partes de esta página">'+''.join('<a role="tab" id="t-%s" href="#%s" aria-controls="%s" aria-selected="%s">%s</a>'%(a,a,a,'true' if i==0 else 'false',b) for i,(a,b) in enumerate(l))+'</div></div></div>'
 # ---- la huella del instalador, dibujada con las 64 letras de su SHA-256: cada cuatro letras deciden donde se corta una linea
@@ -78,6 +79,8 @@ def huella(h):
             o+='<path pathLength="1" d="M%s"/>'%'L'.join(P)
     return '<svg viewBox="-92 -122 184 244" stroke-width="3.1" role="img" aria-label="Dibujo de la huella del archivo"><defs><clipPath id="ov"><ellipse rx="82" ry="116"/></clipPath></defs><g clip-path="url(#ov)">'+o+'</g></svg>'
 HUELLA=huella(V['apks'][0]['h'])
+# en relieve, si la foto 3D es la de este archivo (huella3d.py). Si no, queda la dibujada: nunca una que no corresponde
+if os.path.exists(S+'huella.json') and json.load(open(S+'huella.json'))['h']==V['apks'][0]['h']: HUELLA='<img class="hu3" src="{{B}}i/o/huella.webp" alt="La huella del archivo, en relieve" width="470" height="685" loading="lazy" decoding="async">'
 # ---- manual
 def limpia(t): return re.sub(r'<button.*?</button>','',t or '',flags=re.S).replace('En la app del celular','En OriónOS Remote').replace('la app del celular','OriónOS Remote')
 C=D['cap']; MIM=dict(orion='m_inicio',inicio='m_inicio',celular='m_app2',personal='m_tema5',modos='m_centro',jugar='m_viaje'); MAL=dict(orion='La pantalla de inicio con la esfera de Orión arriba a la derecha',inicio='La pantalla de inicio de OrionOS',celular='La sección App móvil, con los códigos para bajar el control',personal='La pantalla de inicio con el tema Bosque',modos='El Centro de control',jugar='El viaje espacial pasando cerca de la Tierra')
@@ -99,21 +102,23 @@ def llaves():
 ORD=['orion','llaves','inicio','celular','personal','modos','jugar','volver','permisos']; NOM=dict(orion='Orión IA',llaves='Las llaves de Orión',**{k:C[k]['t'] for k in ORD if k in C and k!='orion'})
 MANUAL='<main id="contenido"><section class="tit">{{SKY:saiph}}<div class="env"><h1>El manual</h1><p class="gui">Es el mismo que trae el instalador, donde además se lo cuenta Orión.</p></div></section><section class="docs"><div class="env doc"><nav class="ind" aria-label="En esta página">%s</nav><article>%s</article></div></section></main>'%(''.join('<a href="#%s">%s</a>'%(k,NOM[k]) for k in ORD),''.join(llaves() if k=='llaves' else cap(k) for k in ORD))
 ICM=dict(orion='microphone',llaves='key',inicio='house-simple',celular='device-mobile',personal='paint-brush-broad',modos='moon-stars',jugar='rocket-launch',volver='arrow-counter-clockwise',permisos='shield-check'); SUB=dict(llaves='De dónde se sacan y cómo se pegan',permisos='Qué pide cada aplicación y para qué')
-MANI=''.join('<a href="{{B}}manual/#%s">{{i:d-%s}}<span><b>%s</b><small>%s</small></span><svg class="ic ir" aria-hidden="true"><use href="#b-caret-right"/></svg></a>'%(k,ICM[k],NOM[k],SUB.get(k) or C[k]['s'].rstrip('.')) for k in ORD)
+MANI=''.join('<a href="{{B}}manual/#%s">{{o:%s}}<span><b>%s</b><small>%s</small></span><svg class="ic ir" aria-hidden="true"><use href="#b-caret-right"/></svg></a>'%(k,ICM[k],NOM[k],SUB.get(k) or C[k]['s'].rstrip('.')) for k in ORD)
 # ---- programas y estilo
 def js(f): return L(f)
 teles=open(RA+'3_instalador/web/6_teles.js',encoding='utf-8').read().replace('url(m/','url({{BASEI}}').replace("function horaEs()","function horaEs()"); teles=teles.replace("url({{BASEI}}h_' + n","url(' + BASE + 'i/h_' + n").replace("url({{BASEI}}","url(' + BASE + 'i/")
 base=js('tele.js').replace('{{TEMAS}}',json.dumps(temas,ensure_ascii=False)).replace('{{CIELO}}',json.dumps(cielo)); puente="var D = document, I = ic;\n"
 orbe=open(RA+'2_control/web6/orbe_web.js',encoding='utf-8').read()
+# la esfera es la misma de la app. Acá solo mide su lugar cuando cambia, y no en cada cuadro, para que el celular trabaje menos
+a="w = Math.round(cv.clientWidth * D), h = Math.round(cv.clientHeight * D);"; assert orbe.count(a)==1; orbe=orbe.replace(a,"w, h; if (!MD || t - MD.t > 1500) MD = { t: t, w: cv.clientWidth, h: cv.clientHeight }; w = Math.round(MD.w * D); h = Math.round(MD.h * D);"); a="var tirada = false;"; assert orbe.count(a)==1; orbe=orbe.replace(a,"var tirada = false, MD = null; if (window.ResizeObserver) new ResizeObserver(function () { MD = null; }).observe(cv);")
 av=js('avisos.js').replace('{{MB}}',str(V['mb'])); pag=js('pagina.js')
 for f in ('css','js','f','i','v','descargas','remote','manual','privacidad','descargar','funciones','orion','temas','teles','confianza','ayuda'): os.makedirs(O+f,exist_ok=True)
 # el orden importa: la pagina usa Sonidos y los avisos la buscan recien al tocar
-todo=js('palabra.js')+'\n'+base+'\n'+puente+teles+'\n'+orbe+'\n'+js('escenas.js')+'\n'+pag+'\n'+js('menu.js')+'\n'+av
+todo=js('palabra.js')+'\n'+base+'\n'+puente+teles+'\n'+orbe+'\n'+js('escenas.js')+'\n'+pag+'\n'+js('hondo.js')+'\n'+js('menu.js')+'\n'+av
 def mini(s): # saca comentarios de bloque que arrancan linea y espacios de mas; el codigo original esta en main/web
     return '\n'.join(x.strip() for x in re.sub(r'(?m)^\s*/\*.*?\*/\s*$','',s,flags=re.S).split('\n') if x.strip() and not x.strip().startswith('//'))
 open(O+'js/orion.js','w',encoding='utf-8').write(mini(todo))
 tc=open(RA+'3_instalador/web/teles.css',encoding='utf-8').read().replace('url(m/','url(../i/')
-sc=lambda t:re.sub(r'(?m)^/\*.*?\*/\s*\n','',t); open(O+'css/orion.css','w',encoding='utf-8').write(sc(L('base.css'))+sc(L('heredado.css'))+sc(L('escenas.css'))+sc(L('piezas.css'))+tc+sc(L('paginas.css')))
+sc=lambda t:re.sub(r'(?m)^/\*.*?\*/\s*\n','',t); open(O+'css/orion.css','w',encoding='utf-8').write(sc(L('base.css'))+sc(L('heredado.css'))+sc(L('escenas.css'))+sc(L('piezas.css'))+tc+sc(L('paginas.css'))+sc(L('hondo.css')))
 # ---- iconos usados
 W={'b':'bold','f':'fill','r':'regular','d':'duotone'}
 def sprite(h,js_):
@@ -125,12 +130,14 @@ def sprite(h,js_):
     if mal: print('faltan iconos',mal)
     return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+o+'</svg>'
 KB=round(os.path.getsize(O+'descargas/OrionRemote.apk')/1e6,1) if os.path.exists(O+'descargas/OrionRemote.apk') else 5.6
+def objeto(m): # un icono en 3D: lo saca iconos3d.py con el mismo dibujo
+    n=m.group(1); assert os.path.exists(O+'i/o/%s.webp'%n) or not ESTRICTO,'falta el objeto '+n; return '<img class="o3" src="{{B}}i/o/%s.webp" alt="" width="240" height="240" loading="lazy" decoding="async">'%n
 def pagina(cuerpo,ruta,titulo,desc,js_=True,extra=''):
     B='../' if ruta and ruta!='404' else './'
     if ruta=='404': B='/OrionOS/'
     cb=L('cab.html').replace('<a href="{{B}}%s/">'%ruta,'<a class="aca" aria-current="page" href="{{B}}%s/">'%ruta,1) if ruta else L('cab.html'); h=cb+re.sub(r'\{\{PES:([^}]+)\}\}',pes,re.sub(r'\{\{SKY:([a-z]+)\}\}',sky,cuerpo)).replace('{{APPS}}',L('apps.html'))+L('pie.html')
-    for a,b in dict(MAPA=MAPA,MAGOS=MAGOS,CELPOS=CELPOS,FAQ=FAQ,FAQ4=FAQ4,FALLA=FALLA,MANI=MANI).items(): h=h.replace('{{%s}}'%a,b)
-    h=sprite(h,todo)+h
+    for a,b in dict(MAPA=MAPA,MAGOS=MAGOS,CELPOS=CELPOS,CELW=CELW,CELH=CELH,CELM=CELM,FAQ=FAQ,FAQ4=FAQ4,FALLA=FALLA,MANI=MANI).items(): h=h.replace('{{%s}}'%a,b)
+    h=re.sub(r'\{\{o:([a-z0-9-]+)\}\}',objeto,h); h=sprite(h,todo)+h
     for a,b in dict(PARTES=PARTES,TEMASB=TEMASB,PASOS=PASOS,HUELLAS=HUELLAS,VERS=VERS,HUELLA=HUELLA,PERT=PERT,PERI=PERI,PERR=PERR,QRREM=qr(WEB+'remote/'),QRWEB=qr(WEB),SALUDO='Buenas. ¿Qué vemos hoy?').items(): h=h.replace('{{%s}}'%a,b)
     h=re.sub(r'\{\{i:([a-z0-9-]+)\}\}',r'<svg class="ic" aria-hidden="true"><use href="#\1"/></svg>',h)
     for a,b in dict(B=B,GH=GH,APK=APK,REM=B+'descargas/OrionRemote.apk',MB=str(V['mb']),MBR=str(KB).replace('.',','),VI=V['vi'],VR=V['vr'],BASEI='').items(): h=h.replace('{{%s}}'%a,b)

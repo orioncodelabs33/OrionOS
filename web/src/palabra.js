@@ -1,6 +1,6 @@
 /* OrionOS escrito con estrellas: arriba en el inicio y en el pie de todas las páginas. Cada palabra vive en su lienzo, se arma una vez y se mueve solo mientras se ve. */
 var Palabras = (function () {
-  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, tin = ['#eaf1ff', '#78a6ff', '#ffb36b'], hal = [], todas = [], MX = 16, MY = 34;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, tin = ['#eaf1ff', '#78a6ff', '#ffb36b'], hal = [], todas = [], tapada = false, MX = 16, MY = 34;
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; } function sua(k) { return k * k * (3 - 2 * k); }
   function halos() { hal = tin.map(function (t) { var k = document.createElement('canvas'), n = 48; k.width = k.height = n; var x = k.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); g.addColorStop(0, '#fff'); g.addColorStop(.1, t); g.addColorStop(.34, t + '44'); g.addColorStop(1, t + '00'); x.fillStyle = g; x.fillRect(0, 0, n, n); return k; }); }
   /** los puntos de la palabra, repartidos parejo adentro de las letras y ordenados de izquierda a derecha */
@@ -31,7 +31,7 @@ var Palabras = (function () {
         c.globalAlpha = al; if (p.g) { var z = s * 7.6; c.drawImage(hal[col], x - z / 2, y - z / 2, z, z); } else c.fillRect(x - s / 2, y - s / 2, s, s);
       } c.globalAlpha = 1;
     }
-    function cuadro(t) { raf = 0; if (!ve || document.hidden) return; if (!mueve && t - ult < 38) { raf = requestAnimationFrame(cuadro); return; } ult = t; pinta(quieto ? 4000 : t); if (!quieto) raf = requestAnimationFrame(cuadro); }
+    function cuadro(t) { raf = 0; if (!ve || tapada || document.hidden) return; if (!mueve && t - ult < 38) { raf = requestAnimationFrame(cuadro); return; } ult = t; pinta(quieto ? 4000 : t); if (!quieto) raf = requestAnimationFrame(cuadro); }
     function anda() { if (!raf && ve) raf = requestAnimationFrame(cuadro); }
     function toca(e, golpe) { var r = caja.getBoundingClientRect(); mx = e.clientX - r.left + MX; my = e.clientY - r.top + MY; mf = Date.now(); if (golpe && !quieto) l.forEach(function (p) { var dx = p.x - mx, dy = p.y - my, q = Math.sqrt(dx * dx + dy * dy) || 1, u = Math.max(0, 1 - q / (w * .55)) * (13 + Math.random() * 15); p.vx += dx / q * u; p.vy += dy / q * u; }); mueve = true; anda(); }
     caja.addEventListener('pointermove', toca, { passive: true }); caja.addEventListener('click', function (e) { toca(e, true); });
@@ -40,5 +40,5 @@ var Palabras = (function () {
   }
   halos(); var li = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('520 100px Orion', 'Orion'), document.fonts.load('800 100px Orion', 'OS')]) : Promise.resolve(), ya = false;
   function va() { if (ya) return; ya = true; [['pal1', 0], ['pal2', .35]].forEach(function (x) { var e = document.getElementById(x[0]); if (e) todas.push(Una(e, x[1])); }); } li.then(va, va); setTimeout(va, 2500);
-  return { tinte: function (a, b) { tin = [tin[0], a, b || tin[2]]; halos(); } };
+  return { tapa: function (si) { tapada = si; if (!si) todas.forEach(function (u) { if (u) u.pinta(); }); }, tinte: function (a, b) { tin = [tin[0], a, b || tin[2]]; halos(); } };
 })();

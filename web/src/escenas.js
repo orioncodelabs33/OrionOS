@@ -30,8 +30,9 @@ var Habla = (function () {
 })();
 
 /** las escenas, adentro de una tele viva (el: su .tvm, R: lo que devuelve TeleViva) */
+var LUZ = { orion: '92,132,255', ver: '116,96,214', planeta: '152,104,236', red: '44,122,255', inicio: '150,64,140', neon: '196,44,232', hdmi: '116,142,255', prende: '122,136,232', nada: '0,0,0' };
 function Escenas(el, R) {
-  var c = D.createElement('div'), vez = 0, tm = [], act = null, PE = [['h_ciudad', 'Ciudad violeta'], ['h_planeta', 'El último anillo'], ['h_mar', 'Marea alta'], ['h_ocaso', 'Dunas'], ['h_selva', 'Selva de noche'], ['h_sol', 'La estrella madre']];
+  var fo = el.parentNode, luz = function (k) { fo.style.setProperty('--luz', LUZ[k]); }, c = D.createElement('div'), vez = 0, tm = [], act = null, PE = [['h_ciudad', 'Ciudad violeta'], ['h_planeta', 'El último anillo'], ['h_mar', 'Marea alta'], ['h_ocaso', 'Dunas'], ['h_selva', 'Selva de noche'], ['h_sol', 'La estrella madre']];
   var CX = 540, CY = 270, NO = [['f-television-simple', 'Tele', 540, 84, '.20'], ['f-device-mobile', 'Celular', 800, 182, '.21'], ['f-laptop', 'Notebook', 832, 366, '.24'], ['b-question-mark', 'Nuevo', 540, 426, '.52'], ['f-game-controller', 'Consola', 248, 366, '.35'], ['f-speaker-hifi', 'Parlante', 280, 182, '.41']];
   c.className = 'u1120 tve'; el.querySelector('.sc').insertBefore(c, el.querySelector('.vi')); R.mide();
   function im(n) { return '<img src="' + BASE + 'i/' + n + '.webp" alt="">'; }
@@ -43,14 +44,14 @@ function Escenas(el, R) {
     hdmi: function () { return '<div class="es hdm"><div class="pz">' + im('h_duelo') + '<span class="vid1"><i style="width:82%"></i></span><span class="vid1 de"><i style="width:47%"></i></span></div><div class="en">' + ic('f-game-controller') + '<b>HDMI 2</b><small>Consola</small></div></div>'; }
   }, DU = { ver: 5600, red: 5000, estilo: 4600, hdmi: 4200 }, SEC = { red: 1, estilo: 0 };
   return {
-    dura: DU,
+    dura: DU, luz: luz,
     /** las imágenes, traídas antes para que la escena salga entera */
     prepara: function () { PE.map(function (p) { return p[0]; }).concat('h_duelo').forEach(function (n) { new Image().src = BASE + 'i/' + n + '.webp'; }); },
     pon: function (k) {
       this.quita(true); act = k; c.innerHTML = H[k](); var e = c.firstChild; if (k in SEC) R.sec(SEC[k]);
-      if (k === 'ver') { luego(2150, function () { e.classList.add('eli'); }); luego(3250, function () { e.classList.add('va'); }); }
+      luz(k === 'estilo' ? 'inicio' : k); if (k === 'ver') { luego(2150, function () { e.classList.add('eli'); }); luego(3250, function () { e.classList.add('va'); luz('planeta'); }); }
       if (k === 'red') luego(2700, function () { e.classList.add('ma'); });
-      if (k === 'estilo') luego(1250, function () { R.tema('neon'); });
+      if (k === 'estilo') luego(1250, function () { R.tema('neon'); luz('neon'); });
       return DU[k];
     },
     quita: function (ya) {
@@ -63,7 +64,7 @@ function Escenas(el, R) {
 /** la portada: Orión adentro de la tele. Hace los cuatro pedidos solo, en silencio, y con su voz si se lo piden */
 function OrionEnTele(el, R) {
   var c = D.createElement('div'), es = Escenas(el, R), vez = 0, tm = [], o = null, ve = false, voz = false, suelto = false, ORD = ['ver', 'red', 'estilo', 'hdmi'], n = 0, RG = ['Escucho', 'Entiendo', 'Miro la pantalla', 'Lo hago'];
-  c.className = 'u1120 tvo c'; c.innerHTML = '<div class="ose"><i class="ci"></i><svg class="an" viewBox="0 0 640 640"><circle cx="320" cy="320" r="238"/><circle class="ti" cx="320" cy="320" r="262"/><g class="g1"><path d="M320 34A286 286 0 0 1 567.700 177"/><path d="M320 606A286 286 0 0 1 72.300 463"/></g><g class="g2"><path d="M12 320A308 308 0 0 1 102.200 102.200"/><circle class="pu" cx="102.200" cy="102.200" r="5"/></g></svg><b class="no1">Orión</b><span class="ln"><i></i>En línea</span><small class="co">Consulta</small><p class="cq"></p><ol class="rg">' + RG.map(function (x) { return '<li><i></i>' + x + '</li>'; }).join('') + '</ol></div><div class="bo"><canvas></canvas></div><div class="di"><p></p></div>';
+  c.className = 'u1120 tvo c'; c.innerHTML = '<div class="ose"><i class="ci"></i><svg class="an" viewBox="0 0 640 640"><circle cx="320" cy="320" r="238"/><circle class="ti" cx="320" cy="320" r="262"/></svg><span class="an g1"><svg viewBox="0 0 640 640"><path d="M320 34A286 286 0 0 1 567.700 177"/><path d="M320 606A286 286 0 0 1 72.300 463"/></svg></span><span class="an g2"><svg viewBox="0 0 640 640"><path d="M12 320A308 308 0 0 1 102.200 102.200"/><circle class="pu" cx="102.200" cy="102.200" r="5"/></svg></span><b class="no1">Orión</b><span class="ln"><i></i>En línea</span><small class="co">Consulta</small><p class="cq"></p><ol class="rg">' + RG.map(function (x) { return '<li><i></i>' + x + '</li>'; }).join('') + '</ol></div><div class="bo"><canvas></canvas></div><div class="di"><p></p></div>';
   el.querySelector('.sc').insertBefore(c, el.querySelector('.vi')); R.mide(); R.sec(5);
   var bo = c.querySelector('.bo'), di = c.querySelector('.di'), tx = di.firstChild, cq = c.querySelector('.cq'), li = c.querySelectorAll('.rg li');
   function luego(ms, f) { var v = vez; tm.push(setTimeout(function () { if (v === vez) f(); }, ms)); } function limpio() { vez++; tm.forEach(clearTimeout); tm = []; }
@@ -72,12 +73,13 @@ function OrionEnTele(el, R) {
   function est(x) { if (o) { o.estado(x); if (x !== 'hablando') o.nivel(-1); } }
   function registro(k) { for (var i = 0; i < li.length; i++) li[i].className = i < k ? 'si' : i === k ? 'si ya' : ''; }
   function dice(t, cl) { if (tx.textContent === t && di.className === 'di ' + (cl || '')) return; tx.textContent = t; di.className = 'di ' + (cl || ''); tx.classList.remove('sa'); void tx.offsetWidth; tx.classList.add('sa'); }
-  function lugar(r) { c.classList.toggle('r', r); c.classList.toggle('c', !r); if (!r) R.sec(5); }
+  function lugar(r) { c.classList.toggle('r', r); c.classList.toggle('c', !r); if (!r) { R.sec(5); es.luz('orion'); } }
+  function suena(q) { if (o) o.nivel(q); el.parentNode.style.setProperty('--voz', q > 0 ? q.toFixed(2) : 0); }
   /** dice una frase, con voz o solo escrita, y sigue cuando termina */
   function frase(x, cl, f) {
     est('hablando'); var v = vez, i0 = tm.length; x.t.forEach(function (p) { if (!p[0]) dice(p[1], cl); else luego(p[0] * 1000, function () { dice(p[1], cl); }); });
     var u = x.t[x.t.length - 1], ms = (u[0] + .9 + u[1].length * .055) * 1000; if (!voz) { luego(ms, f); return; }
-    Habla.di(x.v, function (q) { if (o) o.nivel(q); }, function () { if (v === vez) corta(); }).then(function (si) { if (v === vez && si) f(); }, function () { if (v === vez) luego(ms, f); });
+    Habla.di(x.v, suena, function () { if (v === vez) corta(); }).then(function (si) { if (v === vez && si) f(); }, function () { if (v === vez) luego(ms, f); });
   }
   /** un pedido entero: lo escucha, lo piensa, lo hace y contesta */
   function pedido(k, f) {
@@ -91,17 +93,17 @@ function OrionEnTele(el, R) {
   function reposo(t) { lugar(false); registro(-1); cq.textContent = '—'; est('reposo'); dice(t || 'Lo escucho.'); }
   function vuelta() { if (!ve || CALMA && !voz) return; pedido(ORD[n % ORD.length], function () { n++; if (voz && n >= ORD.length) { lugar(false); registro(-1); luego(500, function () { frase(CIERRE, '', function () { corta(); }); }); return; } if (n % ORD.length) luego(420, vuelta); else { luego(420, function () { reposo(); luego(3200, vuelta); }); } }); }
   function anda() { limpio(); es.quita(true); if (suelto) return; esfera(); if (o) o.seguir(); reposo(); if (!CALMA) { luego(900, es.prepara); luego(2600, vuelta); } }
-  function corta() { var eso = voz; voz = false; limpio(); if (eso) { Habla.para(); if (YO.alCortar) YO.alCortar(); } es.quita(); if (ve && !suelto) { reposo('Dígame qué quiere.'); if (!CALMA) { n = 0; luego(5200, vuelta); } } else reposo(); }
+  function corta() { var eso = voz; voz = false; limpio(); suena(-1); if (eso) { Habla.para(); if (YO.alCortar) YO.alCortar(); } es.quita(); if (ve && !suelto) { reposo('Dígame qué quiere.'); if (!CALMA) { n = 0; luego(5200, vuelta); } } else reposo(); }
   var YO = {
     alCortar: null, conVoz: function () { return voz; },
     /** la presentación con voz, de punta a punta */
     presenta: function () { if (!Habla.prende()) return false; limpio(); es.quita(true); voz = true; suelto = false; n = 0; ve = true; c.classList.remove('nada'); esfera(); if (o) o.seguir(); es.prepara(); lugar(false); registro(-1); cq.textContent = '—'; ORD.forEach(function (k) { Habla.trae(PEDIDOS[k].v).catch(function () {}); }); frase(SALUDO1, '', function () { luego(260, vuelta); }); return true; },
     corta: corta,
     /** se corre para dejar ver otra cosa en la tele, y vuelve */
-    sale: function () { if (voz) corta(); suelto = true; limpio(); es.quita(true); c.classList.add('nada'); R.sec(0); if (o) o.parar(); }, vuelve: function () { suelto = false; c.classList.remove('nada'); n = 0; if (ve) anda(); else reposo(); }
+    sale: function () { if (voz) corta(); suelto = true; limpio(); es.quita(true); c.classList.add('nada'); R.sec(0); es.luz('nada'); if (o) o.parar(); }, luz: es.luz, vuelve: function () { suelto = false; c.classList.remove('nada'); n = 0; if (ve) anda(); else reposo(); }
   };
   reposo('Buenas. Soy Orión.');
-  visto(el, function (si) { if (si === ve) return; ve = si; if (si) { if (!voz) anda(); } else { if (voz) corta(); limpio(); es.quita(true); if (o) o.parar(); } }, { rootMargin: '40px' });
+  visto(el, function (si) { if (si === ve) return; ve = si; c.classList.toggle('duerme', !si); if (si) { if (!voz) anda(); } else { if (voz) corta(); limpio(); es.quita(true); if (o) o.parar(); } }, { rootMargin: '40px' });
   D.addEventListener('visibilitychange', function () { if (D.hidden) { if (voz) corta(); limpio(); es.quita(true); if (o) o.parar(); } else if (ve && !suelto) anda(); });
   return YO;
 }

@@ -4,7 +4,9 @@ function guarda(k, v) { try { localStorage.setItem('orion_' + k, v); } catch (e)
 var CALMA = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ANDROID = /Android/i.test(navigator.userAgent), GRANDE = innerWidth >= 900 && !ANDROID;
 /** un solo sonido a la vez en toda la página */
 var Sonidos = { ult: null, solo: function (m) { if (Sonidos.ult && Sonidos.ult !== m) { try { Sonidos.ult.pause(); } catch (e) {} } Sonidos.ult = m; } };
-function visto(e, f, o) { if (!e) return; if (!window.IntersectionObserver) { f(true); return; } new IntersectionObserver(function (l) { f(l[l.length - 1].isIntersecting); }, o || {}).observe(e); }
+/** avisa cuando e aparece o se va de la pantalla. Con el menú abierto todo lo de atrás descansa: nadie lo ve */
+function visto(e, f, o) { if (!e) return; var s = { f: f, si: false }; visto.l.push(s); if (!window.IntersectionObserver) { s.si = true; f(true); return; } new IntersectionObserver(function (l) { s.si = l[l.length - 1].isIntersecting; if (!visto.tapado) f(s.si); }, o || {}).observe(e); }
+visto.l = []; visto.tapado = false; visto.tapa = function (si) { if (si === visto.tapado) return; visto.tapado = si; visto.l.forEach(function (s) { if (s.si) s.f(!si); }); };
 /** en el celular, el video queda arriba de la lista: al tocar una parte se vuelve a el */
 var LIBRE = 0; function alVideo(v) { if (innerWidth > 859) return; LIBRE = Date.now() + 1600; var r = v.getBoundingClientRect(); scrollTo({ top: pageYOffset + r.top - 84, behavior: CALMA ? 'auto' : 'smooth' }); }
 function tos(t, ms) { var e = $('tos'); e.textContent = t; e.classList.add('si'); clearTimeout(tos.t); tos.t = setTimeout(function () { e.classList.remove('si'); }, ms || 4200); }
@@ -25,7 +27,7 @@ function viste(id, sin) {
   function fin() { en = false; TV1.apaga(false); TV1.video(null); b.innerHTML = ic('f-power') + 'Encendido'; ori.vuelve(); }
   function pinta(si) { oy.innerHTML = si ? ic('f-stop') + 'Cortar la voz' : ic('f-speaker-high') + 'Escuchar a Orión'; } ori.alCortar = function () { pinta(false); };
   oy.onclick = function () { if (ori.conVoz()) { ori.corta(); return; } if (en) fin(); if (ori.presenta()) { pinta(true); centra(); } };
-  b.onclick = function () { if (en) { fin(); return; } ori.sale(); en = true; TV1.apaga(true); b.innerHTML = ic('b-skip-forward') + 'Saltar'; setTimeout(function () { if (!en) return; TV1.apaga(false); var v = TV1.video('encendido.mp4', { son: true, fin: fin }); Sonidos.solo(v); }, 520); centra(); };
+  b.onclick = function () { if (en) { fin(); return; } ori.sale(); en = true; TV1.apaga(true); b.innerHTML = ic('b-skip-forward') + 'Saltar'; setTimeout(function () { if (!en) return; TV1.apaga(false); ori.luz('prende'); var v = TV1.video('encendido.mp4', { son: true, fin: fin }); Sonidos.solo(v); }, 520); centra(); };
 })();
 
 /* ---- qué hace: el video y sus partes ---- */
