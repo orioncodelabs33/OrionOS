@@ -1,8 +1,10 @@
-<p align="center"><img src="web/tapa.jpg" alt="OrionOS: un inicio nuevo para la tele que ya tiene" width="100%"></p>
+<p align="center"><img src="web/tapa.jpg" alt="OrionOS: el futuro de la televisión se llama Orión" width="100%"></p>
 
 # OrionOS
 
-Un inicio nuevo para Android TV, Google TV, Fire TV y TV Box. Sin publicidad, con el celular como control y con Orión, un asistente al que se le habla como a una persona.
+**El futuro de la televisión se llama Orión:** una inteligencia artificial que habla, ve la pantalla y maneja la tele completa. Aplicaciones, volumen, imagen, entradas, Wi‑Fi, dibujos, rutinas y preguntas, todo pedido como a una persona. Para Android TV, Google TV, Fire TV y TV Box.
+
+**Cómo trabaja.** Escucha por el celular, entiende varios pedidos en una frase, lee la pantalla si hace falta, combina 87 acciones y comprueba el resultado: si algo no salió, prueba otro camino. Después contesta con su propia voz.
 
 **Web oficial: [orioncodelabs33.github.io/OrionOS](https://orioncodelabs33.github.io/OrionOS/)**
 
@@ -14,10 +16,10 @@ Un inicio nuevo para Android TV, Google TV, Fire TV y TV Box. Sin publicidad, co
 
 ## Qué es
 
-- **OrionOS** (`1_launcher`): la pantalla de inicio de la tele. Reloj, clima, notas, red, aplicaciones, temas, modos, PIN, YouTube por voz, el viaje espacial de protector y el servidor que habla con el celular.
+- **Orión IA** (`compartido`, dentro de OrionOS y del control): entiende lo que se le pide, mira la pantalla cuando el pedido lo necesita y lo convierte en acciones de una lista cerrada. Nunca ejecuta comandos ni programas.
+- **OrionOS** (`1_launcher`): el sistema que le da la tele a Orión. Reloj, clima, notas, red, aplicaciones, temas, modos, PIN, YouTube por voz, el viaje espacial de protector y el servidor que habla con el celular.
 - **OriónOS Remote** (`2_control`): flechas, cursor, teclado, volumen, aplicaciones, personalización y Orión.
 - **OrionOS Instalador** (`3_instalador`): encuentra la tele, la vincula, copia OrionOS, prueba 60 segundos y sabe volver todo atrás.
-- **Orión IA** (`compartido`, dentro de las dos primeras): entiende lo que se le pide y lo convierte en acciones de una lista cerrada. Nunca ejecuta comandos ni programas.
 - **ARCANUM** (`4_juego_ARCANUM`): el juego de peleas de magia. El celular es el mando.
 
 Todo está escrito en Java y JavaScript, sin bibliotecas grandes ni servicios propios: no hay ningún servidor nuestro en el medio.

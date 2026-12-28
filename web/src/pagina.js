@@ -18,11 +18,14 @@ function viste(id, sin) {
   r.setProperty('--ac', a); r.setProperty('--acr', rgb(a)); r.setProperty('--ac2', b); r.setProperty('--ac2r', rgb(b)); Palabras.tinte(a, t.id === 'atardecer' ? '#FF7A8A' : '#FFB36B'); if (TV1) TV1.tema(id); if (TV2) TV2.tema(id); if (TV3) TV3.tema(id); if (!sin) guarda('tema', id); return t;
 }
 
-/* ---- portada ---- */
+/* ---- portada: Orión trabaja en la tele, y se lo puede escuchar ---- */
 (function () {
-  var e = $('tv1'); if (!e) return; TV1 = TeleViva(e, {}); var b = $('prende'), en = false; if (!b) return;
-  function fin() { en = false; TV1.video(null); b.innerHTML = ic('f-power') + 'Ver cómo se prende'; }
-  b.onclick = function () { if (en) { fin(); return; } en = true; TV1.apaga(true); b.innerHTML = ic('b-skip-forward') + 'Saltar'; setTimeout(function () { if (!en) { TV1.apaga(false); return; } TV1.apaga(false); var v = TV1.video('encendido.mp4', { son: true, fin: fin }); Sonidos.solo(v); }, 520); if (innerWidth < 1024) { var r = e.getBoundingClientRect(); if (r.bottom > innerHeight - 100 || r.top < 10) scrollTo({ top: pageYOffset + r.top - Math.max(30, (innerHeight - 86 - r.height) / 2 - 10), behavior: CALMA ? 'auto' : 'smooth' }); } };
+  var e = $('tv1'); if (!e) return; TV1 = TeleViva(e, {}); var b = $('prende'), oy = $('oye'), en = false, ori = OrionEnTele(e, TV1);
+  function centra() { if (innerWidth > 1023) return; var r = e.getBoundingClientRect(); if (r.bottom > innerHeight - 100 || r.top < 10) scrollTo({ top: pageYOffset + r.top - Math.max(30, (innerHeight - 86 - r.height) / 2 - 10), behavior: CALMA ? 'auto' : 'smooth' }); }
+  function fin() { en = false; TV1.apaga(false); TV1.video(null); b.innerHTML = ic('f-power') + 'Encendido'; ori.vuelve(); }
+  function pinta(si) { oy.innerHTML = si ? ic('f-stop') + 'Cortar la voz' : ic('f-speaker-high') + 'Escuchar a Orión'; } ori.alCortar = function () { pinta(false); };
+  oy.onclick = function () { if (ori.conVoz()) { ori.corta(); return; } if (en) fin(); if (ori.presenta()) { pinta(true); centra(); } };
+  b.onclick = function () { if (en) { fin(); return; } ori.sale(); en = true; TV1.apaga(true); b.innerHTML = ic('b-skip-forward') + 'Saltar'; setTimeout(function () { if (!en) return; TV1.apaga(false); var v = TV1.video('encendido.mp4', { son: true, fin: fin }); Sonidos.solo(v); }, 520); centra(); };
 })();
 
 /* ---- qué hace: el video y sus partes ---- */
@@ -36,26 +39,36 @@ function viste(id, sin) {
   visto(v, function (si) { if (!si && !v.paused && Date.now() > LIBRE) v.pause(); });
 })();
 
-/* ---- Orión: sus respuestas grabadas, y la tele que hace caso ---- */
+/* ---- Orión: se le pide algo, contesta con su voz y la tele lo hace ---- */
 (function () {
-  var cv = $('esfera'); if (!cv) return; TV2 = TeleViva($('tv2'), {}); var o = null, A = null, an = null, bu = {}, src = null, no = 0, di = $('dice'), datos = null, raf = 0, viejo = null, SA = null;
-  var P = { quien: ['¿Quién sos?', 'quien_soy', 'Soy Orión, la inteligencia artificial de Orion Code Labs 33.'], noche: ['Poné el modo noche', 'v_noche', 'Modo noche activado.', function () { TV2.noche(true); TV2.aviso('f-moon-stars', 'Modo noche', 'Menos brillo y menos azul'); }], fondo: ['Cambiame el fondo', 'fondo_listo', 'El nuevo fondo ya está aplicado.', function () { var l = TEMAS.filter(function (t) { return t.id !== viejo && t.id !== 'orion' && t.id !== 'carbon'; }), t = l[Math.random() * l.length | 0]; viejo = t.id; TV2.tema(t.id); }], viaje: ['Poné el viaje espacial', 'viaje', 'Iniciando el viaje. Del universo al átomo.', function () { TV2.video('viaje.mp4', { loop: true }); }], musica: ['Poné algo de música', 'otro_tema_4', 'Este le va a gustar.', function () { TV2.aviso('f-music-notes', 'Noche de verano', 'Rock nacional', 5200); }], anuncio: ['Omití el anuncio', 'anuncio_3', 'Listo. Sin anuncios.', function () { TV2.imagen('h_anillos.webp'); TV2.aviso('b-check', 'Anuncio omitido', 'Sigue su video'); }, function () { TV2.imagen('h_sol.webp'); TV2.aviso('f-megaphone-simple', 'Anuncio', 'Puede omitirlo en un segundo', 6000); }], apaga: ['Apagá la tele', 'apagar_tv_2', 'Buenas noches, señor. Apagando.', null, null, function () { TV2.apaga(true); }] };
+  var cv = $('esfera'); if (!cv) return; TV2 = TeleViva($('tv2'), {}); var es = Escenas($('tv2'), TV2), o = null, vez = 0, di = $('dice'), SA = null, bs = qs('#pide button');
+  /* q: lo que se le pide. v y t: con qué frase contesta. pre: cómo está la tele antes. al: lo que pasa cuando contesta. fin: cuando termina */
+  var P = {
+    quien: { q: '¿Quién sos?', v: SALUDO1.v, t: SALUDO1.t.slice(0, 4) }, ver: PEDIDOS.ver, red: PEDIDOS.red, estilo: PEDIDOS.estilo, hdmi: PEDIDOS.hdmi,
+    noche: { q: 'Poné el modo noche', v: 'v_noche', t: [[0, 'Modo noche activado.']], al: function () { TV2.noche(true); TV2.aviso('f-moon-stars', 'Modo noche', 'Menos brillo y menos azul'); } },
+    viaje: { q: 'Poné el viaje espacial', v: 'viaje', t: [[0, 'Iniciando el viaje. Del universo al átomo.']], al: function () { TV2.video('viaje.mp4', { loop: true }); } },
+    musica: { q: 'Poné algo de música', v: 'otro_tema_4', t: [[0, 'Este le va a gustar.']], al: function () { TV2.aviso('f-music-notes', 'Noche de verano', 'Rock nacional', 5200); } },
+    anuncio: { q: 'Omití el anuncio', v: 'anuncio_3', t: [[0, 'Listo. Sin anuncios.']], pre: function () { TV2.imagen('h_sol.webp'); TV2.aviso('f-megaphone-simple', 'Anuncio', 'Puede omitirlo en un segundo', 6000); }, al: function () { TV2.imagen('h_anillos.webp'); TV2.aviso('b-check', 'Anuncio omitido', 'Sigue su video'); } },
+    apaga: { q: 'Apagá la tele', v: 'apagar_tv_2', t: [[0, 'Buenas noches, señor. Apagando.']], fin: function () { TV2.apaga(true); } }
+  };
   function esfera() { if (o || !window.orbe) return; try { o = orbe(cv, { dpr: Math.min(devicePixelRatio || 1, 2), calidad: innerWidth < 700 ? .8 : 1, forma: 'orion' }); } catch (e) { o = null; } if (!o) { cv.style.display = 'none'; var i = new Image(); i.src = BASE + 'i/ojo.webp'; i.alt = ''; i.style.width = '100%'; cv.parentNode.appendChild(i); } }
-  function est(x) { if (o) o.estado({ escucha: 'escuchando', piensa: 'pensando', habla: 'hablando' }[x] || 'reposo'); }
-  function nivel() { if (!src || !an) { if (o) o.nivel(-1); return; } raf = requestAnimationFrame(nivel); an.getByteTimeDomainData(datos); var s = 0; for (var i = 0; i < datos.length; i += 2) { var d = (datos[i] - 128) / 128; s += d * d; } if (o) o.nivel(Math.min(1, Math.sqrt(s / (datos.length / 2)) * 4.6)); }
-  function calla() { no++; if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; } cancelAnimationFrame(raf); if (o) o.nivel(-1); }
-  function trae(n) { if (bu[n]) return Promise.resolve(bu[n]); return fetch(BASE + 'v/o_' + n + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (s, m) { A.decodeAudioData(b, s, m); }); }).then(function (b) { bu[n] = b; return b; }); }
-  var YO = { pause: calla }; // siempre el mismo: si fuera uno nuevo cada vez, el pedido anterior cortaría a este
+  function est(x) { if (o) { o.estado(x); if (x !== 'hablando') o.nivel(-1); } }
+  function dice(quien, t) { di.innerHTML = '<small>' + quien + '</small>'; di.appendChild(D.createTextNode(t)); }
   function pide(k, b) {
-    var x = P[k]; if (!x) return; calla(); var mio = no; esfera(); if (!A) { var C = window.AudioContext || window.webkitAudioContext; if (C) { A = new C(); an = A.createAnalyser(); an.fftSize = 512; datos = new Uint8Array(512); an.connect(A.destination); } } if (A && A.state === 'suspended') A.resume(); Sonidos.solo(YO);
-    qs('#pide button').forEach(function (q) { q.classList.toggle('on', q === b); }); TV2.limpia(); if (SA) { TV2.imagen(null); TV2.tema(SA); } SA = (document.documentElement.getAttribute('data-tema') || 'orion'); if (x[4]) x[4]();
-    di.innerHTML = '<small>Usted</small>'; di.appendChild(document.createTextNode(x[0])); est('escucha'); var ap = A ? trae(x[1]) : Promise.reject();
-    setTimeout(function () { if (mio === no) est('piensa'); }, 620);
-    setTimeout(function () { if (mio !== no) return; ap.then(function (bf) { if (mio !== no) return; dice(x); src = A.createBufferSource(); src.buffer = bf; src.connect(an); src.onended = function () { if (mio !== no) return; src = null; est('reposo'); if (x[5]) x[5](); }; src.start(); nivel(); }, function () { if (mio !== no) return; dice(x); setTimeout(function () { if (mio === no) { est('reposo'); if (x[5]) x[5](); } }, 1900); }); }, 1250);
+    var x = P[k]; if (!x) return; Habla.prende(); Habla.para(); var mio = ++vez; esfera(); bs.forEach(function (q) { q.classList.toggle('on', q === b); });
+    function si(ms, f) { setTimeout(function () { if (mio === vez) f(); }, ms); }
+    if (innerWidth < 1024) { var z = di.parentNode.getBoundingClientRect().top; if (z < 56) scrollTo({ top: pageYOffset + z - 66, behavior: CALMA ? 'auto' : 'smooth' }); } // que se vea lo que contesta y la tele, con los pedidos abajo
+    TV2.limpia(); es.quita(true); if (SA) { TV2.imagen(null); TV2.tema(SA); } SA = D.documentElement.getAttribute('data-tema') || 'orion'; TV2.sec(0); if (x.pre) x.pre();
+    dice('Usted', x.q); est('escuchando'); Habla.trae(x.v).catch(function () {}); si(620, function () { est('pensando'); });
+    si(1250, function () { if (k in PEDIDOS) es.pon(k); si(x.de || 0, habla); });
+    function habla() {
+      est('hablando'); x.t.forEach(function (p) { if (p[0]) si(p[0] * 1000, function () { dice('Orión', p[1]); }); else dice('Orión', p[1]); }); if (x.al) x.al();
+      function fin() { if (mio !== vez) return; est('reposo'); if (x.fin) x.fin(); }
+      Habla.di(x.v, function (n) { if (o) o.nivel(n); }, function () { if (mio === vez) est('reposo'); }).then(function (bien) { if (bien) fin(); else if (mio === vez) si(1900, fin); }, function () { si(1900, fin); });
+    }
   }
-  function dice(x) { est('habla'); di.innerHTML = '<small>Orión</small>'; di.appendChild(document.createTextNode(x[2])); if (x[3]) x[3](); }
-  qs('#pide button').forEach(function (b) { b.onclick = function () { pide(b.getAttribute('data-p'), b); }; }); cv.onclick = function () { pide('quien', qs('#pide button')[0]); };
-  visto(cv, function (si) { if (si) { esfera(); if (o) o.seguir(); } else if (o) o.parar(); }, { rootMargin: '120px' });
+  bs.forEach(function (b) { b.onclick = function () { pide(b.getAttribute('data-p'), b); }; }); cv.onclick = function () { pide('quien', bs[0]); };
+  visto(cv, function (si) { if (si) { esfera(); if (o) o.seguir(); } else if (o) o.parar(); }, { rootMargin: '120px' }); addEventListener('load', es.prepara);
 })();
 
 /* ---- personalizar ---- */

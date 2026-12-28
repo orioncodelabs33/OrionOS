@@ -26,6 +26,7 @@ PERI=per([('Red y Wi-Fi','Para encontrar su tele en la casa y hablar con ella.')
 PERR=per([('Red y Wi-Fi','Para encontrar la tele y mandarle lo que usted toca.'),('Micrófono','Para hablarle a Orión. Se usa solo mientras usted lo mantiene prendido.'),('Mostrarse sobre otras aplicaciones','Solo si prende la esfera flotante, Orión a mano.'),('Notificaciones','Para la barra fija de Orión a mano, si la prende.'),('Vibrar','Para sentir cada tecla.')])
 ES='<svg class="es" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M17 1Q19 15 33 17 19 19 17 33 15 19 1 17 15 15 17 1Z"/></svg>'
 def usted(t): return t
+for h in D['hace']: h['s']=h['s'].replace('Un inicio sin publicidad y un DNS que filtra','Su pantalla sin publicidad, y un DNS que filtra')
 PARTES=''.join('<div class="parte" data-s="%s" style="--pc:%s"><button aria-expanded="false">%s<span><b>%s</b><small>%s</small></span><span class="ir">{{i:b-play}}</span></button><div class="barra"><i></i></div><div class="det"><div><ul>%s</ul></div></div></div>'%(h['de'],h['c'],ES,h['t'],h['s'],''.join('<li>%s</li>'%x for x in h['d'])) for h in D['hace'])
 def fondo(t):
     e=t['e']
@@ -36,20 +37,21 @@ PASOS=''.join('<li%s><button><b>%s</b><span></span><p>%s</p></button></li>'%(' c
 HUELLAS=''.join('<li><b>%s %s</b> <span>%s</span><code>%s</code><button data-copia="%s">Copiar</button></li>'%(a['n'],a['v'],a['p'],a['h'],a['h']) for a in V['apks'])
 def acor(l): return ''.join('<details><summary>%s{{i:b-plus}}</summary><div>%s</div></details>'%(q,''.join('<p>%s</p>'%x for x in r)) for q,r in l)
 PRE=[
+ ('¿Qué es Orión?',['Una inteligencia artificial hecha para la tele. Usted le habla desde el celular y él lo hace: abre aplicaciones, cambia el volumen, la imagen o la entrada, muestra quién usa el Wi‑Fi, mira la pantalla, busca, dibuja y se acuerda. Y le contesta con su propia voz.','Las órdenes de todos los días andan apenas se instala. Para conversar, mirar la pantalla y crear, usa una llave gratis que se saca una sola vez. <a class="enl" href="{{B}}orion/#llaves">Cómo se saca</a>']),
  ('¿Es gratis?',['Sí. No tiene versión paga, cuenta ni publicidad. Las llaves de Orión también son gratis: cada una tiene un tope por día, que se renueva solo.']),
  ('¿Pierdo mis aplicaciones?',['No. Siguen todas, con sus cuentas abiertas. Su inicio original tampoco se borra: queda atrás, esperando.']),
  ('¿Cómo lo saco?',['En el instalador toque «Mi tele ya lo tiene» y después «Volver al inicio original». En unos segundos la tele queda como estaba.','También puede hacerlo sin el celular, en la tele: Configuración, Aplicaciones, OrionOS, Desinstalar.']),
- ('¿Me escucha todo el tiempo?',['No. La tele no escucha nunca. El micrófono es el del celular, y se prende solo cuando usted lo toca.']),
+ ('¿Me escucha o me mira todo el tiempo?',['No. La tele no escucha nunca. El micrófono es el del celular, y se prende solo cuando usted lo toca. La pantalla la mira únicamente si su pedido lo necesita.']),
  ('¿Necesito una computadora?',['No. Alcanza con un celular con Android 8 o más nuevo, en el mismo Wi-Fi que la tele.']),
  ('¿Por qué pesa %s MB?'%V['mb'],['Porque lleva todo adentro y después no baja nada más: OrionOS con su viaje espacial, el juego ARCANUM y las animaciones de la guía.']),
  ('Tengo iPhone, ¿puedo?',['El instalador es solo para Android: pida un celular prestado diez minutos. Una vez que OrionOS está en la tele, el control también se abre en el navegador, escaneando el código de App móvil. En iPhone todavía no lo probamos.']),
  ('¿Quién lo hace?',['OrionCodeLabs33, la empresa de software que también hace ARCANUM. El código y la documentación están <a class="enl" href="%s">en GitHub</a>.'%GH])]
-FAQ=acor(PRE); FAQ4=acor([PRE[0],PRE[1],PRE[2],PRE[3]])
+FAQ=acor(PRE); FAQ4=acor(PRE[:5])
 FALLA=acor(json.load(open(S+'falla.json',encoding='utf-8')))
 VERS=''.join('<li><b>%s</b><span>%s</span><p>%s</p></li>'%tuple(x) for x in V['novedades'])
 import datetime
 # ---- la constelacion del menu: las siete estrellas de Orion, cada una con su seccion. El cinturon va un poco abierto, para que cada una se toque comoda
-EST=[('orion','orion/','Orión','Hable con su tele',15,10.5,'','#FFB36B',34),('temas','temas/','Temas','A su gusto',67,14.5,'','#BFD6FF',27),('funciones','funciones/','Funciones','Todo lo que hace',61,38,'','#C9DAFF',25),('teles','teles/','¿Anda en su tele?','Compruébelo',47.5,48.5,'','#C9DAFF',25),('confianza','confianza/','Confianza','Qué puede comprobar',34,59,'','#C9DAFF',25),('ayuda','ayuda/','Ayuda','Preguntas y manual',23,86,'ab','#BFD6FF',27),('descargar','descargar/','Descargas','Las dos apps',80,81,'ab','#9CC0FF',36)]
+EST=[('orion','orion/','Orión','Maneja su tele',15,10.5,'','#FFB36B',34),('temas','temas/','Temas','A su gusto',67,14.5,'','#BFD6FF',27),('funciones','funciones/','Funciones','Todo lo que hace',61,38,'','#C9DAFF',25),('teles','teles/','¿Anda en su tele?','Compruébelo',47.5,48.5,'','#C9DAFF',25),('confianza','confianza/','Confianza','Qué puede comprobar',34,59,'','#C9DAFF',25),('ayuda','ayuda/','Ayuda','Preguntas y manual',23,86,'ab','#BFD6FF',27),('descargar','descargar/','Descargas','Las dos apps',80,81,'ab','#9CC0FF',36)]
 PX={e[0]:(e[4]*7.4,e[5]*10) for e in EST}; PX['cabeza']=(43*7.4,-2.5*10)
 LIN=[('orion','cabeza'),('cabeza','temas'),('orion','confianza'),('temas','funciones'),('funciones','teles'),('teles','confianza'),('confianza','ayuda'),('funciones','descargar')]
 def corta(a,b): # la linea que baja a Descargas se interrumpe donde van los nombres, como en una carta del cielo
@@ -106,12 +108,12 @@ orbe=open(RA+'2_control/web6/orbe_web.js',encoding='utf-8').read()
 av=js('avisos.js').replace('{{MB}}',str(V['mb'])); pag=js('pagina.js')
 for f in ('css','js','f','i','v','descargas','remote','manual','privacidad','descargar','funciones','orion','temas','teles','confianza','ayuda'): os.makedirs(O+f,exist_ok=True)
 # el orden importa: la pagina usa Sonidos y los avisos la buscan recien al tocar
-todo=js('palabra.js')+'\n'+base+'\n'+puente+teles+'\n'+orbe+'\n'+pag+'\n'+js('menu.js')+'\n'+av
+todo=js('palabra.js')+'\n'+base+'\n'+puente+teles+'\n'+orbe+'\n'+js('escenas.js')+'\n'+pag+'\n'+js('menu.js')+'\n'+av
 def mini(s): # saca comentarios de bloque que arrancan linea y espacios de mas; el codigo original esta en main/web
     return '\n'.join(x.strip() for x in re.sub(r'(?m)^\s*/\*.*?\*/\s*$','',s,flags=re.S).split('\n') if x.strip() and not x.strip().startswith('//'))
 open(O+'js/orion.js','w',encoding='utf-8').write(mini(todo))
 tc=open(RA+'3_instalador/web/teles.css',encoding='utf-8').read().replace('url(m/','url(../i/')
-sc=lambda t:re.sub(r'(?m)^/\*.*?\*/\s*\n','',t); open(O+'css/orion.css','w',encoding='utf-8').write(sc(L('base.css'))+sc(L('heredado.css'))+sc(L('piezas.css'))+tc+sc(L('paginas.css')))
+sc=lambda t:re.sub(r'(?m)^/\*.*?\*/\s*\n','',t); open(O+'css/orion.css','w',encoding='utf-8').write(sc(L('base.css'))+sc(L('heredado.css'))+sc(L('escenas.css'))+sc(L('piezas.css'))+tc+sc(L('paginas.css')))
 # ---- iconos usados
 W={'b':'bold','f':'fill','r':'regular','d':'duotone'}
 def sprite(h,js_):
@@ -138,11 +140,11 @@ def pagina(cuerpo,ruta,titulo,desc,js_=True,extra=''):
     cab+='<meta name="theme-color" content="#04050d"><meta property="og:type" content="website"><meta property="og:site_name" content="OrionOS"><meta property="og:locale" content="es_AR"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%stapa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(titulo,desc,url,WEB)
     cab+='<link rel="icon" href="{0}favicon.ico" sizes="32x32"><link rel="icon" href="{0}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{0}apple-touch-icon.png"><link rel="manifest" href="{0}site.webmanifest"><link rel="preload" href="{0}f/orion-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{0}css/orion.css?{1}">'.format(B,ver)+extra+'<script>document.documentElement.className="js"</script></head><body data-p="%s">'%ruta
     d=O+(ruta+'/index.html' if ruta and ruta!='404' else '404.html' if ruta=='404' else 'index.html'); open(d,'w',encoding='utf-8').write(cab+h+'<script>var BASE="%s"</script><script src="%sjs/orion.js?%s"></script></body></html>'%(B,B,ver)); return os.path.getsize(d)
-ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"SoftwareApplication","name":"OrionOS","applicationCategory":"UtilitiesApplication","operatingSystem":"Android TV, Google TV, Fire TV","softwareVersion":V['vo'],"description":"Un inicio nuevo para Android TV, sin publicidad, con control desde el celular y asistente de voz.","url":WEB,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"OrionCodeLabs33","url":"https://github.com/orioncodelabs33"}},ensure_ascii=False)+'</script>'
-t=[pagina(L('inicio.html'),'','OrionOS | Un inicio nuevo para su Android TV','Un inicio nuevo para la tele que ya tiene: sin publicidad, con el celular como control y con Orión, su asistente de voz. Gratis y con el código a la vista.',extra=ld),
+ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"SoftwareApplication","name":"OrionOS","applicationCategory":"UtilitiesApplication","operatingSystem":"Android TV, Google TV, Fire TV","softwareVersion":V['vo'],"description":"Orión, una inteligencia artificial para la tele que habla, ve la pantalla y maneja aplicaciones, volumen, imagen, entradas y Wi-Fi. Para Android TV, Google TV y Fire TV.","url":WEB,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"OrionCodeLabs33","url":"https://github.com/orioncodelabs33"}},ensure_ascii=False)+'</script>'
+t=[pagina(L('inicio.html'),'','OrionOS | El futuro de la televisión se llama Orión','Orión es una inteligencia artificial para su tele: habla, ve la pantalla y maneja todo, las aplicaciones, el sonido, la imagen, el Wi-Fi y los dispositivos. Gratis y con el código a la vista.',extra=ld),
  pagina(L('descargar.html'),'descargar','Descargas | OrionOS Instalador y OriónOS Remote','Las dos aplicaciones de OrionOS, dónde tocar si el celular pregunta antes de instalar y las siete pantallas de la guía.'),
- pagina(L('funciones.html'),'funciones','Funciones de OrionOS | Todo lo que hace','Todo lo que hace OrionOS: en video, contado por Orión, en una lista ordenada, y ARCANUM, su juego de 33 magos.'),
- pagina(L('orion.html'),'orion','Orión | La inteligencia artificial de OrionOS','Hable con Orión y mire cómo responde la tele. Qué funciona siempre, qué suma una llave gratis y cuándo escucha.'),
+ pagina(L('funciones.html'),'funciones','Funciones | Todo lo que hace Orión en su tele','Todo lo que hace Orión: en video, contado por él, en una lista ordenada, y ARCANUM, su juego de 33 magos.'),
+ pagina(L('orion.html'),'orion','Orión | La inteligencia artificial de su tele','Escucha, piensa, mira la pantalla y actúa. Hable con Orión, vea cómo trabaja y todo lo que se le puede pedir.'),
  pagina(L('temas.html'),'temas','Temas de OrionOS | Hágala suya','Diez temas para OrionOS: elija uno y mire cómo cambia la tele. Reloj, íconos, fondos y colores a su gusto.'),
  pagina(L('teles.html'),'teles','¿Anda en su tele? | Compatibilidad de OrionOS','En qué teles anda OrionOS: Google TV, Android TV, Fire TV, TV Box, Samsung, LG y Roku.'),
  pagina(L('confianza.html'),'confianza','Confianza | Qué puede comprobar de OrionOS','Por qué todavía no está en Google Play, qué toca y qué no, para qué es cada permiso y la huella de cada archivo.'),

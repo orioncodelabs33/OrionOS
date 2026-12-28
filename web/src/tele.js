@@ -4,6 +4,7 @@ function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i
 function ic(n, c) { return '<svg class="ic ' + (c || '') + '" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
 function sala(d) { var h = d.getHours(); return h < 6 || h >= 20 ? 'Buenas noches' : h < 13 ? 'Buen día' : 'Buenas tardes'; }
 var DOCK = [['f-music-notes', 'Música', '#35d399', '#0c7f63'], ['f-film-slate', 'Películas', '#ff5f7c', '#c4214f'], ['f-broadcast', 'Radio', '#ffab45', '#df6414'], ['f-game-controller', 'Juegos', '#8f74ff', '#4f2bc9'], ['f-image', 'Fotos', '#4ba3ff', '#1f55cf'], ['b-clock-counter-clockwise', 'Seguir viendo'], ['b-squares-four', 'Aplicaciones'], ['b-sliders-horizontal', 'Centro de control']];
+var MENU = [['r-house', 119], ['r-wifi-high', 182], ['r-cpu', 246], ['r-squares-four', 310], ['r-device-mobile', 373], ['r-sparkle', 436], ['r-sliders-horizontal', 576]];
 var MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '), DIAS = 'domingo lunes martes miércoles jueves viernes sábado'.split(' ');
 function constela() {
   var o = ORIONCIELO, X = function (s) { return (165 + s.x * 400).toFixed(1); }, Y = function (s) { return (210 + s.y * 400).toFixed(1); };
@@ -22,18 +23,21 @@ function efectos(cv) {
 }
 /** arma la tele adentro de "el" (un .tvm). Devuelve como manejarla */
 function TeleViva(el, o) {
-  o = o || {}; el.innerHTML = '<div class="sc"><div class="tvv"><div class="fd a" style="background-image:url(' + BASE + 'i/espacio.webp)"></div><div class="fd b"></div><div class="som"></div><canvas class="ef"></canvas>' + constela() + '<div class="mk">OrionCode<em>Labs33</em><small>ORIÓNOS</small></div>' +
-    '<div class="bar"><img src="' + BASE + 'i/marca.webp" alt="" width="36" height="29"><i style="top:103px">' + ic('r-house') + '</i>' + [['r-wifi-high', 182], ['r-cpu', 246], ['r-squares-four', 310], ['r-device-mobile', 373], ['r-sparkle', 436], ['r-sliders-horizontal', 576]].map(function (x) { return '<svg class="ic" style="top:' + x[1] + 'px"><use href="#' + x[0] + '"/></svg>'; }).join('') + '</div>' +
+  o = o || {}; el.innerHTML = '<div class="sc"><div class="tvv u1120"><div class="fd a" style="background-image:url(' + BASE + 'i/espacio.webp)"></div><div class="fd b"></div><div class="som"></div><canvas class="ef"></canvas>' + constela() + '<div class="mk">OrionCode<em>Labs33</em><small>ORIÓNOS</small></div>' +
+    '<div class="bar"><img src="' + BASE + 'i/marca.webp" alt="" width="36" height="29"><i></i>' + MENU.map(function (x, i) { return '<svg class="ic' + (i ? '' : ' ac') + '" style="top:' + x[1] + 'px"><use href="#' + x[0] + '"/></svg>'; }).join('') + '</div>' +
     '<div class="fe"></div><div class="ho"></div><div class="sa"></div><div class="ps"><span>' + ic('r-wifi-high') + 'Mi casa</span><span>' + ic('r-pulse') + '2 ms</span><span>' + ic('r-memory') + '1015 MB libres</span><span>' + ic('r-cloud-sun') + '24°</span></div>' +
     '<div class="wd" style="left:119px;top:264px"><svg viewBox="0 0 98 98" fill="none" stroke-width="4" stroke-linecap="round"><g stroke="rgba(255,255,255,.13)"><circle cx="49" cy="49" r="42"/><circle cx="49" cy="49" r="34"/><circle cx="49" cy="49" r="26"/></g><g transform="rotate(-90 49 49)"><circle cx="49" cy="49" r="42" stroke="rgb(var(--t1))" stroke-dasharray="112 264"/><circle cx="49" cy="49" r="34" stroke="rgb(var(--t2))" stroke-dasharray="40 214"/><circle cx="49" cy="49" r="26" stroke="#46c8ff" stroke-dasharray="66 164"/></g><text x="50" y="55" fill="#fff" stroke="none" text-anchor="middle" font-size="18" font-weight="500">41°</text></svg><dl><dt>Memoria</dt><dd>479 / 1495 MB</dd><dt>Espacio</dt><dd>0,2 / 5,8 GB</dd></dl></div>' +
     '<div class="wd" style="left:375px;top:264px"><small>Reproduciendo</small><div class="mu">' + ic('f-music-notes') + '</div><b>Noche de verano</b><p>Rock nacional</p></div><div class="wd" style="left:119px;top:394px"><small>Notas</small><b>2 pendientes</b><p>Llamar a la abuela</p></div><div class="wd" style="left:375px;top:394px"><small>Red</small><b>100 % · 2 ms</b><p>7 equipos conectados</p></div>' +
     '<img class="oj" src="' + BASE + 'i/ojo.webp" alt="" width="122" height="122"><div class="dk">' + DOCK.map(function (d, i) { return '<i class="' + (d[2] ? '' : 'sis') + '"' + (d[2] ? ' style="background:linear-gradient(150deg,' + d[2] + ',' + d[3] + ')"' : '') + '><em>' + d[1] + '</em>' + ic(d[0]) + '</i>'; }).join('') + '</div></div>' +
     '<video class="vi" muted playsinline preload="none"></video><div class="no"></div><div class="av"></div></div><i class="led"></i>';
-  var sc = el.firstChild, v = sc.querySelector('.tvv'), A = sc.querySelector('.fd.a'), B = sc.querySelector('.fd.b'), ef = efectos(sc.querySelector('.ef')), ho = v.querySelector('.ho'), vi = sc.querySelector('.vi'), av = sc.querySelector('.av'), ds = v.querySelectorAll('.dk>i'), foco = 0, sen = 1, nombre = '', T = null, cs = v.querySelector('.con'), mk = v.querySelector('.mk'), tm = 0, visto = false;
-  function mide() { v.style.transform = 'scale(' + sc.clientWidth / 1120 + ')'; } if (window.ResizeObserver) new ResizeObserver(mide).observe(sc); else addEventListener('resize', mide); mide();
+  var sc = el.firstChild, v = sc.querySelector('.tvv'), A = sc.querySelector('.fd.a'), B = sc.querySelector('.fd.b'), ef = efectos(sc.querySelector('.ef')), ho = v.querySelector('.ho'), vi = sc.querySelector('.vi'), av = sc.querySelector('.av'), ds = v.querySelectorAll('.dk>i'), foco = 0, sen = 1, nombre = '', T = null, cs = v.querySelector('.con'), mk = v.querySelector('.mk'), tm = 0, visto = false, bi = v.querySelector('.bar i'), bs = v.querySelectorAll('.bar .ic');
+  function mide() { var k = 'scale(' + sc.clientWidth / 1120 + ')'; [].forEach.call(sc.querySelectorAll('.u1120'), function (e) { e.style.transform = k; }); } if (window.ResizeObserver) new ResizeObserver(mide).observe(sc); else addEventListener('resize', mide); mide();
   function hora() { var d = new Date(), h = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); if (ho.textContent !== h) ho.textContent = h; v.querySelector('.fe').textContent = DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; v.querySelector('.sa').textContent = sala(d) + (nombre ? ', ' + nombre : ''); } hora();
   function paso() { if (!visto) return; hora(); foco += sen; if (foco >= ds.length || foco < 0) { sen = -sen; foco += sen * 2; } for (var i = 0; i < ds.length; i++) ds[i].classList.toggle('fo', i === foco); } ds[0].classList.add('fo'); setInterval(paso, 1900);
   var R = {
+    mide: mide, k: function () { return sc.clientWidth / 1120; },
+    /** en qué sección del menú está: 0 inicio, 1 red, 5 Orión */
+    sec: function (i) { bi.style.top = MENU[i][1] - 16 + 'px'; for (var j = 0; j < bs.length; j++) bs[j].classList.toggle('ac', j === i); },
     tema: function (id) {
       T = TEMAS.filter(function (t) { return t.id === id; })[0] || TEMAS[0]; var e = T.e, or = !e.fondo; v.style.setProperty('--t1', rgb(e.acento || '#78A6FF')); v.style.setProperty('--t2', rgb(e.acento2 || '#9DB8FF')); v.style.setProperty('--rad', (e.radio || 20) + 'px');
       if (!or) B.style.background = e.fondo === 'liso' ? e.c1 : 'linear-gradient(' + (e.angulo || 180) + 'deg,' + e.c1 + ',' + e.c2 + ')'; A.classList.toggle('on', or); B.classList.toggle('on', !or); cs.style.display = mk.style.display = or ? '' : 'none'; ef.pon(e.efecto, id === 'neon' ? '255,150,235' : id === 'bosque' ? '225,255,150' : id === 'oceano' ? '160,240,255' : id === 'dorado' ? '255,226,150' : '');
@@ -48,5 +52,5 @@ function TeleViva(el, o) {
     apaga: function (si) { el.classList.toggle('off', !!si); }, limpia: function () { R.noche(false); R.video(null); R.aviso(); R.apaga(false); }
   };
   if (window.IntersectionObserver) new IntersectionObserver(function (l) { visto = l[l.length - 1].isIntersecting; ef.anda(visto); if (!visto && !vi.paused) vi.pause(); }, { rootMargin: '80px' }).observe(el); else { visto = true; ef.anda(true); }
-  return R.tema(o.tema || 'orion');
+  R.sec(0); return R.tema(o.tema || 'orion');
 }
